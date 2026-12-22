@@ -70,40 +70,59 @@ const grounded = (evidence: string, input: string) => {
   return q.length > 0 && normalize(input).includes(q);
 };
 
+/**
+ * Free text from the model: coerce to string, check a lower bound, then cut
+ * overlong text. A verbose reply should shorten the value, not fail the call.
+ */
+const clip = (max: number, min = 0) =>
+  z.preprocess(
+    (value) => (value === null || value === undefined ? "" : String(value)),
+    z
+      .string()
+      .trim()
+      .min(min)
+      .transform((text) => text.slice(0, max)),
+  );
+
+const confidence = () => z.coerce.number().min(0).max(1);
+
 const multiSchema = z.object({
-  labels: z.array(z.enum(tgClasses)).min(1).max(4),
+  labels: z
+    .array(z.enum(tgClasses))
+    .min(1)
+    .transform((a) => a.slice(0, 4)),
   primary: z.enum(tgClasses),
-  confidence: z.number().min(0).max(1),
-  evidence: z.string().trim().min(3).max(170),
+  confidence: confidence(),
+  evidence: clip(300, 3),
 });
 
 const extractSchema = z.object({
-  cargo: z.string().trim().max(80).default(""),
-  weightT: z.number().nullable().optional().default(null),
-  origin: z.string().trim().max(60).default(""),
-  destination: z.string().trim().max(60).default(""),
-  incoterm: z.string().trim().max(10).default(""),
-  hsCode: z.string().trim().max(20).default(""),
-  truckType: z.string().trim().max(60).default(""),
-  contact: z.string().trim().max(40).default(""),
-  containers: z.number().int().nullable().optional().default(null),
+  cargo: clip(80).optional().default(""),
+  weightT: z.coerce.number().nullable().optional().default(null),
+  origin: clip(60).optional().default(""),
+  destination: clip(60).optional().default(""),
+  incoterm: clip(10).optional().default(""),
+  hsCode: clip(20).optional().default(""),
+  truckType: clip(60).optional().default(""),
+  contact: clip(40).optional().default(""),
+  containers: z.coerce.number().int().nullable().optional().default(null),
   mode: z
     .enum(["sea", "road", "rail", "air", "multimodal", "unknown"])
     .default("unknown"),
   international: z.boolean().default(false),
-  evidence: z.string().trim().min(3).max(170),
+  evidence: clip(300, 3),
 });
 
 const intentSchema = z.object({
   intent: z.enum(["demand", "supply", "inquiry", "closed", "unknown"]),
-  confidence: z.number().min(0).max(1),
-  evidence: z.string().trim().min(3).max(170),
+  confidence: confidence(),
+  evidence: clip(300, 3),
 });
 
 const languageSchema = z.object({
   language: z.enum(["fa", "ar", "en", "ku", "other"]),
-  confidence: z.number().min(0).max(1),
-  translation: z.string().trim().max(2000).default(""),
+  confidence: confidence(),
+  translation: clip(4000).optional().default(""),
 });
 
 const dedupSchema = z.object({
@@ -118,48 +137,64 @@ const dedupSchema = z.object({
 const anomalySchema = z.object({
   isAnomaly: z.boolean(),
   severity: z.enum(["low", "medium", "high"]),
-  reason: z.string().trim().min(3).max(200),
+  reason: clip(400).optional().default(""),
 });
 
 const digestSchema = z.object({
-  summary: z.string().trim().min(10).max(500),
-  highlights: z.array(z.string().trim().min(3).max(120)).max(6),
+  summary: clip(1500).optional().default(""),
+  highlights: z
+    .array(clip(200))
+    .optional()
+    .default([])
+    .transform((a) => a.slice(0, 10)),
 });
 
 const trendsSchema = z.object({
   trends: z
     .array(
       z.object({
-        route: z.string().trim().max(80),
+        route: clip(120).optional().default(""),
         direction: z.enum(["up", "down", "stable"]),
-        note: z.string().trim().min(3).max(160),
+        note: clip(240).optional().default(""),
       }),
     )
-    .max(8),
+    .optional()
+    .default([])
+    .transform((a) => a.slice(0, 10)),
 });
 
 const pricesSchema = z.object({
   rates: z
     .array(
       z.object({
-        route: z.string().trim().max(80),
-        price: z.string().trim().max(60),
-        currency: z.string().trim().max(10),
-        unit: z.string().trim().max(20),
+        route: clip(120).optional().default(""),
+        price: clip(80).optional().default(""),
+        currency: clip(20).optional().default(""),
+        unit: clip(40).optional().default(""),
       }),
     )
-    .max(12),
-  summary: z.string().trim().min(3).max(240),
+    .optional()
+    .default([])
+    .transform((a) => a.slice(0, 20)),
+  summary: clip(1500).optional().default(""),
 });
 
 const execSchema = z.object({
-  summary: z.string().trim().min(10).max(600),
-  keyPoints: z.array(z.string().trim().min(3).max(140)).max(6),
+  summary: clip(2000).optional().default(""),
+  keyPoints: z
+    .array(clip(200))
+    .optional()
+    .default([])
+    .transform((a) => a.slice(0, 10)),
 });
 
 const querySchema = z.object({
-  answer: z.string().trim().min(3).max(400),
-  relevantIds: z.array(z.string().trim().max(120)).max(20),
+  answer: clip(1200).optional().default(""),
+  relevantIds: z
+    .array(clip(120))
+    .optional()
+    .default([])
+    .transform((a) => a.slice(0, 20)),
 });
 
 function parseJson(raw: string) {

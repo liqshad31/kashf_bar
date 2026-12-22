@@ -4,6 +4,7 @@ import {
   day,
   hour,
   normalize,
+  tgClassLabels,
   type Analysis,
   type ExtractedSummary,
   type Freight,
@@ -11,6 +12,7 @@ import {
   type Source,
 } from "../lib/freight";
 import { classifyRules } from "./classifier";
+import { engineInfo, type EngineResult } from "./engine";
 import { cargo, places } from "./lexicon";
 
 export const hash = (text: string) =>
@@ -153,8 +155,12 @@ export function analyze(
   raw: string,
   published: number,
   news = false,
+  engine: EngineResult | null = null,
 ): Analysis {
   const rules = news ? null : classifyRules(raw);
+  const powered = engine;
+  const engineDriven = news ? null : powered;
+  const engineFields = powered?.extracted ?? null;
   const text = normalize(raw);
   const matches = findPlaces(text);
   const stops = matches.filter(
@@ -186,50 +192,90 @@ export function analyze(
         /(?:مقصد|به|تخلیه|to)\s*[:：-]?\s*$/.test(text.slice(0, place.index)),
     ) || detailed.find((place) => place !== from);
   const fields = rules?.fields || null;
-  const origin = from?.name || fields?.originText || "";
-  const destination = to?.name || fields?.destinationText || "";
+  const origin =
+    engineFields?.originText ||
+    engineFields?.origin ||
+    from?.name ||
+    fields?.originText ||
+    "";
+  const destination =
+    engineFields?.destinationText ||
+    engineFields?.destination ||
+    to?.name ||
+    fields?.destinationText ||
+    "";
   const iran =
     stops.some((place) => place.country === "IR") ||
     fields?.originCountry === "IR" ||
-    fields?.destinationCountry === "IR";
+    fields?.destinationCountry === "IR" ||
+    Boolean(
+      engineFields &&
+      (engineFields.originCountry === "IR" ||
+        engineFields.destinationCountry === "IR"),
+    );
   const transit = /ترانزیت از ایران|از طریق ایران|via iran/.test(text);
   const relevant =
     (iran && (from?.country === "IR" || to?.country === "IR" || transit)) ||
     Boolean(
       fields &&
       (fields.originCountry === "IR" || fields.destinationCountry === "IR"),
+    ) ||
+    Boolean(
+      engineFields &&
+      (engineFields.originCountry === "IR" ||
+        engineFields.destinationCountry === "IR" ||
+        transit),
     );
   const international =
     stops.some((place) => place.country !== "IR") ||
-    Boolean(fields?.international);
+    Boolean(fields?.international) ||
+    (engineDriven?.international === true && destination.length > 0) ||
+    Boolean(
+      engineFields &&
+      engineFields.originCountry &&
+      engineFields.destinationCountry &&
+      engineFields.originCountry !== engineFields.destinationCountry,
+    );
   const scope =
     !relevant || !destination
       ? "unknown"
       : international
         ? "international"
         : "domestic";
-  const vehicle = findTrucks(text)[0]?.name || fields?.vehicleType || "";
-  const product = findGoods(text)[0]?.name || fields?.commodityText || "";
+  const vehicle =
+    findTrucks(text)[0]?.name ||
+    engineFields?.vehicleLabel ||
+    fields?.vehicleType ||
+    "";
+  const product =
+    findGoods(text)[0]?.name ||
+    engineFields?.commodityText ||
+    fields?.commodityText ||
+    "";
   const quantity = text.match(
     /(?<![\d.])(\d{1,5}(?:[٫.]\d+)?)\s*(تن(?:ی)?(?![\p{L}])|کیلو(?:گرم)?|tons?\b|kg\b|tonnes?\b)/u,
   );
-  const weight = quantity
-    ? `${quantity[1]} ${/کیلو|kg/.test(quantity[2]) ? "کیلوگرم" : "تن"}`
-    : fields?.quantityT != null
-      ? `${fields.quantityT} تن`
-      : "";
+  const weight =
+    engineFields?.quantityT != null
+      ? `${engineFields.quantityT} تن`
+      : quantity
+        ? `${quantity[1]} ${/کیلو|kg/.test(quantity[2]) ? "کیلوگرم" : "تن"}`
+        : fields?.quantityT != null
+          ? `${fields.quantityT} تن`
+          : "";
   const phone =
     text
       .match(/(?:\+?98|0)[ -]?9(?:[ -]?\d){9}(?!\d)/)?.[0]
       .replace(/[ -]/g, "")
       .replace(/^\+?98/, "0") ||
+    engineFields?.phones[0] ||
     fields?.phones[0] ||
     "";
   const closed =
     /لغو شد|منتفی|بار ?گیری شد|بار رفت|اعلام وصول|بار بسته|تکمیل شد|ماشین گرفت|پیدا شد|رزرو شد|بار نداریم|حمل شد|کنسل|تامین شد|نیاز ندار|نیازی نیست|بار برداشته شد|انجام شد|cancelled|load taken|booked/.test(
       text,
     );
-  const supply =
+  const supplySignal =
     /دنبال بار|بار می ?خوا|بار لازم|بار خواهان|جویای بار|بار نیاز دار|(?:تریلی|کامیون|خاور|نیسان|ماشین|وانت|راننده|کفی|چادری).{0,12}(?:خالی|اماده بارگیری|اماده حمل)|خالی هست|اعلام امادگی|خدمات حمل|حمل بار شما|looking for (?:a )?load|empty truck/.test(
       text,
     );
@@ -240,7 +286,12 @@ export function analyze(
   const rulesDemand =
     rules?.klass === "DEMAND_SHIPPER" || rules?.klass === "DEMAND_BROKER";
   const rulesSupply = rules?.klass === "SUPPLY_OR_OTHER";
-  const demand = direct || rulesDemand;
+  const engineDemand =
+    engineDriven?.label === "DEMAND_SHIPPER" ||
+    engineDriven?.label === "DEMAND_BROKER";
+  const engineSupply = engineDriven?.label === "SUPPLY_OR_OTHER";
+  const demand = direct || rulesDemand || engineDemand;
+  const supply = supplySignal && !engineDemand;
   const unclear = detailed.length > 2 && !transit;
   const { expires, hardDeadline, ambiguous } = deadline(
     text,
@@ -269,27 +320,32 @@ export function analyze(
   if (news) {
     status = "signal";
     reasons.push("خبر اقتصادی نشانهٔ بازار است، نه سفارش حمل.");
-  } else if (closed) {
+  } else if (closed || powered?.closed) {
     status = "closed";
     reasons.push("عبارت لغو یا اتمام بار یافت شد.");
   } else if (
-    supply ||
-    rulesSupply ||
-    commercial ||
-    (!iran && stops.length >= 2 && !transit) ||
-    (!evidence && !vehicle && !weight)
+    engineDemand
+      ? false
+      : supply ||
+        rulesSupply ||
+        engineSupply ||
+        commercial ||
+        (!iran && stops.length >= 2 && !transit) ||
+        (!evidence && !vehicle && !weight)
   ) {
     status = "other";
     reasons.push(
-      supply || rulesSupply
+      supply || rulesSupply || engineSupply
         ? "نشانهٔ ناوگان خالی یا بارخواهی راننده"
         : commercial
           ? "آگهی تجاری یا مناقصه"
           : "درخواست حمل مرتبط با ایران احراز نشد.",
     );
-    if (rulesSupply && !supply)
+    if ((rulesSupply || engineSupply) && !supply)
       reasons.push(
-        "قواعد کشف بار: پیام درخواست حمل نیست (عرضه یا محتوای دیگر).",
+        powered
+          ? "موتور کشف بار: پیام درخواست حمل نیست (عرضه یا محتوای دیگر)."
+          : "قواعد کشف بار: پیام درخواست حمل نیست (عرضه یا محتوای دیگر).",
       );
   } else {
     if (scope === "unknown") reasons.push("مسیر مرتبط با ایران کامل نیست.");
@@ -322,27 +378,42 @@ export function analyze(
       ? [origin, destination, product, weight, vehicle, phone].join("|")
       : text.replace(/https?:\/\/\S+|@\w+/g, "").trim(),
   );
-  const extracted: ExtractedSummary | undefined = fields
-    ? {
-        origin: fields.origin,
-        originText: fields.originText,
-        originCountry: fields.originCountry,
-        destination: fields.destination,
-        destinationText: fields.destinationText,
-        destinationCountry: fields.destinationCountry,
-        commodity: fields.commodity,
-        commodityText: fields.commodityText,
-        quantityT: fields.quantityT,
-        containers: fields.containers,
-        mode: fields.mode,
-        incoterm: fields.incoterm,
-        hsCode: fields.hsCode,
-        phones: fields.phones,
-        international: fields.international,
-        internationalReason: fields.internationalReason,
-        issuerName: fields.issuerName,
-      }
-    : undefined;
+  if (powered) {
+    const summary = `موتور کشف بار: ${tgClassLabels[powered.label]} (اطمینان ${Math.round(
+      powered.confidence * 100,
+    )}٪، نوع ${powered.kind || "نامشخص"}).`;
+    if (news) reasons.push(summary);
+    else reasons.unshift(summary);
+    for (const flag of powered.riskFlags.slice(0, 3))
+      reasons.push(`پرچم خطر موتور: ${flag.message}`);
+    if (powered.cargo?.questions.length)
+      reasons.push(
+        `پرسش‌های دانشنامه کالا: ${powered.cargo.questions.slice(0, 2).join("؛ ")}`,
+      );
+  }
+  const extracted: ExtractedSummary | undefined =
+    engineFields ??
+    (fields
+      ? {
+          origin: fields.origin,
+          originText: fields.originText,
+          originCountry: fields.originCountry,
+          destination: fields.destination,
+          destinationText: fields.destinationText,
+          destinationCountry: fields.destinationCountry,
+          commodity: fields.commodity,
+          commodityText: fields.commodityText,
+          quantityT: fields.quantityT,
+          containers: fields.containers,
+          mode: fields.mode,
+          incoterm: fields.incoterm,
+          hsCode: fields.hsCode,
+          phones: fields.phones,
+          international: fields.international,
+          internationalReason: fields.internationalReason,
+          issuerName: fields.issuerName,
+        }
+      : undefined);
   return {
     origin,
     destination,
@@ -357,9 +428,10 @@ export function analyze(
     hardDeadline,
     fingerprint,
     score: ["other", "signal", "closed"].includes(status) ? 0 : score,
-    klass: rules?.klass ?? undefined,
-    classConfidence: rules?.confidence ?? undefined,
+    klass: engineDriven?.label ?? rules?.klass ?? undefined,
+    classConfidence: engineDriven?.confidence ?? rules?.confidence ?? undefined,
     extracted,
+    engine: powered ? engineInfo(powered) : undefined,
   };
 }
 

@@ -416,7 +416,7 @@ export function Details({ item, sample, save, review, busy }: DetailsProps) {
             </dl>
             {ambiguousTelegram && (
               <div className="ai-card">
-                <h4>دسته‌بندی JarvisAI</h4>
+                <h4>دسته‌بندی موتور هوش مصنوعی</h4>
                 {classification ? (
                   <>
                     <dl>
@@ -425,7 +425,7 @@ export function Details({ item, sample, save, review, busy }: DetailsProps) {
                         <dd>{tgClassLabels[classification.klass]}</dd>
                       </div>
                       <div>
-                        <dt>اطمینان مدل</dt>
+                        <dt>اطمینان هوش مصنوعی</dt>
                         <dd>
                           {fa(Math.round(classification.confidence * 100))}٪
                         </dd>
@@ -458,8 +458,8 @@ export function Details({ item, sample, save, review, busy }: DetailsProps) {
                       setClassifyConsent(event.target.checked)
                     }
                   />
-                  اجازهٔ ارسال نسخهٔ پالایش‌شدهٔ این پیام تلگرام به JarvisAI را
-                  دارم.
+                  اجازهٔ ارسال نسخهٔ پالایش‌شدهٔ این پیام تلگرام به موتور هوش
+                  مصنوعی را دارم.
                 </label>
                 <button
                   className="outline"
@@ -467,7 +467,9 @@ export function Details({ item, sample, save, review, busy }: DetailsProps) {
                   onClick={classify}
                 >
                   <Sparkles />
-                  {classifying ? "در حال دسته‌بندی…" : "دسته‌بندی با JarvisAI"}
+                  {classifying
+                    ? "در حال دسته‌بندی…"
+                    : "دسته‌بندی با موتور هوش مصنوعی"}
                 </button>
                 {classifyError && <p role="alert">{classifyError}</p>}
               </div>
@@ -513,6 +515,70 @@ export function Details({ item, sample, save, review, busy }: DetailsProps) {
               </div>
             ))}
           </dl>
+        </div>
+      )}
+      {item.engine && (
+        <div>
+          <h3>موتور محرک کشف بار</h3>
+          <div className="ai-card engine-card">
+            <dl>
+              <div>
+                <dt>دستهٔ موتور</dt>
+                <dd>{tgClassLabels[item.engine.label]}</dd>
+              </div>
+              <div>
+                <dt>اطمینان موتور</dt>
+                <dd>{fa(Math.round(item.engine.confidence * 100))}٪</dd>
+              </div>
+              <div>
+                <dt>نوع پیام</dt>
+                <dd>
+                  {{
+                    load: "اعلام بار",
+                    capacity: "ظرفیت خالی",
+                    status: "وضعیت یا اتمام بار",
+                    service: "خدمات حمل",
+                    noise: "نویز",
+                    needs_ocr: "نیاز به OCR",
+                    generic: "عمومی",
+                  }[item.engine.kind] ||
+                    item.engine.kind ||
+                    "—"}
+                </dd>
+              </div>
+              <div>
+                <dt>امتیاز موتور</dt>
+                <dd>{fa(Math.round(item.engine.engineScore * 100))} از ۱۰۰</dd>
+              </div>
+              <div>
+                <dt>یکپارچگی فیلدها</dt>
+                <dd>{fa(Math.round(item.engine.consistency * 100))}٪</dd>
+              </div>
+              <div>
+                <dt>کامل بودن</dt>
+                <dd>{fa(Math.round(item.engine.completeness * 100))}٪</dd>
+              </div>
+              <div>
+                <dt>پرچم خطر</dt>
+                <dd>
+                  {item.engine.riskFlags.length
+                    ? item.engine.riskFlags
+                        .map((flag) => flag.message)
+                        .join("، ")
+                    : "ندارد"}
+                </dd>
+              </div>
+              <div>
+                <dt>نسخهٔ موتور</dt>
+                <dd dir="ltr">{item.engine.version}</dd>
+              </div>
+            </dl>
+            {item.engine.reasons.length > 0 && (
+              <p className="ai-evidence">
+                دلیل موتور: {item.engine.reasons.slice(0, 4).join("؛ ")}
+              </p>
+            )}
+          </div>
         </div>
       )}
       <div>
@@ -562,7 +628,7 @@ export function Details({ item, sample, save, review, busy }: DetailsProps) {
             checked={enrichConsent}
             onChange={(e) => setEnrichConsent(e.target.checked)}
           />
-          اجازهٔ ارسال نسخهٔ پالایش‌شدهٔ این پیام به JarvisAI را دارم.
+          اجازهٔ ارسال نسخهٔ پالایش‌شدهٔ این پیام به موتور هوش مصنوعی را دارم.
         </label>
         <button
           className="outline"
@@ -570,7 +636,7 @@ export function Details({ item, sample, save, review, busy }: DetailsProps) {
           onClick={enrich}
         >
           <Sparkles />
-          {enriching ? "در حال غنی‌سازی…" : "غنی‌سازی با JarvisAI"}
+          {enriching ? "در حال غنی‌سازی…" : "غنی‌سازی با موتور هوش مصنوعی"}
         </button>
         {enrichError && <p role="alert">{enrichError}</p>}
       </div>
@@ -616,8 +682,8 @@ export function Details({ item, sample, save, review, busy }: DetailsProps) {
               checked={consent}
               onChange={(event) => setConsent(event.target.checked)}
             />
-            این متن از تلگرام نیست و اجازهٔ ارسال نسخهٔ پالایش‌شده به مدل را
-            دارم.
+            این متن از تلگرام نیست و اجازهٔ ارسال نسخهٔ پالایش‌شده به هوش مصنوعی
+            را دارم.
           </label>
           <button
             className="outline"
@@ -625,7 +691,7 @@ export function Details({ item, sample, save, review, busy }: DetailsProps) {
             onClick={consult}
           >
             <Sparkles />
-            {waiting ? "در حال بررسی…" : "دریافت نظر مدل"}
+            {waiting ? "در حال بررسی…" : "دریافت نظر هوش مصنوعی"}
           </button>
           {opinion && <p>{opinion}</p>}
         </details>

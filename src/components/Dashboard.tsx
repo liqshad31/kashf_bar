@@ -84,10 +84,10 @@ function Report() {
         </p>
         <p>
           اخبار اقتصادی مهر و تهران تایمز فقط نشانهٔ بازارند. تحلیل پیام تلگرام
-          با قواعد محلی است. برای پیام‌های مبهم تلگرام، دسته‌بندی JarvisAI فقط
-          با تأیید کاربر و روی نسخهٔ پالایش‌شده درخواست می‌شود؛ نتیجه کنار قواعد
-          نشان داده می‌شود و جایگزین آن نیست. نقشه حداکثر ۲۴ مسیر دارای مختصات
-          شناخته‌شده را به‌صورت شماتیک نشان می‌دهد.
+          با قواعد محلی است. برای پیام‌های مبهم تلگرام، دسته‌بندی موتور هوش
+          مصنوعی فقط با تأیید کاربر و روی نسخهٔ پالایش‌شده درخواست می‌شود؛ نتیجه
+          کنار قواعد نشان داده می‌شود و جایگزین آن نیست. نقشه حداکثر ۲۴ مسیر
+          دارای مختصات شناخته‌شده را به‌صورت شماتیک نشان می‌دهد.
         </p>
       </details>
       <details>
@@ -113,7 +113,12 @@ const navigation = [
 type Page = (typeof navigation)[number][0] | "market" | "insights";
 type Popup =
   "details" | "input" | "report" | "alerts" | "enable" | "mode" | null;
-type SyncResult = { count: number; checked: number; errors: number };
+type SyncResult = {
+  count: number;
+  checked: number;
+  errors: number;
+  updated?: number;
+};
 
 export function Dashboard({ initialTime }: { initialTime: number }) {
   const [snapshot, setSnapshot] = useState<Snapshot>({
@@ -326,7 +331,11 @@ export function Dashboard({ initialTime }: { initialTime: number }) {
     });
   }
   function enable(source: Source, permitted = false) {
-    if (source.id.startsWith("tg:") && !source.enabled && !permitted) {
+    if (
+      /^(?:tg|bale|eitaa|rubika):/.test(source.id) &&
+      !source.enabled &&
+      !permitted
+    ) {
       setChoice(source);
       show("enable");
       return;
@@ -347,6 +356,46 @@ export function Dashboard({ initialTime }: { initialTime: number }) {
           : result.errors
             ? "منبع ثبت شد، اما دریافت ناموفق بود. وضعیت آن را بررسی کنید."
             : `پایش فعال شد. ${fa(result.count)} پیام ثبت شد.`,
+      );
+    });
+  }
+  function categorize(ids: string[], group: string) {
+    run(async () => {
+      await request<{ updated: number }>({ action: "categorize", ids, group });
+      await refresh();
+      setNotice(
+        group
+          ? `${fa(ids.length)} منبع در دستهٔ «${group}» قرار گرفت.`
+          : `دستهٔ ${fa(ids.length)} منبع حذف شد.`,
+      );
+    });
+  }
+  function enableMany(items: Source[], enabled: boolean) {
+    if (!items.length) return;
+    run(async () => {
+      const result = await request<SyncResult>({
+        action: "enable-many",
+        ids: items.map((source) => source.id),
+        enabled,
+        permission: enabled,
+      });
+      await refresh();
+      setNotice(
+        enabled
+          ? `پایش ${fa(items.length)} منبع فعال شد. ${result.checked ? `${fa(result.checked)} منبع همین حالا بررسی شد؛ بقیه در نوبت پایش زمان‌بندی‌شده‌اند.` : "در نوبت پایش زمان‌بندی‌شده است."}${result.errors ? ` ${fa(result.errors)} خطا در دریافت.` : ""}`
+          : `پایش ${fa(items.length)} منبع متوقف شد.`,
+      );
+    });
+  }
+  function syncMany(ids: string[]) {
+    if (!ids.length) return;
+    run(async () => {
+      const result = await request<SyncResult>({ action: "sync-many", ids });
+      await refresh();
+      setNotice(
+        result.checked
+          ? `${fa(result.checked)} منبع بررسی شد؛ ${fa(result.count)} پیام جدید یا ویرایش‌شده${result.errors ? `، ${fa(result.errors)} خطا در دریافت` : ""}.${result.checked < ids.length ? " در هر درخواست حداکثر ۵ منبع فعال بررسی می‌شود؛ برای بقیه دوباره به‌روزرسانی را بزنید." : ""}`
+          : "منبع فعالی در انتخاب نیست.",
       );
     });
   }
@@ -570,6 +619,9 @@ export function Dashboard({ initialTime }: { initialTime: number }) {
             now={now}
             busy={busy}
             enable={enable}
+            categorize={categorize}
+            enableMany={enableMany}
+            syncMany={syncMany}
             add={add}
             sync={sync}
             signals={() => navigate("market")}
@@ -616,7 +668,7 @@ export function Dashboard({ initialTime }: { initialTime: number }) {
               mode: "انتخاب داده‌های داشبورد",
               input: "ورود پیام و تحلیل بار",
               report: "راهنما و گزارش فنی",
-              enable: "فعال‌سازی پایش تلگرام",
+              enable: "فعال‌سازی پایش کانال عمومی",
               alerts: "اعلان‌ها",
             }[popup]
           }
@@ -676,13 +728,18 @@ export function Dashboard({ initialTime }: { initialTime: number }) {
                 enable(choice, true);
               }}
             >
-              <strong dir="ltr">@{choice.id.slice(3)}</strong>
+              <strong dir="ltr">
+                {choice.id.includes(":")
+                  ? `@${choice.id.slice(choice.id.indexOf(":") + 1)}`
+                  : choice.id}
+              </strong>
               <p>
-                متن و زمان پیام‌های قابل دسترس در پیش‌نمایش عمومی با قواعد محلی
-                بررسی و در پایگاه دادهٔ تیم ثبت می‌شود. پیام‌های این کانال
-                به‌صورت خودکار به مدل زبانی فرستاده نمی‌شوند؛ فقط برای پیام‌های
+                متن و زمان پیام‌های قابل دسترس در پیش‌نمایش عمومی وب با موتور
+                محلی بررسی و در پایگاه دادهٔ تیم ثبت می‌شود. پیام‌های این کانال
+                به‌صورت خودکار به هوش مصنوعی فرستاده نمی‌شوند؛ فقط برای پیام‌های
                 مبهم و با تأیید شما، نسخهٔ پالایش‌شده برای دسته‌بندی فرستاده
-                می‌شود.
+                می‌شود. در روبیکا فقط مشخصات کانال از صفحهٔ عمومی خوانده می‌شود؛
+                پست‌های کانال بدون ورود در دسترس نیستند.
               </p>
               <label className="check">
                 <input required type="checkbox" />

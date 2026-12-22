@@ -1,0 +1,821 @@
+[
+  {
+    "id": 1,
+    "message": "mehr:52c6b7ab0a2607abf1b0b063479b83c6",
+    "at": 1797685313256,
+    "action": "edit",
+    "detail": "مسیرهای ریلی تجارت خارجی ایران از یک مسیر به چهار مسیر افزایش یافت — مدیرکل دفتر آماد و پشتیبانی سازمان توسعه تجارت ایران با اشاره به افزایش مسیرهای ریلی تجارت خارجی کشور از یک به چهار مسیر، بر ضرورت تسهیل تشریفات گمرکی و توسعه زیرساخت‌های مرزی تأکید کرد."
+  },
+  {
+    "id": 2,
+    "message": "bale:bijack_lb_pickup:1855467824607736360",
+    "at": 1797780976166,
+    "action": "edit",
+    "detail": "🛻 تهران ← بينالودکالا: قطعات اتومبيلبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69719/۱۲۱۲:۴۸\n🛻 تهران ← بينالودکالا: قطعات اتومبيلبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69719/"
+  },
+  {
+    "id": 3,
+    "message": "bale:bijack_lb_pickup:2416688059666668557",
+    "at": 1797780976166,
+    "action": "edit",
+    "detail": "🛻 محمد شهر ← نجف آباد (کرمان )کالا: موزبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69720/۱۲۱۲:۴۸\n🛻 محمد شهر ← نجف آباد (کرمان )کالا: موزبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69720/"
+  },
+  {
+    "id": 4,
+    "message": "bale:bijack_lb_pickup:6881584730733242075",
+    "at": 1797780976166,
+    "action": "edit",
+    "detail": "🛻 نيسان ← ايوانكيبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69723/۱۲۱۳:۰۰\n🛻 نيسان ← ايوانكيبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69723/"
+  },
+  {
+    "id": 5,
+    "message": "bale:bijack_lb_pickup:1922329882199509954",
+    "at": 1797780976166,
+    "action": "edit",
+    "detail": "🛻 نيسان ← تهرانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69724/۱۲۱۳:۰۰\n🛻 نيسان ← تهرانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69724/"
+  },
+  {
+    "id": 6,
+    "message": "bale:bijack_lb_pickup:3358680446576839887",
+    "at": 1797780976166,
+    "action": "edit",
+    "detail": "🛻 تهران ← ليككبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69735/۱۰۱۳:۴۸\n🛻 تهران ← ليككبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69735/"
+  },
+  {
+    "id": 7,
+    "message": "bale:bijack_lb_pickup:5366032282419856619",
+    "at": 1797780976166,
+    "action": "edit",
+    "detail": "🛻 تهران ← شيراز فارسبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69739/۱۲۱۳:۴۸\n🛻 تهران ← شيراز فارسبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69739/"
+  },
+  {
+    "id": 8,
+    "message": "bale:bijack_lb_pickup:1908836432027177741",
+    "at": 1797780976166,
+    "action": "edit",
+    "detail": "🛻 تهران ← رامسربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69740/۱۲۱۳:۴۸\n🛻 تهران ← رامسربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69740/"
+  },
+  {
+    "id": 9,
+    "message": "bale:bijack_lb_pickup:457629080803879903",
+    "at": 1797780976166,
+    "action": "edit",
+    "detail": "🛻 شيراز فارس ← تهرانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69742/۱۰۱۴:۰۴\n🛻 شيراز فارس ← تهرانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69742/"
+  },
+  {
+    "id": 10,
+    "message": "bale:bijack_lb_pickup:9072016698814400346",
+    "at": 1797780976166,
+    "action": "edit",
+    "detail": "🛻 شيراز فارس ← بندربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69743/۱۰۱۴:۰۴\n🛻 شيراز فارس ← بندربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69743/"
+  },
+  {
+    "id": 11,
+    "message": "bale:bijack_lb_pickup:4748059888990284205",
+    "at": 1797780976166,
+    "action": "edit",
+    "detail": "🛻 كرج ← تهرانکالا: سایرفراورده هاى لبنیاتیبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69753/۲۱۵:۲۸\n🛻 كرج ← تهرانکالا: سایرفراورده هاى لبنیاتیبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69753/"
+  },
+  {
+    "id": 12,
+    "message": "bale:bijack_lb:136385794031804608",
+    "at": 1797780977759,
+    "action": "edit",
+    "detail": "دوستان همگی صبح بخیر۵ سالن پربار فعال امروز در بیجک: اعلام بار کامیونت تهران: ۱۶۹ بارhttps://bijack.ir/loadboard/tehran/light-truck/ اعلام بار کامیونت خراسان رضوی: ۸۹ بارhttps://bijack.ir/loadboard/razavi-khorasan/light-truck/ اعلام بار کفی آذربایجان غربی: ۸۶ بارhttps://bijack.ir/loadboard/west-azerbaijan/flatbed/ اعلام بار بغلدار چادری آذربایجان غربی: ۸۰ بارhttps://bijack.ir/loadboard/west-azerbaijan/curtain-side/ اعلام بار یخچالدار تهران: ۷۷ بارhttps://bijack.ir/loadboard/tehran/refrigerated/بارهای وانت بار فعال در کانال اعلام بار تخصصی وانت بار بیجک:@bijack_lb_pickupجستجوی بارهای فعال در بیجک:https://bijack.ir/loadboard/search/اعلام بار فوری در بیجک:https://bijack.ir/loadboard/announce/۲۶۳:۳۱\nدوستان همگی صبح بخیر۵ سالن پربار فعال امروز در بیجک: اعلام بار کامیونت تهران: ۱۶۹ بارhttps://bijack.ir/loadboard/tehran/light-truck/ اعلام بار کامیونت خراسان رضوی: ۸۹ بارhttps://bijack.ir/loadboard/razavi-khorasan/light-truck/ اعلام بار کفی آذربایجان غربی: ۸۶ بارhttps://bijack.ir/loadboard/west-azerbaijan/flatbed/ اعلام بار بغلدار چادری آذربایجان غربی: ۸۰ بارhttps://bijack.ir/loadboard/west-azerbaijan/curtain-side/ اعلام بار یخچالدار تهران: ۷۷ بارhttps://bijack.ir/loadboard/tehran/refrigerated/بارهای وانت بار فعال در کانال اعلام بار تخصصی وانت بار بیجک:@bijack_lb_pickupجستجوی بارهای فعال در بیجک:https://bijack.ir/loadboard/search/اعلام بار فوری در بیجک:https://bijack.ir/loadboard/announce/"
+  },
+  {
+    "id": 13,
+    "message": "bale:bijack_lb:3061097000793056191",
+    "at": 1797780977759,
+    "action": "edit",
+    "detail": "#نقده به #بازارچه_مرزي_ريمداننوع بار: #سیب_درختیبارگیر: #یخچالدارردیف بار اعلامی: 69288اعلام کننده: بهنام تن زدهشماره تماس: 09131290299مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69288/ اعلام بار سراسری بیجک۲۰۵:۲۴\n#نقده به #بازارچه_مرزي_ريمداننوع بار: #سیب_درختیبارگیر: #یخچالدارردیف بار اعلامی: 69288اعلام کننده: بهنام تن زدهشماره تماس: 09131290299مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69288/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 14,
+    "message": "bale:elambarneysan:6794443123286458351",
+    "at": 1797780978105,
+    "action": "edit",
+    "detail": "درود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲۲۴۳۱۱۸:۴۳\nدرود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲"
+  },
+  {
+    "id": 15,
+    "message": "bale:bijack_lb:6696494234551304033",
+    "at": 1797780977759,
+    "action": "edit",
+    "detail": "#ابهر به #رينوع بار: #الکترودبارگیر: #کفیردیف بار اعلامی: 69343اعلام کننده: خیریشماره تماس: 09149929549مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69343/ اعلام بار سراسری بیجک۲۰۶:۲۴\n#ابهر به #رينوع بار: #الکترودبارگیر: #کفیردیف بار اعلامی: 69343اعلام کننده: خیریشماره تماس: 09149929549مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69343/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 16,
+    "message": "bale:elambarneysan:8954736269446269627",
+    "at": 1797780978105,
+    "action": "edit",
+    "detail": "نیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی۳۳۵۲۶:۳۴\nنیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی"
+  },
+  {
+    "id": 17,
+    "message": "bale:bijack_lb:3794842466906879895",
+    "at": 1797780977759,
+    "action": "edit",
+    "detail": "#رباط_كريم به #اردبيلنوع بار: #وسایل_دکوربارگیر: #اطاقدارردیف بار اعلامی: 69433اعلام کننده: میثم اقدامیشماره تماس: 09122805609مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69433/ اعلام بار سراسری بیجک۲۴۷:۴۴\n#رباط_كريم به #اردبيلنوع بار: #وسایل_دکوربارگیر: #اطاقدارردیف بار اعلامی: 69433اعلام کننده: میثم اقدامیشماره تماس: 09122805609مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69433/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 18,
+    "message": "bale:bijack_lb:858774870116952339",
+    "at": 1797780977759,
+    "action": "edit",
+    "detail": "#قم به #بوشهرنوع بار: #یخچال_لباسشویی_کولر_فرش_و_چند_عدد_کارتنبارگیر: #مسقفردیف بار اعلامی: 69555اعلام کننده: سیدعلیشماره تماس: 09198516708مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69555/ اعلام بار سراسری بیجک۱۱۵۹:۴۰\n#قم به #بوشهرنوع بار: #یخچال_لباسشویی_کولر_فرش_و_چند_عدد_کارتنبارگیر: #مسقفردیف بار اعلامی: 69555اعلام کننده: سیدعلیشماره تماس: 09198516708مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69555/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 19,
+    "message": "bale:bijack_lb:1214392791030265669",
+    "at": 1797780977759,
+    "action": "edit",
+    "detail": "سلام به همه، ساعت بیجکه!بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۱ از ۴:🛻 اعلام بار وانت اصفهان: ۵۹ بارhttps://bijack.ir/loadboard/isfahan/pickup/🛻 اعلام بار وانت تهران: ۴۶ بارhttps://bijack.ir/loadboard/tehran/pickup/ اعلام بار کفی آذربایجان شرقی: ۲۸ بارhttps://bijack.ir/loadboard/east-azerbaijan/flatbed/ اعلام بار مسقف خراسان رضوی: ۲۰ بارhttps://bijack.ir/loadboard/razavi-khorasan/box-truck/🛻 اعلام بار وانت خراسان رضوی: ۱۷ بارhttps://bijack.ir/loadboard/razavi-khorasan/pickup/ اعلام بار کامیونت خراسان رضوی: ۱۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/light-truck/ اعلام بار اطاقدار تهران: ۱۳ بارhttps://bijack.ir/loadboard/tehran/room-truck/🛻 اعلام بار وانت قم: ۱۳ بارhttps://bijack.ir/loadboard/qom/pickup/ اعلام بار بغلدار چادری اصفهان: ۱۳ بارhttps://bijack.ir/loadboard/isfahan/curtain-side/ اعلام بار کفی خوزستان: ۱۲ بارhttps://bijack.ir/loadboard/khuzestan/flatbed/ اعلام بار کامیونت اصفهان: ۱۱ بارhttps://bijack.ir/loadboard/isfahan/light-truck/ اعلام بار کفی اصفهان: ۱۱ بارhttps://bijack.ir/loadboard/isfahan/flatbed/ اعلام بار کانتینردار اصفهان: ۱۰ بارhttps://bijack.ir/loadboard/isfahan/container/ اعلام بار کفی خراسان رضوی: ۹ بارhttps://bijack.ir/loadboard/razavi-khorasan/flatbed/ اعلام بار کامیونت تهران: ۸ بارhttps://bijack.ir/loadboard/tehran/light-truck/ اعلام بار کفی البرز: ۸ بارhttps://bijack.ir/loadboard/alborz/flatbed/ اعلام بار کفی گلستان: ۸ بارhttps://bijack.ir/loadboard/golestan/flatbed/🛻 اعلام بار وانت البرز: ۷ بارhttps://bijack.ir/loadboard/alborz/pickup/🛻 اعلام بار وانت آذربایجان شرقی: ۷ بارhttps://bijack.ir/loadboard/east-azerbaijan/pickup/ اعلام بار بغلدار چادری خراسان رضوی: ۷ بارhttps://bijack.ir/loadboard/razavi-khorasan/curtain-side/ اعلام بار کفی آذربایجان غربی: ۷ بارhttps://bijack.ir/loadboard/west-azerbaijan/flatbed/ اعلام بار بغلدار چادری تهران: ۶ بارhttps://bijack.ir/loadboard/tehran/curtain-side/ اعلام بار کمپرسی قم: ۶ بارhttps://bijack.ir/loadboard/qom/dumper/🛻 اعلام بار وانت مازندران: ۶ بارhttps://bijack.ir/loadboard/mazandaran/pickup/ اعلام بار بغلدار چادری آذربایجان شرقی: ۶ بارhttps://bijack.ir/loadboard/east-azerbaijan/curtain-side/ اعلام بار اطاقدار خراسان رضوی: ۶ بارhttps://bijack.ir/loadboard/razavi-khorasan/room-truck/ اعلام بار اطاقدار گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/room-truck/ اعلام بار بغلدار چادری گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/curtain-side/ اعلام بار کمپرسی گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/dumper/ اعلام بار بغلدار معمولی البرز: ۵ بارhttps://bijack.ir/loadboard/alborz/side-truck/🛻 اعلام بار وانت مرکزی: ۵ بارhttps://bijack.ir/loadboard/markazi/pickup/ اعلام بار کامیونت آذربایجان غربی: ۵ بارhttps://bijack.ir/loadboard/west-azerbaijan/light-truck/ اعلام بار کفی زنجان: ۵ بارhttps://bijack.ir/loadboard/zanjan/flatbed/🛻 اعلام بار وانت یزد: ۵ بارhttps://bijack.ir/loadboard/yazd/pickup/ اعلام بار بغلدار معمولی گلستان: ۵ بارhttps://bijack.ir/loadboard/golestan/side-truck/ اعلام بار مسقف تهران: ۴ بارhttps://bijack.ir/loadboard/tehran/box-truck/ اعلام بار یخچالدار تهران: ۴ بارhttps://bijack.ir/loadboard/tehran/refrigerated/ اعلام بار مسقف قم: ۴ بارhttps://bijack.ir/loadboard/qom/box-truck/ اعلام بار یخچالدار قم: ۴ بارhttps://bijack.ir/loadboard/qom/refrigerated/ اعلام بار اطاقدار البرز: ۴ بارhttps://bijack.ir/loadboard/alborz/room-truck/ اعلام بار کمپرسی البرز: ۴ بارhttps://bijack.ir/loadboard/alborz/dumper/ اعلام بار بغلدار معمولی خراسان رضوی: ۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/side-truck/ اعلام بار مخزندار خراسان رضوی: ۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/tanker/🛻 اعلام بار وانت خراسان شمالی: ۴ بارhttps://bijack.ir/loadboard/north-khorasan/pickup/۹۱۲:۳۱\nسلام به همه، ساعت بیجکه!بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۱ از ۴:🛻 اعلام بار وانت اصفهان: ۵۹ بارhttps://bijack.ir/loadboard/isfahan/pickup/🛻 اعلام بار وانت تهران: ۴۶ بارhttps://bijack.ir/loadboard/tehran/pickup/ اعلام بار کفی آذربایجان شرقی: ۲۸ بارhttps://bijack.ir/loadboard/east-azerbaijan/flatbed/ اعلام بار مسقف خراسان رضوی: ۲۰ بارhttps://bijack.ir/loadboard/razavi-khorasan/box-truck/🛻 اعلام بار وانت خراسان رضوی: ۱۷ بارhttps://bijack.ir/loadboard/razavi-khorasan/pickup/ اعلام بار کامیونت خراسان رضوی: ۱۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/light-truck/ اعلام بار اطاقدار تهران: ۱۳ بارhttps://bijack.ir/loadboard/tehran/room-truck/🛻 اعلام بار وانت قم: ۱۳ بارhttps://bijack.ir/loadboard/qom/pickup/ اعلام بار بغلدار چادری اصفهان: ۱۳ بارhttps://bijack.ir/loadboard/isfahan/curtain-side/ اعلام بار کفی خوزستان: ۱۲ بارhttps://bijack.ir/loadboard/khuzestan/flatbed/ اعلام بار کامیونت اصفهان: ۱۱ بارhttps://bijack.ir/loadboard/isfahan/light-truck/ اعلام بار کفی اصفهان: ۱۱ بارhttps://bijack.ir/loadboard/isfahan/flatbed/ اعلام بار کانتینردار اصفهان: ۱۰ بارhttps://bijack.ir/loadboard/isfahan/container/ اعلام بار کفی خراسان رضوی: ۹ بارhttps://bijack.ir/loadboard/razavi-khorasan/flatbed/ اعلام بار کامیونت تهران: ۸ بارhttps://bijack.ir/loadboard/tehran/light-truck/ اعلام بار کفی البرز: ۸ بارhttps://bijack.ir/loadboard/alborz/flatbed/ اعلام بار کفی گلستان: ۸ بارhttps://bijack.ir/loadboard/golestan/flatbed/🛻 اعلام بار وانت البرز: ۷ بارhttps://bijack.ir/loadboard/alborz/pickup/🛻 اعلام بار وانت آذربایجان شرقی: ۷ بارhttps://bijack.ir/loadboard/east-azerbaijan/pickup/ اعلام بار بغلدار چادری خراسان رضوی: ۷ بارhttps://bijack.ir/loadboard/razavi-khorasan/curtain-side/ اعلام بار کفی آذربایجان غربی: ۷ بارhttps://bijack.ir/loadboard/west-azerbaijan/flatbed/ اعلام بار بغلدار چادری تهران: ۶ بارhttps://bijack.ir/loadboard/tehran/curtain-side/ اعلام بار کمپرسی قم: ۶ بارhttps://bijack.ir/loadboard/qom/dumper/🛻 اعلام بار وانت مازندران: ۶ بارhttps://bijack.ir/loadboard/mazandaran/pickup/ اعلام بار بغلدار چادری آذربایجان شرقی: ۶ بارhttps://bijack.ir/loadboard/east-azerbaijan/curtain-side/ اعلام بار اطاقدار خراسان رضوی: ۶ بارhttps://bijack.ir/loadboard/razavi-khorasan/room-truck/ اعلام بار اطاقدار گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/room-truck/ اعلام بار بغلدار چادری گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/curtain-side/ اعلام بار کمپرسی گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/dumper/ اعلام بار بغلدار معمولی البرز: ۵ بارhttps://bijack.ir/loadboard/alborz/side-truck/🛻 اعلام بار وانت مرکزی: ۵ بارhttps://bijack.ir/loadboard/markazi/pickup/ اعلام بار کامیونت آذربایجان غربی: ۵ بارhttps://bijack.ir/loadboard/west-azerbaijan/light-truck/ اعلام بار کفی زنجان: ۵ بارhttps://bijack.ir/loadboard/zanjan/flatbed/🛻 اعلام بار وانت یزد: ۵ بارhttps://bijack.ir/loadboard/yazd/pickup/ اعلام بار بغلدار معمولی گلستان: ۵ بارhttps://bijack.ir/loadboard/golestan/side-truck/ اعلام بار مسقف تهران: ۴ بارhttps://bijack.ir/loadboard/tehran/box-truck/ اعلام بار یخچالدار تهران: ۴ بارhttps://bijack.ir/loadboard/tehran/refrigerated/ اعلام بار مسقف قم: ۴ بارhttps://bijack.ir/loadboard/qom/box-truck/ اعلام بار یخچالدار قم: ۴ بارhttps://bijack.ir/loadboard/qom/refrigerated/ اعلام بار اطاقدار البرز: ۴ بارhttps://bijack.ir/loadboard/alborz/room-truck/ اعلام بار کمپرسی البرز: ۴ بارhttps://bijack.ir/loadboard/alborz/dumper/ اعلام بار بغلدار معمولی خراسان رضوی: ۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/side-truck/ اعلام بار مخزندار خراسان رضوی: ۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/tanker/🛻 اعلام بار وانت خراسان شمالی: ۴ بارhttps://bijack.ir/loadboard/north-khorasan/pickup/"
+  },
+  {
+    "id": 20,
+    "message": "bale:bijack_lb:2958503531343075926",
+    "at": 1797780977759,
+    "action": "edit",
+    "detail": "ادامه بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۲ از ۴: اعلام بار یخچالدار خوزستان: ۴ بارhttps://bijack.ir/loadboard/khuzestan/refrigerated/ اعلام بار کفی کرمان: ۴ بارhttps://bijack.ir/loadboard/kerman/flatbed/ اعلام بار بغلدار چادری آذربایجان غربی: ۴ بارhttps://bijack.ir/loadboard/west-azerbaijan/curtain-side/ اعلام بار کمپرسی زنجان: ۴ بارhttps://bijack.ir/loadboard/zanjan/dumper/🛻 اعلام بار وانت اردبیل: ۴ بارhttps://bijack.ir/loadboard/ardabil/pickup/ اعلام بار کفی یزد: ۴ بارhttps://bijack.ir/loadboard/yazd/flatbed/ اعلام بار بغلدار معمولی قم: ۳ بارhttps://bijack.ir/loadboard/qom/side-truck/ اعلام بار کامیونت قم: ۳ بارhttps://bijack.ir/loadboard/qom/light-truck/ اعلام بار اطاقدار مازندران: ۳ بارhttps://bijack.ir/loadboard/mazandaran/room-truck/ اعلام بار کامیونت مازندران: ۳ بارhttps://bijack.ir/loadboard/mazandaran/light-truck/ اعلام بار یخچالدار البرز: ۳ بارhttps://bijack.ir/loadboard/alborz/refrigerated/ اعلام بار یخچالدار آذربایجان شرقی: ۳ بارhttps://bijack.ir/loadboard/east-azerbaijan/refrigerated/ اعلام بار کفی فارس: ۳ بارhttps://bijack.ir/loadboard/fars/flatbed/ اعلام بار کمپرسی فارس: ۳ بارhttps://bijack.ir/loadboard/fars/dumper/ اعلام بار یخچالدار فارس: ۳ بارhttps://bijack.ir/loadboard/fars/refrigerated/ اعلام بار بغلدار چادری کرمان: ۳ بارhttps://bijack.ir/loadboard/kerman/curtain-side/ اعلام بار کفی مرکزی: ۳ بارhttps://bijack.ir/loadboard/markazi/flatbed/ اعلام بار کفی گیلان: ۳ بارhttps://bijack.ir/loadboard/gilan/flatbed/ اعلام بار کمپرسی گیلان: ۳ بارhttps://bijack.ir/loadboard/gilan/dumper/ اعلام بار یخچالدار آذربایجان غربی: ۳ بارhttps://bijack.ir/loadboard/west-azerbaijan/refrigerated/ اعلام بار اطاقدار زنجان: ۳ بارhttps://bijack.ir/loadboard/zanjan/room-truck/ اعلام بار بغلدار چادری همدان: ۳ بارhttps://bijack.ir/loadboard/hamedan/curtain-side/ اعلام بار بغلدار چادری یزد: ۳ بارhttps://bijack.ir/loadboard/yazd/curtain-side/ اعلام بار کفی تهران: ۲ بارhttps://bijack.ir/loadboard/tehran/flatbed/ اعلام بار اطاقدار قم: ۲ بارhttps://bijack.ir/loadboard/qom/room-truck/ اعلام بار کفی قم: ۲ بارhttps://bijack.ir/loadboard/qom/flatbed/🛻 اعلام بار وانت قزوین: ۲ بارhttps://bijack.ir/loadboard/qazvin/pickup/ اعلام بار یخچالدار قزوین: ۲ بارhttps://bijack.ir/loadboard/qazvin/refrigerated/ اعلام بار کفی مازندران: ۲ بارhttps://bijack.ir/loadboard/mazandaran/flatbed/ اعلام بار یخچالدار مازندران: ۲ بارhttps://bijack.ir/loadboard/mazandaran/refrigerated/ اعلام بار بغلدار چادری البرز: ۲ بارhttps://bijack.ir/loadboard/alborz/curtain-side/ اعلام بار بغلدار معمولی آذربایجان شرقی: ۲ بارhttps://bijack.ir/loadboard/east-azerbaijan/side-truck/🛻 اعلام بار وانت خوزستان: ۲ بارhttps://bijack.ir/loadboard/khuzestan/pickup/ اعلام بار مخزندار فارس: ۲ بارhttps://bijack.ir/loadboard/fars/tanker/ اعلام بار بغلدار معمولی مرکزی: ۲ بارhttps://bijack.ir/loadboard/markazi/side-truck/ اعلام بار اطاقدار گیلان: ۲ بارhttps://bijack.ir/loadboard/gilan/room-truck/ اعلام بار بغلدار معمولی گیلان: ۲ بارhttps://bijack.ir/loadboard/gilan/side-truck/ اعلام بار بغلدار چادری اردبیل: ۲ بارhttps://bijack.ir/loadboard/ardabil/curtain-side/ اعلام بار کفی اردبیل: ۲ بارhttps://bijack.ir/loadboard/ardabil/flatbed/ اعلام بار مخزندار یزد: ۲ بارhttps://bijack.ir/loadboard/yazd/tanker/ اعلام بار کانتینردار یزد: ۲ بارhttps://bijack.ir/loadboard/yazd/container/ اعلام بار بغلدار چادری بوشهر: ۲ بارhttps://bijack.ir/loadboard/bushehr/curtain-side/ اعلام بار کفی بوشهر: ۲ بارhttps://bijack.ir/loadboard/bushehr/flatbed/ اعلام بار بغلدار معمولی تهران: ۱ بارhttps://bijack.ir/loadboard/tehran/side-truck/ اعلام بار مخزندار تهران: ۱ بارhttps://bijack.ir/loadboard/tehran/tanker/۷۱۲:۳۲\nادامه بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۲ از ۴: اعلام بار یخچالدار خوزستان: ۴ بارhttps://bijack.ir/loadboard/khuzestan/refrigerated/ اعلام بار کفی کرمان: ۴ بارhttps://bijack.ir/loadboard/kerman/flatbed/ اعلام بار بغلدار چادری آذربایجان غربی: ۴ بارhttps://bijack.ir/loadboard/west-azerbaijan/curtain-side/ اعلام بار کمپرسی زنجان: ۴ بارhttps://bijack.ir/loadboard/zanjan/dumper/🛻 اعلام بار وانت اردبیل: ۴ بارhttps://bijack.ir/loadboard/ardabil/pickup/ اعلام بار کفی یزد: ۴ بارhttps://bijack.ir/loadboard/yazd/flatbed/ اعلام بار بغلدار معمولی قم: ۳ بارhttps://bijack.ir/loadboard/qom/side-truck/ اعلام بار کامیونت قم: ۳ بارhttps://bijack.ir/loadboard/qom/light-truck/ اعلام بار اطاقدار مازندران: ۳ بارhttps://bijack.ir/loadboard/mazandaran/room-truck/ اعلام بار کامیونت مازندران: ۳ بارhttps://bijack.ir/loadboard/mazandaran/light-truck/ اعلام بار یخچالدار البرز: ۳ بارhttps://bijack.ir/loadboard/alborz/refrigerated/ اعلام بار یخچالدار آذربایجان شرقی: ۳ بارhttps://bijack.ir/loadboard/east-azerbaijan/refrigerated/ اعلام بار کفی فارس: ۳ بارhttps://bijack.ir/loadboard/fars/flatbed/ اعلام بار کمپرسی فارس: ۳ بارhttps://bijack.ir/loadboard/fars/dumper/ اعلام بار یخچالدار فارس: ۳ بارhttps://bijack.ir/loadboard/fars/refrigerated/ اعلام بار بغلدار چادری کرمان: ۳ بارhttps://bijack.ir/loadboard/kerman/curtain-side/ اعلام بار کفی مرکزی: ۳ بارhttps://bijack.ir/loadboard/markazi/flatbed/ اعلام بار کفی گیلان: ۳ بارhttps://bijack.ir/loadboard/gilan/flatbed/ اعلام بار کمپرسی گیلان: ۳ بارhttps://bijack.ir/loadboard/gilan/dumper/ اعلام بار یخچالدار آذربایجان غربی: ۳ بارhttps://bijack.ir/loadboard/west-azerbaijan/refrigerated/ اعلام بار اطاقدار زنجان: ۳ بارhttps://bijack.ir/loadboard/zanjan/room-truck/ اعلام بار بغلدار چادری همدان: ۳ بارhttps://bijack.ir/loadboard/hamedan/curtain-side/ اعلام بار بغلدار چادری یزد: ۳ بارhttps://bijack.ir/loadboard/yazd/curtain-side/ اعلام بار کفی تهران: ۲ بارhttps://bijack.ir/loadboard/tehran/flatbed/ اعلام بار اطاقدار قم: ۲ بارhttps://bijack.ir/loadboard/qom/room-truck/ اعلام بار کفی قم: ۲ بارhttps://bijack.ir/loadboard/qom/flatbed/🛻 اعلام بار وانت قزوین: ۲ بارhttps://bijack.ir/loadboard/qazvin/pickup/ اعلام بار یخچالدار قزوین: ۲ بارhttps://bijack.ir/loadboard/qazvin/refrigerated/ اعلام بار کفی مازندران: ۲ بارhttps://bijack.ir/loadboard/mazandaran/flatbed/ اعلام بار یخچالدار مازندران: ۲ بارhttps://bijack.ir/loadboard/mazandaran/refrigerated/ اعلام بار بغلدار چادری البرز: ۲ بارhttps://bijack.ir/loadboard/alborz/curtain-side/ اعلام بار بغلدار معمولی آذربایجان شرقی: ۲ بارhttps://bijack.ir/loadboard/east-azerbaijan/side-truck/🛻 اعلام بار وانت خوزستان: ۲ بارhttps://bijack.ir/loadboard/khuzestan/pickup/ اعلام بار مخزندار فارس: ۲ بارhttps://bijack.ir/loadboard/fars/tanker/ اعلام بار بغلدار معمولی مرکزی: ۲ بارhttps://bijack.ir/loadboard/markazi/side-truck/ اعلام بار اطاقدار گیلان: ۲ بارhttps://bijack.ir/loadboard/gilan/room-truck/ اعلام بار بغلدار معمولی گیلان: ۲ بارhttps://bijack.ir/loadboard/gilan/side-truck/ اعلام بار بغلدار چادری اردبیل: ۲ بارhttps://bijack.ir/loadboard/ardabil/curtain-side/ اعلام بار کفی اردبیل: ۲ بارhttps://bijack.ir/loadboard/ardabil/flatbed/ اعلام بار مخزندار یزد: ۲ بارhttps://bijack.ir/loadboard/yazd/tanker/ اعلام بار کانتینردار یزد: ۲ بارhttps://bijack.ir/loadboard/yazd/container/ اعلام بار بغلدار چادری بوشهر: ۲ بارhttps://bijack.ir/loadboard/bushehr/curtain-side/ اعلام بار کفی بوشهر: ۲ بارhttps://bijack.ir/loadboard/bushehr/flatbed/ اعلام بار بغلدار معمولی تهران: ۱ بارhttps://bijack.ir/loadboard/tehran/side-truck/ اعلام بار مخزندار تهران: ۱ بارhttps://bijack.ir/loadboard/tehran/tanker/"
+  },
+  {
+    "id": 21,
+    "message": "bale:bijack_lb:3801488448350868135",
+    "at": 1797780977759,
+    "action": "edit",
+    "detail": "ادامه بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۳ از ۴: اعلام بار بغلدار چادری قم: ۱ بارhttps://bijack.ir/loadboard/qom/curtain-side/ اعلام بار مخزندار قم: ۱ بارhttps://bijack.ir/loadboard/qom/tanker/ اعلام بار بغلدار معمولی قزوین: ۱ بارhttps://bijack.ir/loadboard/qazvin/side-truck/ اعلام بار بغلدار چادری قزوین: ۱ بارhttps://bijack.ir/loadboard/qazvin/curtain-side/ اعلام بار کامیونت قزوین: ۱ بارhttps://bijack.ir/loadboard/qazvin/light-truck/ اعلام بار بغلدار چادری مازندران: ۱ بارhttps://bijack.ir/loadboard/mazandaran/curtain-side/ اعلام بار مخزندار البرز: ۱ بارhttps://bijack.ir/loadboard/alborz/tanker/ اعلام بار مسقف البرز: ۱ بارhttps://bijack.ir/loadboard/alborz/box-truck/ اعلام بار کامیونت البرز: ۱ بارhttps://bijack.ir/loadboard/alborz/light-truck/ اعلام بار اطاقدار اصفهان: ۱ بارhttps://bijack.ir/loadboard/isfahan/room-truck/ اعلام بار بغلدار معمولی اصفهان: ۱ بارhttps://bijack.ir/loadboard/isfahan/side-truck/ اعلام بار مسقف اصفهان: ۱ بارhttps://bijack.ir/loadboard/isfahan/box-truck/ اعلام بار کمپرسی اصفهان: ۱ بارhttps://bijack.ir/loadboard/isfahan/dumper/ اعلام بار اطاقدار آذربایجان شرقی: ۱ بارhttps://bijack.ir/loadboard/east-azerbaijan/room-truck/ اعلام بار مسقف آذربایجان شرقی: ۱ بارhttps://bijack.ir/loadboard/east-azerbaijan/box-truck/ اعلام بار کامیونت آذربایجان شرقی: ۱ بارhttps://bijack.ir/loadboard/east-azerbaijan/light-truck/ اعلام بار کمپرسی آذربایجان شرقی: ۱ بارhttps://bijack.ir/loadboard/east-azerbaijan/dumper/ اعلام بار کمپرسی خراسان رضوی: ۱ بارhttps://bijack.ir/loadboard/razavi-khorasan/dumper/ اعلام بار بغلدار معمولی خراسان شمالی: ۱ بارhttps://bijack.ir/loadboard/north-khorasan/side-truck/ اعلام بار کفی خراسان شمالی: ۱ بارhttps://bijack.ir/loadboard/north-khorasan/flatbed/🛻 اعلام بار وانت خراسان جنوبی: ۱ بارhttps://bijack.ir/loadboard/south-khorasan/pickup/ اعلام بار اطاقدار خوزستان: ۱ بارhttps://bijack.ir/loadboard/khuzestan/room-truck/ اعلام بار بغلدار چادری خوزستان: ۱ بارhttps://bijack.ir/loadboard/khuzestan/curtain-side/ اعلام بار کامیونت خوزستان: ۱ بارhttps://bijack.ir/loadboard/khuzestan/light-truck/ اعلام بار اطاقدار فارس: ۱ بارhttps://bijack.ir/loadboard/fars/room-truck/🛻 اعلام بار وانت فارس: ۱ بارhttps://bijack.ir/loadboard/fars/pickup/ اعلام بار اطاقدار کرمان: ۱ بارhttps://bijack.ir/loadboard/kerman/room-truck/ اعلام بار یخچالدار کرمان: ۱ بارhttps://bijack.ir/loadboard/kerman/refrigerated/ اعلام بار مخزندار مرکزی: ۱ بارhttps://bijack.ir/loadboard/markazi/tanker/ اعلام بار کشنده مرکزی: ۱ بارhttps://bijack.ir/loadboard/markazi/tractor/ اعلام بار کمپرسی مرکزی: ۱ بارhttps://bijack.ir/loadboard/markazi/dumper/ اعلام بار یخچالدار گیلان: ۱ بارhttps://bijack.ir/loadboard/gilan/refrigerated/ اعلام بار اطاقدار آذربایجان غربی: ۱ بارhttps://bijack.ir/loadboard/west-azerbaijan/room-truck/🛻 اعلام بار وانت آذربایجان غربی: ۱ بارhttps://bijack.ir/loadboard/west-azerbaijan/pickup/ اعلام بار یخچالدار سیستان و بلوچستان: ۱ بارhttps://bijack.ir/loadboard/sistan-baluchestan/refrigerated/ اعلام بار مخزندار هرمزگان: ۱ بارhttps://bijack.ir/loadboard/hormozgan/tanker/ اعلام بار کفی هرمزگان: ۱ بارhttps://bijack.ir/loadboard/hormozgan/flatbed/ اعلام بار بغلدار معمولی زنجان: ۱ بارhttps://bijack.ir/loadboard/zanjan/side-truck/ اعلام بار بغلدار چادری زنجان: ۱ بارhttps://bijack.ir/loadboard/zanjan/curtain-side/🛻 اعلام بار وانت زنجان: ۱ بارhttps://bijack.ir/loadboard/zanjan/pickup/ اعلام بار کفی همدان: ۱ بارhttps://bijack.ir/loadboard/hamedan/flatbed/🛻 اعلام بار وانت چهارمحال و بختیاری: ۱ بارhttps://bijack.ir/loadboard/chaharmahal-bakhtiari/pickup/🛻 اعلام بار وانت سمنان: ۱ بارhttps://bijack.ir/loadboard/semnan/pickup/ اعلام بار کفی سمنان: ۱ بارhttps://bijack.ir/loadboard/semnan/flatbed/۱۱۱۲:۳۳\nادامه بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۳ از ۴: اعلام بار بغلدار چادری قم: ۱ بارhttps://bijack.ir/loadboard/qom/curtain-side/ اعلام بار مخزندار قم: ۱ بارhttps://bijack.ir/loadboard/qom/tanker/ اعلام بار بغلدار معمولی قزوین: ۱ بارhttps://bijack.ir/loadboard/qazvin/side-truck/ اعلام بار بغلدار چادری قزوین: ۱ بارhttps://bijack.ir/loadboard/qazvin/curtain-side/ اعلام بار کامیونت قزوین: ۱ بارhttps://bijack.ir/loadboard/qazvin/light-truck/ اعلام بار بغلدار چادری مازندران: ۱ بارhttps://bijack.ir/loadboard/mazandaran/curtain-side/ اعلام بار مخزندار البرز: ۱ بارhttps://bijack.ir/loadboard/alborz/tanker/ اعلام بار مسقف البرز: ۱ بارhttps://bijack.ir/loadboard/alborz/box-truck/ اعلام بار کامیونت البرز: ۱ بارhttps://bijack.ir/loadboard/alborz/light-truck/ اعلام بار اطاقدار اصفهان: ۱ بارhttps://bijack.ir/loadboard/isfahan/room-truck/ اعلام بار بغلدار معمولی اصفهان: ۱ بارhttps://bijack.ir/loadboard/isfahan/side-truck/ اعلام بار مسقف اصفهان: ۱ بارhttps://bijack.ir/loadboard/isfahan/box-truck/ اعلام بار کمپرسی اصفهان: ۱ بارhttps://bijack.ir/loadboard/isfahan/dumper/ اعلام بار اطاقدار آذربایجان شرقی: ۱ بارhttps://bijack.ir/loadboard/east-azerbaijan/room-truck/ اعلام بار مسقف آذربایجان شرقی: ۱ بارhttps://bijack.ir/loadboard/east-azerbaijan/box-truck/ اعلام بار کامیونت آذربایجان شرقی: ۱ بارhttps://bijack.ir/loadboard/east-azerbaijan/light-truck/ اعلام بار کمپرسی آذربایجان شرقی: ۱ بارhttps://bijack.ir/loadboard/east-azerbaijan/dumper/ اعلام بار کمپرسی خراسان رضوی: ۱ بارhttps://bijack.ir/loadboard/razavi-khorasan/dumper/ اعلام بار بغلدار معمولی خراسان شمالی: ۱ بارhttps://bijack.ir/loadboard/north-khorasan/side-truck/ اعلام بار کفی خراسان شمالی: ۱ بارhttps://bijack.ir/loadboard/north-khorasan/flatbed/🛻 اعلام بار وانت خراسان جنوبی: ۱ بارhttps://bijack.ir/loadboard/south-khorasan/pickup/ اعلام بار اطاقدار خوزستان: ۱ بارhttps://bijack.ir/loadboard/khuzestan/room-truck/ اعلام بار بغلدار چادری خوزستان: ۱ بارhttps://bijack.ir/loadboard/khuzestan/curtain-side/ اعلام بار کامیونت خوزستان: ۱ بارhttps://bijack.ir/loadboard/khuzestan/light-truck/ اعلام بار اطاقدار فارس: ۱ بارhttps://bijack.ir/loadboard/fars/room-truck/🛻 اعلام بار وانت فارس: ۱ بارhttps://bijack.ir/loadboard/fars/pickup/ اعلام بار اطاقدار کرمان: ۱ بارhttps://bijack.ir/loadboard/kerman/room-truck/ اعلام بار یخچالدار کرمان: ۱ بارhttps://bijack.ir/loadboard/kerman/refrigerated/ اعلام بار مخزندار مرکزی: ۱ بارhttps://bijack.ir/loadboard/markazi/tanker/ اعلام بار کشنده مرکزی: ۱ بارhttps://bijack.ir/loadboard/markazi/tractor/ اعلام بار کمپرسی مرکزی: ۱ بارhttps://bijack.ir/loadboard/markazi/dumper/ اعلام بار یخچالدار گیلان: ۱ بارhttps://bijack.ir/loadboard/gilan/refrigerated/ اعلام بار اطاقدار آذربایجان غربی: ۱ بارhttps://bijack.ir/loadboard/west-azerbaijan/room-truck/🛻 اعلام بار وانت آذربایجان غربی: ۱ بارhttps://bijack.ir/loadboard/west-azerbaijan/pickup/ اعلام بار یخچالدار سیستان و بلوچستان: ۱ بارhttps://bijack.ir/loadboard/sistan-baluchestan/refrigerated/ اعلام بار مخزندار هرمزگان: ۱ بارhttps://bijack.ir/loadboard/hormozgan/tanker/ اعلام بار کفی هرمزگان: ۱ بارhttps://bijack.ir/loadboard/hormozgan/flatbed/ اعلام بار بغلدار معمولی زنجان: ۱ بارhttps://bijack.ir/loadboard/zanjan/side-truck/ اعلام بار بغلدار چادری زنجان: ۱ بارhttps://bijack.ir/loadboard/zanjan/curtain-side/🛻 اعلام بار وانت زنجان: ۱ بارhttps://bijack.ir/loadboard/zanjan/pickup/ اعلام بار کفی همدان: ۱ بارhttps://bijack.ir/loadboard/hamedan/flatbed/🛻 اعلام بار وانت چهارمحال و بختیاری: ۱ بارhttps://bijack.ir/loadboard/chaharmahal-bakhtiari/pickup/🛻 اعلام بار وانت سمنان: ۱ بارhttps://bijack.ir/loadboard/semnan/pickup/ اعلام بار کفی سمنان: ۱ بارhttps://bijack.ir/loadboard/semnan/flatbed/"
+  },
+  {
+    "id": 67,
+    "message": "bale:bijack_lb:57827058992073195",
+    "at": 1797936500369,
+    "action": "edit",
+    "detail": "#بومهن به #سرچاهاننوع بار: #كندو_زنبور_عسلبارگیر: #بغلدار_معمولیردیف بار اعلامی: 70464اعلام کننده: فرزاد شفیعیشماره تماس: 09122109688مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70464/ اعلام بار سراسری بیجک۷۸:۱۸\n#بومهن به #سرچاهاننوع بار: #كندو_زنبور_عسلبارگیر: #بغلدار_معمولیردیف بار اعلامی: 70464اعلام کننده: فرزاد شفیعیشماره تماس: 09122109688مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70464/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 22,
+    "message": "bale:bijack_lb:4588556346381712726",
+    "at": 1797780977759,
+    "action": "edit",
+    "detail": "ادامه بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۴ از ۴: اعلام بار بغلدار معمولی اردبیل: ۱ بارhttps://bijack.ir/loadboard/ardabil/side-truck/ اعلام بار بغلدار معمولی یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/side-truck/ اعلام بار یخچالدار یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/refrigerated/ اعلام بار بغلدار معمولی بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/side-truck/ اعلام بار یخچالدار بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/refrigerated/۱۲۱۲:۳۴\nادامه بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۴ از ۴: اعلام بار بغلدار معمولی اردبیل: ۱ بارhttps://bijack.ir/loadboard/ardabil/side-truck/ اعلام بار بغلدار معمولی یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/side-truck/ اعلام بار یخچالدار یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/refrigerated/ اعلام بار بغلدار معمولی بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/side-truck/ اعلام بار یخچالدار بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/refrigerated/"
+  },
+  {
+    "id": 23,
+    "message": "bale:bijack_lb:6271415578430045210",
+    "at": 1797780977759,
+    "action": "edit",
+    "detail": "#فين_کاشان به #دوشنبهنوع بار: #فرش_ماشینیبارگیر: #اطاقدارردیف بار اعلامی: 69750اعلام کننده: امیر عباسیشماره تماس: 09194789679مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69750/ اعلام بار سراسری بیجک۲۱۵:۱۴\n#فين_کاشان به #دوشنبهنوع بار: #فرش_ماشینیبارگیر: #اطاقدارردیف بار اعلامی: 69750اعلام کننده: امیر عباسیشماره تماس: 09194789679مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69750/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 24,
+    "message": "bale:ebrahimioilshop:-6776549804540013404",
+    "at": 1797782161766,
+    "action": "edit",
+    "detail": "ترن مشهد : در حال پیگیری.........۷۱۳:۱۹\nترن مشهد : در حال پیگیری........."
+  },
+  {
+    "id": 25,
+    "message": "bale:bijack_lb_pickup:457629080803879903",
+    "at": 1797782161827,
+    "action": "edit",
+    "detail": "🛻 شيراز فارس ← تهرانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69742/۱۱۱۴:۰۴\n🛻 شيراز فارس ← تهرانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69742/"
+  },
+  {
+    "id": 26,
+    "message": "bale:ebrahimioilshop:-2025217437182163654",
+    "at": 1797782161766,
+    "action": "edit",
+    "detail": "تک به تام روانکار مشهد ؛ در حال اقدام ..........۲۱۱:۴۳\nتک به تام روانکار مشهد ؛ در حال اقدام .........."
+  },
+  {
+    "id": 27,
+    "message": "bale:bijack_lb_pickup:9072016698814400346",
+    "at": 1797782161827,
+    "action": "edit",
+    "detail": "🛻 شيراز فارس ← بندربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69743/۱۱۱۴:۰۴\n🛻 شيراز فارس ← بندربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69743/"
+  },
+  {
+    "id": 28,
+    "message": "bale:bijack_lb_pickup:4748059888990284205",
+    "at": 1797782161827,
+    "action": "edit",
+    "detail": "🛻 كرج ← تهرانکالا: سایرفراورده هاى لبنیاتیبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69753/۳۱۵:۲۸\n🛻 كرج ← تهرانکالا: سایرفراورده هاى لبنیاتیبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69753/"
+  },
+  {
+    "id": 29,
+    "message": "bale:bijack_lb:4588556346381712726",
+    "at": 1797782183686,
+    "action": "edit",
+    "detail": "ادامه بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۴ از ۴: اعلام بار بغلدار معمولی اردبیل: ۱ بارhttps://bijack.ir/loadboard/ardabil/side-truck/ اعلام بار بغلدار معمولی یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/side-truck/ اعلام بار یخچالدار یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/refrigerated/ اعلام بار بغلدار معمولی بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/side-truck/ اعلام بار یخچالدار بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/refrigerated/۱۴۱۲:۳۴\nادامه بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۴ از ۴: اعلام بار بغلدار معمولی اردبیل: ۱ بارhttps://bijack.ir/loadboard/ardabil/side-truck/ اعلام بار بغلدار معمولی یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/side-truck/ اعلام بار یخچالدار یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/refrigerated/ اعلام بار بغلدار معمولی بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/side-truck/ اعلام بار یخچالدار بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/refrigerated/"
+  },
+  {
+    "id": 30,
+    "message": "bale:bijack_lb:6271415578430045210",
+    "at": 1797782183686,
+    "action": "edit",
+    "detail": "#فين_کاشان به #دوشنبهنوع بار: #فرش_ماشینیبارگیر: #اطاقدارردیف بار اعلامی: 69750اعلام کننده: امیر عباسیشماره تماس: 09194789679مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69750/ اعلام بار سراسری بیجک۵۱۵:۱۴\n#فين_کاشان به #دوشنبهنوع بار: #فرش_ماشینیبارگیر: #اطاقدارردیف بار اعلامی: 69750اعلام کننده: امیر عباسیشماره تماس: 09194789679مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69750/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 31,
+    "message": "bale:bijack_lb:858774870116952339",
+    "at": 1797782414886,
+    "action": "edit",
+    "detail": "#قم به #بوشهرنوع بار: #یخچال_لباسشویی_کولر_فرش_و_چند_عدد_کارتنبارگیر: #مسقفردیف بار اعلامی: 69555اعلام کننده: سیدعلیشماره تماس: 09198516708مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69555/ اعلام بار سراسری بیجک۱۱۷۹:۴۰\n#قم به #بوشهرنوع بار: #یخچال_لباسشویی_کولر_فرش_و_چند_عدد_کارتنبارگیر: #مسقفردیف بار اعلامی: 69555اعلام کننده: سیدعلیشماره تماس: 09198516708مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69555/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 68,
+    "message": "bale:bijack_lb_pickup:219083433746348135",
+    "at": 1797936500465,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← تهرانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70488/۸۸:۵۸\n🛻 اصفهان ← تهرانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70488/"
+  },
+  {
+    "id": 71,
+    "message": "bale:bijack_lb:440043520313824538",
+    "at": 1797936500369,
+    "action": "edit",
+    "detail": "#قزوين به #يزدنوع بار: #همه_چیزبارگیر: #کفیردیف بار اعلامی: 70474اعلام کننده: محمد توکل اردکانیشماره تماس: 09134593321مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70474/ اعلام بار سراسری بیجک۹۸:۳۲\n#قزوين به #يزدنوع بار: #همه_چیزبارگیر: #کفیردیف بار اعلامی: 70474اعلام کننده: محمد توکل اردکانیشماره تماس: 09134593321مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70474/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 32,
+    "message": "bale:bijack_lb:1214392791030265669",
+    "at": 1797782414886,
+    "action": "edit",
+    "detail": "سلام به همه، ساعت بیجکه!بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۱ از ۴:🛻 اعلام بار وانت اصفهان: ۵۹ بارhttps://bijack.ir/loadboard/isfahan/pickup/🛻 اعلام بار وانت تهران: ۴۶ بارhttps://bijack.ir/loadboard/tehran/pickup/ اعلام بار کفی آذربایجان شرقی: ۲۸ بارhttps://bijack.ir/loadboard/east-azerbaijan/flatbed/ اعلام بار مسقف خراسان رضوی: ۲۰ بارhttps://bijack.ir/loadboard/razavi-khorasan/box-truck/🛻 اعلام بار وانت خراسان رضوی: ۱۷ بارhttps://bijack.ir/loadboard/razavi-khorasan/pickup/ اعلام بار کامیونت خراسان رضوی: ۱۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/light-truck/ اعلام بار اطاقدار تهران: ۱۳ بارhttps://bijack.ir/loadboard/tehran/room-truck/🛻 اعلام بار وانت قم: ۱۳ بارhttps://bijack.ir/loadboard/qom/pickup/ اعلام بار بغلدار چادری اصفهان: ۱۳ بارhttps://bijack.ir/loadboard/isfahan/curtain-side/ اعلام بار کفی خوزستان: ۱۲ بارhttps://bijack.ir/loadboard/khuzestan/flatbed/ اعلام بار کامیونت اصفهان: ۱۱ بارhttps://bijack.ir/loadboard/isfahan/light-truck/ اعلام بار کفی اصفهان: ۱۱ بارhttps://bijack.ir/loadboard/isfahan/flatbed/ اعلام بار کانتینردار اصفهان: ۱۰ بارhttps://bijack.ir/loadboard/isfahan/container/ اعلام بار کفی خراسان رضوی: ۹ بارhttps://bijack.ir/loadboard/razavi-khorasan/flatbed/ اعلام بار کامیونت تهران: ۸ بارhttps://bijack.ir/loadboard/tehran/light-truck/ اعلام بار کفی البرز: ۸ بارhttps://bijack.ir/loadboard/alborz/flatbed/ اعلام بار کفی گلستان: ۸ بارhttps://bijack.ir/loadboard/golestan/flatbed/🛻 اعلام بار وانت البرز: ۷ بارhttps://bijack.ir/loadboard/alborz/pickup/🛻 اعلام بار وانت آذربایجان شرقی: ۷ بارhttps://bijack.ir/loadboard/east-azerbaijan/pickup/ اعلام بار بغلدار چادری خراسان رضوی: ۷ بارhttps://bijack.ir/loadboard/razavi-khorasan/curtain-side/ اعلام بار کفی آذربایجان غربی: ۷ بارhttps://bijack.ir/loadboard/west-azerbaijan/flatbed/ اعلام بار بغلدار چادری تهران: ۶ بارhttps://bijack.ir/loadboard/tehran/curtain-side/ اعلام بار کمپرسی قم: ۶ بارhttps://bijack.ir/loadboard/qom/dumper/🛻 اعلام بار وانت مازندران: ۶ بارhttps://bijack.ir/loadboard/mazandaran/pickup/ اعلام بار بغلدار چادری آذربایجان شرقی: ۶ بارhttps://bijack.ir/loadboard/east-azerbaijan/curtain-side/ اعلام بار اطاقدار خراسان رضوی: ۶ بارhttps://bijack.ir/loadboard/razavi-khorasan/room-truck/ اعلام بار اطاقدار گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/room-truck/ اعلام بار بغلدار چادری گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/curtain-side/ اعلام بار کمپرسی گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/dumper/ اعلام بار بغلدار معمولی البرز: ۵ بارhttps://bijack.ir/loadboard/alborz/side-truck/🛻 اعلام بار وانت مرکزی: ۵ بارhttps://bijack.ir/loadboard/markazi/pickup/ اعلام بار کامیونت آذربایجان غربی: ۵ بارhttps://bijack.ir/loadboard/west-azerbaijan/light-truck/ اعلام بار کفی زنجان: ۵ بارhttps://bijack.ir/loadboard/zanjan/flatbed/🛻 اعلام بار وانت یزد: ۵ بارhttps://bijack.ir/loadboard/yazd/pickup/ اعلام بار بغلدار معمولی گلستان: ۵ بارhttps://bijack.ir/loadboard/golestan/side-truck/ اعلام بار مسقف تهران: ۴ بارhttps://bijack.ir/loadboard/tehran/box-truck/ اعلام بار یخچالدار تهران: ۴ بارhttps://bijack.ir/loadboard/tehran/refrigerated/ اعلام بار مسقف قم: ۴ بارhttps://bijack.ir/loadboard/qom/box-truck/ اعلام بار یخچالدار قم: ۴ بارhttps://bijack.ir/loadboard/qom/refrigerated/ اعلام بار اطاقدار البرز: ۴ بارhttps://bijack.ir/loadboard/alborz/room-truck/ اعلام بار کمپرسی البرز: ۴ بارhttps://bijack.ir/loadboard/alborz/dumper/ اعلام بار بغلدار معمولی خراسان رضوی: ۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/side-truck/ اعلام بار مخزندار خراسان رضوی: ۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/tanker/🛻 اعلام بار وانت خراسان شمالی: ۴ بارhttps://bijack.ir/loadboard/north-khorasan/pickup/۱۱۱۲:۳۱\nسلام به همه، ساعت بیجکه!بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۱ از ۴:🛻 اعلام بار وانت اصفهان: ۵۹ بارhttps://bijack.ir/loadboard/isfahan/pickup/🛻 اعلام بار وانت تهران: ۴۶ بارhttps://bijack.ir/loadboard/tehran/pickup/ اعلام بار کفی آذربایجان شرقی: ۲۸ بارhttps://bijack.ir/loadboard/east-azerbaijan/flatbed/ اعلام بار مسقف خراسان رضوی: ۲۰ بارhttps://bijack.ir/loadboard/razavi-khorasan/box-truck/🛻 اعلام بار وانت خراسان رضوی: ۱۷ بارhttps://bijack.ir/loadboard/razavi-khorasan/pickup/ اعلام بار کامیونت خراسان رضوی: ۱۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/light-truck/ اعلام بار اطاقدار تهران: ۱۳ بارhttps://bijack.ir/loadboard/tehran/room-truck/🛻 اعلام بار وانت قم: ۱۳ بارhttps://bijack.ir/loadboard/qom/pickup/ اعلام بار بغلدار چادری اصفهان: ۱۳ بارhttps://bijack.ir/loadboard/isfahan/curtain-side/ اعلام بار کفی خوزستان: ۱۲ بارhttps://bijack.ir/loadboard/khuzestan/flatbed/ اعلام بار کامیونت اصفهان: ۱۱ بارhttps://bijack.ir/loadboard/isfahan/light-truck/ اعلام بار کفی اصفهان: ۱۱ بارhttps://bijack.ir/loadboard/isfahan/flatbed/ اعلام بار کانتینردار اصفهان: ۱۰ بارhttps://bijack.ir/loadboard/isfahan/container/ اعلام بار کفی خراسان رضوی: ۹ بارhttps://bijack.ir/loadboard/razavi-khorasan/flatbed/ اعلام بار کامیونت تهران: ۸ بارhttps://bijack.ir/loadboard/tehran/light-truck/ اعلام بار کفی البرز: ۸ بارhttps://bijack.ir/loadboard/alborz/flatbed/ اعلام بار کفی گلستان: ۸ بارhttps://bijack.ir/loadboard/golestan/flatbed/🛻 اعلام بار وانت البرز: ۷ بارhttps://bijack.ir/loadboard/alborz/pickup/🛻 اعلام بار وانت آذربایجان شرقی: ۷ بارhttps://bijack.ir/loadboard/east-azerbaijan/pickup/ اعلام بار بغلدار چادری خراسان رضوی: ۷ بارhttps://bijack.ir/loadboard/razavi-khorasan/curtain-side/ اعلام بار کفی آذربایجان غربی: ۷ بارhttps://bijack.ir/loadboard/west-azerbaijan/flatbed/ اعلام بار بغلدار چادری تهران: ۶ بارhttps://bijack.ir/loadboard/tehran/curtain-side/ اعلام بار کمپرسی قم: ۶ بارhttps://bijack.ir/loadboard/qom/dumper/🛻 اعلام بار وانت مازندران: ۶ بارhttps://bijack.ir/loadboard/mazandaran/pickup/ اعلام بار بغلدار چادری آذربایجان شرقی: ۶ بارhttps://bijack.ir/loadboard/east-azerbaijan/curtain-side/ اعلام بار اطاقدار خراسان رضوی: ۶ بارhttps://bijack.ir/loadboard/razavi-khorasan/room-truck/ اعلام بار اطاقدار گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/room-truck/ اعلام بار بغلدار چادری گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/curtain-side/ اعلام بار کمپرسی گلستان: ۶ بارhttps://bijack.ir/loadboard/golestan/dumper/ اعلام بار بغلدار معمولی البرز: ۵ بارhttps://bijack.ir/loadboard/alborz/side-truck/🛻 اعلام بار وانت مرکزی: ۵ بارhttps://bijack.ir/loadboard/markazi/pickup/ اعلام بار کامیونت آذربایجان غربی: ۵ بارhttps://bijack.ir/loadboard/west-azerbaijan/light-truck/ اعلام بار کفی زنجان: ۵ بارhttps://bijack.ir/loadboard/zanjan/flatbed/🛻 اعلام بار وانت یزد: ۵ بارhttps://bijack.ir/loadboard/yazd/pickup/ اعلام بار بغلدار معمولی گلستان: ۵ بارhttps://bijack.ir/loadboard/golestan/side-truck/ اعلام بار مسقف تهران: ۴ بارhttps://bijack.ir/loadboard/tehran/box-truck/ اعلام بار یخچالدار تهران: ۴ بارhttps://bijack.ir/loadboard/tehran/refrigerated/ اعلام بار مسقف قم: ۴ بارhttps://bijack.ir/loadboard/qom/box-truck/ اعلام بار یخچالدار قم: ۴ بارhttps://bijack.ir/loadboard/qom/refrigerated/ اعلام بار اطاقدار البرز: ۴ بارhttps://bijack.ir/loadboard/alborz/room-truck/ اعلام بار کمپرسی البرز: ۴ بارhttps://bijack.ir/loadboard/alborz/dumper/ اعلام بار بغلدار معمولی خراسان رضوی: ۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/side-truck/ اعلام بار مخزندار خراسان رضوی: ۴ بارhttps://bijack.ir/loadboard/razavi-khorasan/tanker/🛻 اعلام بار وانت خراسان شمالی: ۴ بارhttps://bijack.ir/loadboard/north-khorasan/pickup/"
+  },
+  {
+    "id": 33,
+    "message": "bale:bijack_lb:4588556346381712726",
+    "at": 1797782414886,
+    "action": "edit",
+    "detail": "ادامه بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۴ از ۴: اعلام بار بغلدار معمولی اردبیل: ۱ بارhttps://bijack.ir/loadboard/ardabil/side-truck/ اعلام بار بغلدار معمولی یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/side-truck/ اعلام بار یخچالدار یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/refrigerated/ اعلام بار بغلدار معمولی بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/side-truck/ اعلام بار یخچالدار بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/refrigerated/۱۵۱۲:۳۴\nادامه بار فردا رو بستی؟بارهای ثبت‌شده امروز — ۴ از ۴: اعلام بار بغلدار معمولی اردبیل: ۱ بارhttps://bijack.ir/loadboard/ardabil/side-truck/ اعلام بار بغلدار معمولی یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/side-truck/ اعلام بار یخچالدار یزد: ۱ بارhttps://bijack.ir/loadboard/yazd/refrigerated/ اعلام بار بغلدار معمولی بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/side-truck/ اعلام بار یخچالدار بوشهر: ۱ بارhttps://bijack.ir/loadboard/bushehr/refrigerated/"
+  },
+  {
+    "id": 34,
+    "message": "bale:bijack_lb:6271415578430045210",
+    "at": 1797782414886,
+    "action": "edit",
+    "detail": "#فين_کاشان به #دوشنبهنوع بار: #فرش_ماشینیبارگیر: #اطاقدارردیف بار اعلامی: 69750اعلام کننده: امیر عباسیشماره تماس: 09194789679مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69750/ اعلام بار سراسری بیجک۶۱۵:۱۴\n#فين_کاشان به #دوشنبهنوع بار: #فرش_ماشینیبارگیر: #اطاقدارردیف بار اعلامی: 69750اعلام کننده: امیر عباسیشماره تماس: 09194789679مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/69750/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 35,
+    "message": "bale:elambarneysan:6794443123286458351",
+    "at": 1797782418707,
+    "action": "edit",
+    "detail": "درود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲۲۴۳۲۱۸:۴۳\nدرود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲"
+  },
+  {
+    "id": 36,
+    "message": "bale:elambarneysan:8954736269446269627",
+    "at": 1797782418707,
+    "action": "edit",
+    "detail": "نیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی۳۳۵۳۶:۳۴\nنیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی"
+  },
+  {
+    "id": 37,
+    "message": "bale:logestic_bapgroup:-1095593930077249368",
+    "at": 1797782698471,
+    "action": "edit",
+    "detail": "اطلاع رسانی به رانندگان محترم باسلام شرکت بنا افرین پارس در تاریخ 1405.08.30بارگیره= تریلی کفی . تریلی کفی 13.6. کمپرسیبارگیری به صورت 24ساعته صورت میگیرد. مبدا بارگیری= از شهرک صنعتی رازی مقصد =شهرک صنعتی کمشچهوزن بار=24تننوع بار=قطعات بتنی مبلغ کرایه =10میلیونجهت هماهنگی با شماره زیر تماس بگیرید=09911767347همراه ما در اپلیکیشن بله . روبیکا . ایتا https://rubika.ir/nullhttps://eitaa.com/logestic_bapgroup@logestic_bapgrouphttps://ble.ir/logestic_bapgroup۵۲۵:۲۲\nاطلاع رسانی به رانندگان محترم باسلام شرکت بنا افرین پارس در تاریخ 1405.08.30بارگیره= تریلی کفی . تریلی کفی 13.6. کمپرسیبارگیری به صورت 24ساعته صورت میگیرد. مبدا بارگیری= از شهرک صنعتی رازی مقصد =شهرک صنعتی کمشچهوزن بار=24تننوع بار=قطعات بتنی مبلغ کرایه =10میلیونجهت هماهنگی با شماره زیر تماس بگیرید=09911767347همراه ما در اپلیکیشن بله . روبیکا . ایتا https://rubika.ir/nullhttps://eitaa.com/logestic_bapgroup@logestic_bapgrouphttps://ble.ir/logestic_bapgroup"
+  },
+  {
+    "id": 38,
+    "message": "bale:logestic_bapgroup:-1867585170075685810",
+    "at": 1797782698471,
+    "action": "edit",
+    "detail": "اطلاع رسانی به رانندگان محترم باسلام شرکت بنا افرین پارس در تاریخ1405.08.30بارگیره= تریلی کفی . تریلی کفی 13.60️ترجیحا تریلی کفی بالنی سه محور باشد ️بارگیری به صورت 24ساعته صورت میگیرد. مبدا بارگیری= از شهرک صنعتی رازی مقصد =تهران وزن بار=25تن نوع بار=قطعات بتنی ️مبلغ کرایه =40میلیون 35مبلغ کرایه و 5میلیون انعام راننده میباشد ️جهت هماهنگی با شماره زیر تماس بگیرید=09911767347همراه ما در اپلیکیشن بله . روبیکا . ایتا https://rubika.ir/nullhttps://eitaa.com/logestic_bapgroup@logestic_bapgrouphttps://ble.ir/logestic_bapgroup۵۱۵:۲۲\nاطلاع رسانی به رانندگان محترم باسلام شرکت بنا افرین پارس در تاریخ1405.08.30بارگیره= تریلی کفی . تریلی کفی 13.60️ترجیحا تریلی کفی بالنی سه محور باشد ️بارگیری به صورت 24ساعته صورت میگیرد. مبدا بارگیری= از شهرک صنعتی رازی مقصد =تهران وزن بار=25تن نوع بار=قطعات بتنی ️مبلغ کرایه =40میلیون 35مبلغ کرایه و 5میلیون انعام راننده میباشد ️جهت هماهنگی با شماره زیر تماس بگیرید=09911767347همراه ما در اپلیکیشن بله . روبیکا . ایتا https://rubika.ir/nullhttps://eitaa.com/logestic_bapgroup@logestic_bapgrouphttps://ble.ir/logestic_bapgroup"
+  },
+  {
+    "id": 39,
+    "message": "bale:logestic_bapgroup:-6169035990727761899",
+    "at": 1797782698471,
+    "action": "edit",
+    "detail": "اطلاع رسانی به رانندگان محترم باسلام شرکت بنا افرین پارس در تاریخ 1405.08.30بارگیره= تریلی کفی . تریلی کفی 13.60.تریلی بغلدار . کمپرسیبارگیری به صورت 24ساعته صورت میگیرد. مبدا بارگیری= از شهرک صنعتی رازی مقصد =تهران =.بهشت زهراوزن بار=24تن نوع بار=قطعات بتنی ️مبلغ کرایه =32میلیون کرایه 30میلیون و 2میلیون انعام نقدی رانندهجهت هماهنگی با شماره زیر تماس بگیرید=09911767347همراه ما در اپلیکیشن بله . روبیکا . ایتا https://rubika.ir/nullhttps://eitaa.com/logestic_bapgroup@logestic_bapgrouphttps://ble.ir/logestic_bapgroup۵۲۵:۲۲\nاطلاع رسانی به رانندگان محترم باسلام شرکت بنا افرین پارس در تاریخ 1405.08.30بارگیره= تریلی کفی . تریلی کفی 13.60.تریلی بغلدار . کمپرسیبارگیری به صورت 24ساعته صورت میگیرد. مبدا بارگیری= از شهرک صنعتی رازی مقصد =تهران =.بهشت زهراوزن بار=24تن نوع بار=قطعات بتنی ️مبلغ کرایه =32میلیون کرایه 30میلیون و 2میلیون انعام نقدی رانندهجهت هماهنگی با شماره زیر تماس بگیرید=09911767347همراه ما در اپلیکیشن بله . روبیکا . ایتا https://rubika.ir/nullhttps://eitaa.com/logestic_bapgroup@logestic_bapgrouphttps://ble.ir/logestic_bapgroup"
+  },
+  {
+    "id": 40,
+    "message": "bale:bijack_lb_pickup:4748059888990284205",
+    "at": 1797782996106,
+    "action": "edit",
+    "detail": "🛻 كرج ← تهرانکالا: سایرفراورده هاى لبنیاتیبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69753/۴۱۵:۲۸\n🛻 كرج ← تهرانکالا: سایرفراورده هاى لبنیاتیبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69753/"
+  },
+  {
+    "id": 41,
+    "message": "bale:bijack_lb_pickup:265176691135531786",
+    "at": 1797782996106,
+    "action": "edit",
+    "detail": "🛻 تهران ← يزدبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69758/۱۱۵:۵۸\n🛻 تهران ← يزدبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/69758/"
+  },
+  {
+    "id": 42,
+    "message": "bale:elambarneysan:6794443123286458351",
+    "at": 1797782996840,
+    "action": "edit",
+    "detail": "درود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲۲۴۳۳۱۸:۴۳\nدرود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲"
+  },
+  {
+    "id": 43,
+    "message": "bale:elambarneysan:8954736269446269627",
+    "at": 1797782996840,
+    "action": "edit",
+    "detail": "نیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی۳۳۵۴۶:۳۴\nنیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی"
+  },
+  {
+    "id": 44,
+    "message": "bale:ebrahimioilshop:4961187134604373452",
+    "at": 1797934938957,
+    "action": "edit",
+    "detail": "تک تویین مشهد : در حال پیگیری ...........۱۹۶:۱۴\nتک تویین مشهد : در حال پیگیری ..........."
+  },
+  {
+    "id": 45,
+    "message": "bale:ebrahimioilshop:-7123852853263673799",
+    "at": 1797934938957,
+    "action": "edit",
+    "detail": "ام طوسی مشهد : در حال اقدام...............۱۱۷:۴۷\nام طوسی مشهد : در حال اقدام..............."
+  },
+  {
+    "id": 46,
+    "message": "bale:ebrahimioilshop:-6776549804540013404",
+    "at": 1797934938957,
+    "action": "edit",
+    "detail": "ترن مشهد : در حال پیگیری.........۸۱۳:۱۹\nترن مشهد : در حال پیگیری........."
+  },
+  {
+    "id": 47,
+    "message": "bale:ebrahimioilshop:-1062909033588930684",
+    "at": 1797934938957,
+    "action": "edit",
+    "detail": "هراز مشهد : در حال پیگیری ..............۸۹:۵۰\nهراز مشهد : در حال پیگیری .............."
+  },
+  {
+    "id": 48,
+    "message": "bale:ebrahimioilshop:-2025217437182163654",
+    "at": 1797934938957,
+    "action": "edit",
+    "detail": "تک به تام روانکار مشهد ؛ در حال اقدام ..........۳۱۱:۴۳\nتک به تام روانکار مشهد ؛ در حال اقدام .........."
+  },
+  {
+    "id": 49,
+    "message": "bale:elambariran2:1480664819885747397",
+    "at": 1797934991051,
+    "action": "edit",
+    "detail": "باسلام بارگیری خاک نسوز تریلی کمپرسی مبدا: تبریز مقصد:تیران اصفهان کرایه:تنی ۲میلیون۶۸۶:۳۲\nباسلام بارگیری خاک نسوز تریلی کمپرسی مبدا: تبریز مقصد:تیران اصفهان کرایه:تنی ۲میلیون"
+  },
+  {
+    "id": 50,
+    "message": "bale:elambarneysan:2648359269664770375",
+    "at": 1797934991141,
+    "action": "edit",
+    "detail": "درود بر همگی رانندگان محترمکنار باری موتورسیکلت نیسان و وانت از کرج به زنجان کرایه توافقی ۰۹۲۰۲۱۴۸۰۴۲۱.۳K۱۰:۵۲\nدرود بر همگی رانندگان محترمکنار باری موتورسیکلت نیسان و وانت از کرج به زنجان کرایه توافقی ۰۹۲۰۲۱۴۸۰۴۲"
+  },
+  {
+    "id": 51,
+    "message": "bale:elambariran2:2433229297307875779",
+    "at": 1797934991051,
+    "action": "edit",
+    "detail": "باسلام بارگیری پالت چوبی خالی مبدا: میاندوآب مقصد:اردکان کرایه:۵۰میلیون کل کرایه بارگیر:کفی یا بغل ۱۳/۶۰ تماس:09380604885۳۷۱۸:۵۴\nباسلام بارگیری پالت چوبی خالی مبدا: میاندوآب مقصد:اردکان کرایه:۵۰میلیون کل کرایه بارگیر:کفی یا بغل ۱۳/۶۰ تماس:09380604885"
+  },
+  {
+    "id": 52,
+    "message": "bale:elambarneysan:6794443123286458351",
+    "at": 1797934991141,
+    "action": "edit",
+    "detail": "درود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲۲۴۳۴۱۸:۴۳\nدرود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲"
+  },
+  {
+    "id": 53,
+    "message": "bale:elambarneysan:8954736269446269627",
+    "at": 1797934991141,
+    "action": "edit",
+    "detail": "نیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی۳۳۵۵۶:۳۴\nنیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی"
+  },
+  {
+    "id": 69,
+    "message": "bale:bijack_lb:2173459304304806462",
+    "at": 1797936500369,
+    "action": "edit",
+    "detail": "#تهران به #رودان_هرمزگاننوع بار: #سبد_خاليبارگیر: #بغلدار_چادریردیف بار اعلامی: 70465اعلام کننده: حمزه رضاییشماره تماس: 09139411861مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70465/ اعلام بار سراسری بیجک۹۸:۲۰\n#تهران به #رودان_هرمزگاننوع بار: #سبد_خاليبارگیر: #بغلدار_چادریردیف بار اعلامی: 70465اعلام کننده: حمزه رضاییشماره تماس: 09139411861مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70465/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 54,
+    "message": "bale:elam3:-2794382306256685675",
+    "at": 1797934992064,
+    "action": "edit",
+    "detail": "09918585278🟣🟣 سمنان همه شهرها ارسال گچ با بالاترین کرایه قیامدشت (تهران ) مهران دیوار پیش ساخته پالتی ۲۷ تن تریلی کفی کرایه نقدی قیامدشت (تهران) سومار دیوار پیش ساخته پالتی تریلی کفی ۲۶/۵تن کرایه نقدی سمنان جاسک (بار شخصی می‌باشد و کیلومتر ۴۵ چابهار تخلیه می‌شود ) تریلی کمپرس ده دستگاه تریلی کرایه نقد دامغان بندرعباستریلی کمپرسکرایه نقد مهریز سومار دیوار پیش ساخته تریلی کفی چهار دستگاه تریلی کرایه نقد بارگیری و تخلیه بدون معطلی 09918585278۷۶۱۸:۴۷\n09918585278🟣🟣 سمنان همه شهرها ارسال گچ با بالاترین کرایه قیامدشت (تهران ) مهران دیوار پیش ساخته پالتی ۲۷ تن تریلی کفی کرایه نقدی قیامدشت (تهران) سومار دیوار پیش ساخته پالتی تریلی کفی ۲۶/۵تن کرایه نقدی سمنان جاسک (بار شخصی می‌باشد و کیلومتر ۴۵ چابهار تخلیه می‌شود ) تریلی کمپرس ده دستگاه تریلی کرایه نقد دامغان بندرعباستریلی کمپرسکرایه نقد مهریز سومار دیوار پیش ساخته تریلی کفی چهار دستگاه تریلی کرایه نقد بارگیری و تخلیه بدون معطلی 09918585278"
+  },
+  {
+    "id": 55,
+    "message": "bale:elam3:1463265068489521200",
+    "at": 1797934992064,
+    "action": "edit",
+    "detail": "09918585278🟣🟣 سمنان همه شهرها ارسال گچ با بالاترین کرایه سمنان بندر امام خمینی خاک فله تناژ آزاد تریلی بغلدار و کمپرس کرایه نقدی قیامدشت (تهران) سومار دیوار پیش ساخته پالتی تریلی کفی ۲۶/۵تن کرایه نقدی تخلیه در صف کارگری سمنان جاسک (بار شخصی می‌باشد و کیلومتر ۴۵ چابهار تخلیه می‌شود ) تریلی کمپرس و بغلدار ، ده دستگاه تریلی کرایه نقد دامغان بندرعباستریلی کمپرسکرایه نقد مهریز سومار دیوار پیش ساخته تریلی کفی چهار دستگاه تریلی کرایه نقد بارگیری و تخلیه بدون معطلی تخلیه در صف کارگری 09918585278۳۳۵:۱۴\n09918585278🟣🟣 سمنان همه شهرها ارسال گچ با بالاترین کرایه سمنان بندر امام خمینی خاک فله تناژ آزاد تریلی بغلدار و کمپرس کرایه نقدی قیامدشت (تهران) سومار دیوار پیش ساخته پالتی تریلی کفی ۲۶/۵تن کرایه نقدی تخلیه در صف کارگری سمنان جاسک (بار شخصی می‌باشد و کیلومتر ۴۵ چابهار تخلیه می‌شود ) تریلی کمپرس و بغلدار ، ده دستگاه تریلی کرایه نقد دامغان بندرعباستریلی کمپرسکرایه نقد مهریز سومار دیوار پیش ساخته تریلی کفی چهار دستگاه تریلی کرایه نقد بارگیری و تخلیه بدون معطلی تخلیه در صف کارگری 09918585278"
+  },
+  {
+    "id": 56,
+    "message": "bale:neginexir_channel:-7400097491245982292",
+    "at": 1797935001553,
+    "action": "edit",
+    "detail": "چرا ما ؟ تخصص در نوع خودرو: ما برای هر کالا، ماشینِ متناسب با آن را (از خاور تا تریلی) آماده می‌کنیم تا آسیب به کالا به صفر برسد. امنیت و دقت: استفاده از تجهیزات ایمنی و بسته‌بندی حرفه‌ای برای تثبیت بار در طول مسیر. گزارش‌دهی مستمر: شما همیشه از موقعیت و وضعیت بار خود مطلع هستید؛ شفافیت، اولویت ماست. تعهد به زمان: ما می‌دانیم که زمان در تجارت، پول است؛ رسیدن به‌موقع به مقصد، تضمین شده است. ناوگانِ آماده: دسترسی سریع به ماشین‌های آماده در مسیرهای اصلی.نگین بار؛ همراهِ مطمئن در جاده‌های تجارت۰۹۱۷۰۶۰۸۲۲۳۰۹۱۷۹۱۲۳۸۹۶۵۵۷:۳۸\nچرا ما ؟ تخصص در نوع خودرو: ما برای هر کالا، ماشینِ متناسب با آن را (از خاور تا تریلی) آماده می‌کنیم تا آسیب به کالا به صفر برسد. امنیت و دقت: استفاده از تجهیزات ایمنی و بسته‌بندی حرفه‌ای برای تثبیت بار در طول مسیر. گزارش‌دهی مستمر: شما همیشه از موقعیت و وضعیت بار خود مطلع هستید؛ شفافیت، اولویت ماست. تعهد به زمان: ما می‌دانیم که زمان در تجارت، پول است؛ رسیدن به‌موقع به مقصد، تضمین شده است. ناوگانِ آماده: دسترسی سریع به ماشین‌های آماده در مسیرهای اصلی.نگین بار؛ همراهِ مطمئن در جاده‌های تجارت۰۹۱۷۰۶۰۸۲۲۳۰۹۱۷۹۱۲۳۸۹۶"
+  },
+  {
+    "id": 57,
+    "message": "bale:tabaroktransport:8717906211820884240",
+    "at": 1797935001597,
+    "action": "edit",
+    "detail": "سلام اعلام بار امروز بار چیپس و پفک:شیراز ۵ دستگاه تریلی چادری// صافی ۴۶ م برازجان ۵ دستگاه تریلی چادری// صافی ۵۷ مجهرم ۳ دستگاه تریلی چادری// صافی ۴۸ مگرگان ۲ دستگاه تریلی چادری// صافی ۲۵ ممرودشت ۲ دستگاه تریلی چادری// صافی ۴۵ مگنبد ۲ دستگاه تریلی چادری// صافی ۲۶ مساری ۲ دستگاه تریلی چادری// صافی ۲۶ مگلوگاه مازندران ۱ دستگاه تریلی چادری// صافی ۲۵ م سنندج ۱ دستگاه تریلی چادری// صافی ۴۱ مبابل ۱ دستگاه تریلی چادری// صافی ۲۶ مهمگی امروز بارگیری هست به صورت شبانه روزیتلفن هماهنگی 09150014874۱۴۹:۳۹\nسلام اعلام بار امروز بار چیپس و پفک:شیراز ۵ دستگاه تریلی چادری// صافی ۴۶ م برازجان ۵ دستگاه تریلی چادری// صافی ۵۷ مجهرم ۳ دستگاه تریلی چادری// صافی ۴۸ مگرگان ۲ دستگاه تریلی چادری// صافی ۲۵ ممرودشت ۲ دستگاه تریلی چادری// صافی ۴۵ مگنبد ۲ دستگاه تریلی چادری// صافی ۲۶ مساری ۲ دستگاه تریلی چادری// صافی ۲۶ مگلوگاه مازندران ۱ دستگاه تریلی چادری// صافی ۲۵ م سنندج ۱ دستگاه تریلی چادری// صافی ۴۱ مبابل ۱ دستگاه تریلی چادری// صافی ۲۶ مهمگی امروز بارگیری هست به صورت شبانه روزیتلفن هماهنگی 09150014874"
+  },
+  {
+    "id": 58,
+    "message": "bale:gondoleh:3811691413783794066",
+    "at": 1797935002817,
+    "action": "edit",
+    "detail": "اعلامبار بارگیری ضایعات از اردکان ( یزد )به مقصد:‌ نجف آبادتنی: ۱.۳۳۰.۰۰۰تناژ ۲۵ناوگان کمپرسی بارگیری شنبه ۹/۷ نوع بار سرباره ریز ۰۹۱۳۶۵۹۹۳۰۷۲۱.۹K۱۱:۲۰\nاعلامبار بارگیری ضایعات از اردکان ( یزد )به مقصد:‌ نجف آبادتنی: ۱.۳۳۰.۰۰۰تناژ ۲۵ناوگان کمپرسی بارگیری شنبه ۹/۷ نوع بار سرباره ریز ۰۹۱۳۶۵۹۹۳۰۷"
+  },
+  {
+    "id": 59,
+    "message": "tg:tarabaranmagazine:6608",
+    "at": 1797935019347,
+    "action": "edit",
+    "detail": "🔹در حاشیه هفتمین نمایشگاه بین‌المللی حمل‌ونقل، لجستیک و صنایع وابسته، پنل تخصصی حکمرانی یکپارچه حمل‌ونقل با رویکرد مدیریت مرزی با برنامه‌ریزی ماهنامه ترابران و حضور مدیران و کارشناسان زیر برگزار شد:\n\n🔸آقای پیمان سنندجی، رئیس کمیسیون حمل‌ونقل و لجستیک اتاق بازرگانی تهران\n🔸آقای چنگیز خناری، مدیرکل دفتر ترانزیت گمرک ایران\n🔸جواد هدایتی، کارشناس ارشد حمل‌ونقل بین‌المللی، ترانزیت و مدیریت مرزی\n🔸آقای آرمین حیاتی، مدرس بخش آموزش و عضو بخش حقوقی انجمن شرکت‌های حمل‌ونقل بین‌المللی ایران\n🔸آقای داود تفتی، مدرش دانشگاه و عضو هیئت‌مدیره اتحادیه مالکان کشتی ایران\n🔸آقای سیدمرتضی محمودی، نماینده تهران در مجلس رئیس کمیته حمایت از تولید داخلی\n\nhttps://t.me/tarabaranmagazine\n\nhttps://chat.whatsapp.com/HFbbJmuu4AW4TmHzEbgxl9?mode=gi_t"
+  },
+  {
+    "id": 60,
+    "message": "bale:bijack_lb:7786863995099790918",
+    "at": 1797936500369,
+    "action": "edit",
+    "detail": "دوستان همگی صبح بخیر۵ سالن پربار فعال امروز در بیجک: اعلام بار کامیونت تهران: ۱۶۱ بارhttps://bijack.ir/loadboard/tehran/light-truck/ اعلام بار کامیونت خراسان رضوی: ۱۰۳ بارhttps://bijack.ir/loadboard/razavi-khorasan/light-truck/ اعلام بار کفی آذربایجان غربی: ۸۸ بارhttps://bijack.ir/loadboard/west-azerbaijan/flatbed/ اعلام بار اطاقدار تهران: ۸۶ بارhttps://bijack.ir/loadboard/tehran/room-truck/ اعلام بار مسقف خراسان رضوی: ۸۵ بارhttps://bijack.ir/loadboard/razavi-khorasan/box-truck/بارهای وانت بار فعال در کانال اعلام بار تخصصی وانت بار بیجک:@bijack_lb_pickupجستجوی بارهای فعال در بیجک:https://bijack.ir/loadboard/search/اعلام بار فوری در بیجک:https://bijack.ir/loadboard/announce/۱۸۳:۳۱\nدوستان همگی صبح بخیر۵ سالن پربار فعال امروز در بیجک: اعلام بار کامیونت تهران: ۱۶۱ بارhttps://bijack.ir/loadboard/tehran/light-truck/ اعلام بار کامیونت خراسان رضوی: ۱۰۳ بارhttps://bijack.ir/loadboard/razavi-khorasan/light-truck/ اعلام بار کفی آذربایجان غربی: ۸۸ بارhttps://bijack.ir/loadboard/west-azerbaijan/flatbed/ اعلام بار اطاقدار تهران: ۸۶ بارhttps://bijack.ir/loadboard/tehran/room-truck/ اعلام بار مسقف خراسان رضوی: ۸۵ بارhttps://bijack.ir/loadboard/razavi-khorasan/box-truck/بارهای وانت بار فعال در کانال اعلام بار تخصصی وانت بار بیجک:@bijack_lb_pickupجستجوی بارهای فعال در بیجک:https://bijack.ir/loadboard/search/اعلام بار فوری در بیجک:https://bijack.ir/loadboard/announce/"
+  },
+  {
+    "id": 61,
+    "message": "bale:barsun4818:1957624223545784133",
+    "at": 1797936500390,
+    "action": "edit",
+    "detail": "تو بارسان، کارشناسان با بررسی وزن و مشخصات بارت، خودروی مناسب رو بهت پیشنهاد می‌دن تا جابه‌جایی بار اصولی و مطمئن انجام بشه.از طرفی، بارهای شما تحت پوشش بیمه قرار می‌گیرن تا با خیال آسوده‌تری جابه‌جا بشن. بارسان؛ انتخاب خودروی مناسب، قبل از شروع جابه‌جایی.۲۱۱۲۳۴:۳۹\nتو بارسان، کارشناسان با بررسی وزن و مشخصات بارت، خودروی مناسب رو بهت پیشنهاد می‌دن تا جابه‌جایی بار اصولی و مطمئن انجام بشه.از طرفی، بارهای شما تحت پوشش بیمه قرار می‌گیرن تا با خیال آسوده‌تری جابه‌جا بشن. بارسان؛ انتخاب خودروی مناسب، قبل از شروع جابه‌جایی."
+  },
+  {
+    "id": 62,
+    "message": "bale:bijack_lb_pickup:6180039399196998940",
+    "at": 1797936500465,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← اهوازکالا: انواع خشكباربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70471/۸۸:۳۰\n🛻 اصفهان ← اهوازکالا: انواع خشكباربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70471/"
+  },
+  {
+    "id": 63,
+    "message": "bale:bijack_lb:649912650753077925",
+    "at": 1797936500369,
+    "action": "edit",
+    "detail": "#شهرضا به #آشتياننوع بار: #خوراک_دام_کیسهبارگیر: #بغلدار_فلزیردیف بار اعلامی: 70431اعلام کننده: رمضانیشماره تماس: 09184901959مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70431/ اعلام بار سراسری بیجک۱۴۶:۴۴\n#شهرضا به #آشتياننوع بار: #خوراک_دام_کیسهبارگیر: #بغلدار_فلزیردیف بار اعلامی: 70431اعلام کننده: رمضانیشماره تماس: 09184901959مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70431/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 64,
+    "message": "bale:bijack_lb_pickup:8598771815836260538",
+    "at": 1797936500465,
+    "action": "edit",
+    "detail": "🛻 خليل شهر ← مشهد خراسانکالا: انواع خشكباربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70477/۸۸:۴۰\n🛻 خليل شهر ← مشهد خراسانکالا: انواع خشكباربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70477/"
+  },
+  {
+    "id": 65,
+    "message": "bale:bijack_lb:1484331347977019853",
+    "at": 1797936500369,
+    "action": "edit",
+    "detail": "#آذرشهر به #استانبولنوع بار: #انواع_بذرودانه_هاى_روغنيبارگیر: #بغلدار_چادریردیف بار اعلامی: 70445اعلام کننده: سعید ایرانیشماره تماس: 09143329231مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70445/ اعلام بار سراسری بیجک۱۳۶:۵۶\n#آذرشهر به #استانبولنوع بار: #انواع_بذرودانه_هاى_روغنيبارگیر: #بغلدار_چادریردیف بار اعلامی: 70445اعلام کننده: سعید ایرانیشماره تماس: 09143329231مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70445/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 66,
+    "message": "bale:bijack_lb_pickup:8698270828146252625",
+    "at": 1797936500465,
+    "action": "edit",
+    "detail": "🛻 همدان ← صوفيانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70482/۸۸:۵۰\n🛻 همدان ← صوفيانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70482/"
+  },
+  {
+    "id": 70,
+    "message": "bale:bijack_lb_pickup:6753628928685117491",
+    "at": 1797936500465,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← بابلبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70489/۸۸:۵۸\n🛻 اصفهان ← بابلبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70489/"
+  },
+  {
+    "id": 72,
+    "message": "bale:bijack_lb_pickup:1442638591163315464",
+    "at": 1797936500465,
+    "action": "edit",
+    "detail": "🛻 پيشوا ← سنندجکالا: انواع تره بار و سبزىبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70491/۷۹:۰۸\n🛻 پيشوا ← سنندجکالا: انواع تره بار و سبزىبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70491/"
+  },
+  {
+    "id": 73,
+    "message": "bale:bijack_lb:6477909756493352861",
+    "at": 1797936500369,
+    "action": "edit",
+    "detail": "#اقليد به #پايانه_مرزي_ماهيرودنوع بار: #کیسه_50_کیلویی_شکربارگیر: #بغلدار_چادریردیف بار اعلامی: 70501اعلام کننده: محسن ساسانیشماره تماس: 09129383930مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70501/ اعلام بار سراسری بیجک۵۹:۴۶\n#اقليد به #پايانه_مرزي_ماهيرودنوع بار: #کیسه_50_کیلویی_شکربارگیر: #بغلدار_چادریردیف بار اعلامی: 70501اعلام کننده: محسن ساسانیشماره تماس: 09129383930مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70501/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 74,
+    "message": "bale:bijack_lb_pickup:3912077577220041232",
+    "at": 1797936500465,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← ساوهکالا: انواع خشكباربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70492/۷۹:۰۸\n🛻 اصفهان ← ساوهکالا: انواع خشكباربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70492/"
+  },
+  {
+    "id": 75,
+    "message": "bale:bijack_lb_pickup:2969961548702422773",
+    "at": 1797936500465,
+    "action": "edit",
+    "detail": "🛻 كرج ← اردبيلبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70494/۷۹:۰۸\n🛻 كرج ← اردبيلبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70494/"
+  },
+  {
+    "id": 76,
+    "message": "bale:bijack_lb_pickup:697286419635577576",
+    "at": 1797936500465,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← كرجبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70496/۶۹:۱۸\n🛻 اصفهان ← كرجبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70496/"
+  },
+  {
+    "id": 77,
+    "message": "bale:bijack_lb_pickup:3859630823587804527",
+    "at": 1797936500465,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← جيرفتبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70499/۶۹:۲۶\n🛻 اصفهان ← جيرفتبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70499/"
+  },
+  {
+    "id": 78,
+    "message": "bale:elambarneysan:6794443123286458351",
+    "at": 1797936502486,
+    "action": "edit",
+    "detail": "درود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲۴۶۲۳۱۸:۴۳\nدرود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲"
+  },
+  {
+    "id": 79,
+    "message": "bale:elambarneysan:8954736269446269627",
+    "at": 1797936502486,
+    "action": "edit",
+    "detail": "نیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی۵۵۶۲۶:۳۴\nنیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی"
+  },
+  {
+    "id": 80,
+    "message": "bale:elambarneysan:7638967863295909498",
+    "at": 1797936502486,
+    "action": "edit",
+    "detail": "یلدا یعنی بهانه‌ای برای در کنار هم شاد بودنو زندگی یعنی همین بهانه‌های کوچک گذراشب یلدا مبارکعمرتون صد شب یلدادلتون قد یه دریاتوی این شب‌های سرمایادتون همیشه با ماشب یلدا مبارک۱۶۸۱۱:۲۸\nیلدا یعنی بهانه‌ای برای در کنار هم شاد بودنو زندگی یعنی همین بهانه‌های کوچک گذراشب یلدا مبارکعمرتون صد شب یلدادلتون قد یه دریاتوی این شب‌های سرمایادتون همیشه با ماشب یلدا مبارک"
+  },
+  {
+    "id": 81,
+    "message": "bale:18755m:967727931737872757",
+    "at": 1797936509381,
+    "action": "edit",
+    "detail": "سلام دوستان صبح همه شما بخیر .....اعلام بار اول بار نیست و اعلام بار دوم انجام میشود جهت اطلاع ۱۲۳۰۴:۱۱\nسلام دوستان صبح همه شما بخیر .....اعلام بار اول بار نیست و اعلام بار دوم انجام میشود جهت اطلاع"
+  },
+  {
+    "id": 82,
+    "message": "eitaa:van_bar:13683",
+    "at": 1797936635328,
+    "action": "edit",
+    "detail": "وانت پیکان \nمبدا. تهران باقرشهر \nمقصد . ایلام\nنوع بار سنگ مزار \n09115644271"
+  },
+  {
+    "id": 83,
+    "message": "bale:bijack_lb:7786863995099790918",
+    "at": 1797937298422,
+    "action": "edit",
+    "detail": "دوستان همگی صبح بخیر۵ سالن پربار فعال امروز در بیجک: اعلام بار کامیونت تهران: ۱۶۱ بارhttps://bijack.ir/loadboard/tehran/light-truck/ اعلام بار کامیونت خراسان رضوی: ۱۰۳ بارhttps://bijack.ir/loadboard/razavi-khorasan/light-truck/ اعلام بار کفی آذربایجان غربی: ۸۸ بارhttps://bijack.ir/loadboard/west-azerbaijan/flatbed/ اعلام بار اطاقدار تهران: ۸۶ بارhttps://bijack.ir/loadboard/tehran/room-truck/ اعلام بار مسقف خراسان رضوی: ۸۵ بارhttps://bijack.ir/loadboard/razavi-khorasan/box-truck/بارهای وانت بار فعال در کانال اعلام بار تخصصی وانت بار بیجک:@bijack_lb_pickupجستجوی بارهای فعال در بیجک:https://bijack.ir/loadboard/search/اعلام بار فوری در بیجک:https://bijack.ir/loadboard/announce/۱۹۳:۳۱\nدوستان همگی صبح بخیر۵ سالن پربار فعال امروز در بیجک: اعلام بار کامیونت تهران: ۱۶۱ بارhttps://bijack.ir/loadboard/tehran/light-truck/ اعلام بار کامیونت خراسان رضوی: ۱۰۳ بارhttps://bijack.ir/loadboard/razavi-khorasan/light-truck/ اعلام بار کفی آذربایجان غربی: ۸۸ بارhttps://bijack.ir/loadboard/west-azerbaijan/flatbed/ اعلام بار اطاقدار تهران: ۸۶ بارhttps://bijack.ir/loadboard/tehran/room-truck/ اعلام بار مسقف خراسان رضوی: ۸۵ بارhttps://bijack.ir/loadboard/razavi-khorasan/box-truck/بارهای وانت بار فعال در کانال اعلام بار تخصصی وانت بار بیجک:@bijack_lb_pickupجستجوی بارهای فعال در بیجک:https://bijack.ir/loadboard/search/اعلام بار فوری در بیجک:https://bijack.ir/loadboard/announce/"
+  },
+  {
+    "id": 84,
+    "message": "bale:bijack_lb:6855011279094900772",
+    "at": 1797937298422,
+    "action": "edit",
+    "detail": "#اردكان_يزد به #اصفهاننوع بار: #خمیر_مایهبارگیر: #کمپرسیردیف بار اعلامی: 70302اعلام کننده: فرهادشماره تماس: 09131672580مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70302/ اعلام بار سراسری بیجک۱۷۴:۲۶\n#اردكان_يزد به #اصفهاننوع بار: #خمیر_مایهبارگیر: #کمپرسیردیف بار اعلامی: 70302اعلام کننده: فرهادشماره تماس: 09131672580مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70302/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 85,
+    "message": "bale:bijack_lb:2213160732832167387",
+    "at": 1797937298422,
+    "action": "edit",
+    "detail": "#يزد به #اصفهاننوع بار: #خمیر_مایهبارگیر: #کمپرسیردیف بار اعلامی: 70346اعلام کننده: فرهادشماره تماس: 09131672580مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70346/ اعلام بار سراسری بیجک۱۶۵:۰۶\n#يزد به #اصفهاننوع بار: #خمیر_مایهبارگیر: #کمپرسیردیف بار اعلامی: 70346اعلام کننده: فرهادشماره تماس: 09131672580مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70346/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 86,
+    "message": "bale:bijack_lb:1714518047657937502",
+    "at": 1797937298422,
+    "action": "edit",
+    "detail": "#تهران به #اصفهاننوع بار: #همچی_میبرم_راننده_هستمبارگیر: #وانتردیف بار اعلامی: 70430اعلام کننده: Aliشماره تماس: 09363868465مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70430/ اعلام بار سراسری بیجک۱۲۶:۴۲\n#تهران به #اصفهاننوع بار: #همچی_میبرم_راننده_هستمبارگیر: #وانتردیف بار اعلامی: 70430اعلام کننده: Aliشماره تماس: 09363868465مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70430/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 87,
+    "message": "bale:bijack_lb:649912650753077925",
+    "at": 1797937298422,
+    "action": "edit",
+    "detail": "#شهرضا به #آشتياننوع بار: #خوراک_دام_کیسهبارگیر: #بغلدار_فلزیردیف بار اعلامی: 70431اعلام کننده: رمضانیشماره تماس: 09184901959مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70431/ اعلام بار سراسری بیجک۱۵۶:۴۴\n#شهرضا به #آشتياننوع بار: #خوراک_دام_کیسهبارگیر: #بغلدار_فلزیردیف بار اعلامی: 70431اعلام کننده: رمضانیشماره تماس: 09184901959مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70431/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 88,
+    "message": "bale:bijack_lb:1484331347977019853",
+    "at": 1797937298422,
+    "action": "edit",
+    "detail": "#آذرشهر به #استانبولنوع بار: #انواع_بذرودانه_هاى_روغنيبارگیر: #بغلدار_چادریردیف بار اعلامی: 70445اعلام کننده: سعید ایرانیشماره تماس: 09143329231مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70445/ اعلام بار سراسری بیجک۱۴۶:۵۶\n#آذرشهر به #استانبولنوع بار: #انواع_بذرودانه_هاى_روغنيبارگیر: #بغلدار_چادریردیف بار اعلامی: 70445اعلام کننده: سعید ایرانیشماره تماس: 09143329231مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70445/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 89,
+    "message": "bale:elambarneysan:6794443123286458351",
+    "at": 1797937299009,
+    "action": "edit",
+    "detail": "درود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲۴۶۲۴۱۸:۴۳\nدرود بر شما اسباب منزل نیسان مسقف از تهران خیابان نامجو به آستانه اشرفیه کرایه صافی ۶ میلیون تومان تلفن ۰۹۲۰۲۱۴۸۰۴۲"
+  },
+  {
+    "id": 90,
+    "message": "bale:bijack_lb:57827058992073195",
+    "at": 1797937298422,
+    "action": "edit",
+    "detail": "#بومهن به #سرچاهاننوع بار: #كندو_زنبور_عسلبارگیر: #بغلدار_معمولیردیف بار اعلامی: 70464اعلام کننده: فرزاد شفیعیشماره تماس: 09122109688مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70464/ اعلام بار سراسری بیجک۸۸:۱۸\n#بومهن به #سرچاهاننوع بار: #كندو_زنبور_عسلبارگیر: #بغلدار_معمولیردیف بار اعلامی: 70464اعلام کننده: فرزاد شفیعیشماره تماس: 09122109688مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70464/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 91,
+    "message": "bale:elambarneysan:8954736269446269627",
+    "at": 1797937299009,
+    "action": "edit",
+    "detail": "نیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی۵۵۶۳۶:۳۴\nنیسان آستانه اشرفیهاز تهران خ نامجواثاث خانه6صافی09204804200حقیقی"
+  },
+  {
+    "id": 92,
+    "message": "bale:bijack_lb:2173459304304806462",
+    "at": 1797937298422,
+    "action": "edit",
+    "detail": "#تهران به #رودان_هرمزگاننوع بار: #سبد_خاليبارگیر: #بغلدار_چادریردیف بار اعلامی: 70465اعلام کننده: حمزه رضاییشماره تماس: 09139411861مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70465/ اعلام بار سراسری بیجک۱۰۸:۲۰\n#تهران به #رودان_هرمزگاننوع بار: #سبد_خاليبارگیر: #بغلدار_چادریردیف بار اعلامی: 70465اعلام کننده: حمزه رضاییشماره تماس: 09139411861مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70465/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 93,
+    "message": "bale:elambarneysan:7638967863295909498",
+    "at": 1797937299009,
+    "action": "edit",
+    "detail": "یلدا یعنی بهانه‌ای برای در کنار هم شاد بودنو زندگی یعنی همین بهانه‌های کوچک گذراشب یلدا مبارکعمرتون صد شب یلدادلتون قد یه دریاتوی این شب‌های سرمایادتون همیشه با ماشب یلدا مبارک۱۶۹۱۱:۲۸\nیلدا یعنی بهانه‌ای برای در کنار هم شاد بودنو زندگی یعنی همین بهانه‌های کوچک گذراشب یلدا مبارکعمرتون صد شب یلدادلتون قد یه دریاتوی این شب‌های سرمایادتون همیشه با ماشب یلدا مبارک"
+  },
+  {
+    "id": 94,
+    "message": "bale:bijack_lb:440043520313824538",
+    "at": 1797937298422,
+    "action": "edit",
+    "detail": "#قزوين به #يزدنوع بار: #همه_چیزبارگیر: #کفیردیف بار اعلامی: 70474اعلام کننده: محمد توکل اردکانیشماره تماس: 09134593321مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70474/ اعلام بار سراسری بیجک۱۰۸:۳۲\n#قزوين به #يزدنوع بار: #همه_چیزبارگیر: #کفیردیف بار اعلامی: 70474اعلام کننده: محمد توکل اردکانیشماره تماس: 09134593321مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70474/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 95,
+    "message": "bale:bijack_lb:6477909756493352861",
+    "at": 1797937298422,
+    "action": "edit",
+    "detail": "#اقليد به #پايانه_مرزي_ماهيرودنوع بار: #کیسه_50_کیلویی_شکربارگیر: #بغلدار_چادریردیف بار اعلامی: 70501اعلام کننده: محسن ساسانیشماره تماس: 09129383930مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70501/ اعلام بار سراسری بیجک۶۹:۴۶\n#اقليد به #پايانه_مرزي_ماهيرودنوع بار: #کیسه_50_کیلویی_شکربارگیر: #بغلدار_چادریردیف بار اعلامی: 70501اعلام کننده: محسن ساسانیشماره تماس: 09129383930مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70501/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 96,
+    "message": "eitaa:van_bar:13685",
+    "at": 1797937406669,
+    "action": "edit",
+    "detail": "اریسان یا مزدا یا وانت \nمبدا. تهران رباط کریم \nمقصد . بروجرد \nنوع بارلوازم‌ منزل ۳قلم \n09115644271"
+  },
+  {
+    "id": 97,
+    "message": "bale:barsun4818:1957624223545784133",
+    "at": 1797937887939,
+    "action": "edit",
+    "detail": "تو بارسان، کارشناسان با بررسی وزن و مشخصات بارت، خودروی مناسب رو بهت پیشنهاد می‌دن تا جابه‌جایی بار اصولی و مطمئن انجام بشه.از طرفی، بارهای شما تحت پوشش بیمه قرار می‌گیرن تا با خیال آسوده‌تری جابه‌جا بشن. بارسان؛ انتخاب خودروی مناسب، قبل از شروع جابه‌جایی.۲۱۱۲۴۴:۳۹\nتو بارسان، کارشناسان با بررسی وزن و مشخصات بارت، خودروی مناسب رو بهت پیشنهاد می‌دن تا جابه‌جایی بار اصولی و مطمئن انجام بشه.از طرفی، بارهای شما تحت پوشش بیمه قرار می‌گیرن تا با خیال آسوده‌تری جابه‌جا بشن. بارسان؛ انتخاب خودروی مناسب، قبل از شروع جابه‌جایی."
+  },
+  {
+    "id": 98,
+    "message": "bale:18755m:967727931737872757",
+    "at": 1797937896140,
+    "action": "edit",
+    "detail": "سلام دوستان صبح همه شما بخیر .....اعلام بار اول بار نیست و اعلام بار دوم انجام میشود جهت اطلاع ۱۲۳۳۴:۱۱\nسلام دوستان صبح همه شما بخیر .....اعلام بار اول بار نیست و اعلام بار دوم انجام میشود جهت اطلاع"
+  },
+  {
+    "id": 99,
+    "message": "bale:bijack_lb:57827058992073195",
+    "at": 1797937904132,
+    "action": "edit",
+    "detail": "#بومهن به #سرچاهاننوع بار: #كندو_زنبور_عسلبارگیر: #بغلدار_معمولیردیف بار اعلامی: 70464اعلام کننده: فرزاد شفیعیشماره تماس: 09122109688مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70464/ اعلام بار سراسری بیجک۹۸:۱۸\n#بومهن به #سرچاهاننوع بار: #كندو_زنبور_عسلبارگیر: #بغلدار_معمولیردیف بار اعلامی: 70464اعلام کننده: فرزاد شفیعیشماره تماس: 09122109688مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70464/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 100,
+    "message": "bale:bijack_lb:2173459304304806462",
+    "at": 1797937904132,
+    "action": "edit",
+    "detail": "#تهران به #رودان_هرمزگاننوع بار: #سبد_خاليبارگیر: #بغلدار_چادریردیف بار اعلامی: 70465اعلام کننده: حمزه رضاییشماره تماس: 09139411861مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70465/ اعلام بار سراسری بیجک۱۱۸:۲۰\n#تهران به #رودان_هرمزگاننوع بار: #سبد_خاليبارگیر: #بغلدار_چادریردیف بار اعلامی: 70465اعلام کننده: حمزه رضاییشماره تماس: 09139411861مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70465/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 101,
+    "message": "bale:bijack_lb:440043520313824538",
+    "at": 1797937904132,
+    "action": "edit",
+    "detail": "#قزوين به #يزدنوع بار: #همه_چیزبارگیر: #کفیردیف بار اعلامی: 70474اعلام کننده: محمد توکل اردکانیشماره تماس: 09134593321مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70474/ اعلام بار سراسری بیجک۱۱۸:۳۲\n#قزوين به #يزدنوع بار: #همه_چیزبارگیر: #کفیردیف بار اعلامی: 70474اعلام کننده: محمد توکل اردکانیشماره تماس: 09134593321مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70474/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 102,
+    "message": "bale:bijack_lb:6477909756493352861",
+    "at": 1797937904132,
+    "action": "edit",
+    "detail": "#اقليد به #پايانه_مرزي_ماهيرودنوع بار: #کیسه_50_کیلویی_شکربارگیر: #بغلدار_چادریردیف بار اعلامی: 70501اعلام کننده: محسن ساسانیشماره تماس: 09129383930مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70501/ اعلام بار سراسری بیجک۷۹:۴۶\n#اقليد به #پايانه_مرزي_ماهيرودنوع بار: #کیسه_50_کیلویی_شکربارگیر: #بغلدار_چادریردیف بار اعلامی: 70501اعلام کننده: محسن ساسانیشماره تماس: 09129383930مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70501/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 103,
+    "message": "bale:18755m:967727931737872757",
+    "at": 1797939194587,
+    "action": "edit",
+    "detail": "سلام دوستان صبح همه شما بخیر .....اعلام بار اول بار نیست و اعلام بار دوم انجام میشود جهت اطلاع ۱۲۳۴۴:۱۱\nسلام دوستان صبح همه شما بخیر .....اعلام بار اول بار نیست و اعلام بار دوم انجام میشود جهت اطلاع"
+  },
+  {
+    "id": 104,
+    "message": "bale:18755m:3860556544717504956",
+    "at": 1797939194587,
+    "action": "edit",
+    "detail": "باسلام وادب خدمت همکاران فردا تعطیل می باشد جهت اطلاع رمضانی۳۱۱:۱۰\nباسلام وادب خدمت همکاران فردا تعطیل می باشد جهت اطلاع رمضانی"
+  },
+  {
+    "id": 105,
+    "message": "bale:bijack_lb:440043520313824538",
+    "at": 1797939204409,
+    "action": "edit",
+    "detail": "#قزوين به #يزدنوع بار: #همه_چیزبارگیر: #کفیردیف بار اعلامی: 70474اعلام کننده: محمد توکل اردکانیشماره تماس: 09134593321مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70474/ اعلام بار سراسری بیجک۱۲۸:۳۲\n#قزوين به #يزدنوع بار: #همه_چیزبارگیر: #کفیردیف بار اعلامی: 70474اعلام کننده: محمد توکل اردکانیشماره تماس: 09134593321مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70474/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 106,
+    "message": "bale:bijack_lb:6477909756493352861",
+    "at": 1797939204409,
+    "action": "edit",
+    "detail": "#اقليد به #پايانه_مرزي_ماهيرودنوع بار: #کیسه_50_کیلویی_شکربارگیر: #بغلدار_چادریردیف بار اعلامی: 70501اعلام کننده: محسن ساسانیشماره تماس: 09129383930مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70501/ اعلام بار سراسری بیجک۹۹:۴۶\n#اقليد به #پايانه_مرزي_ماهيرودنوع بار: #کیسه_50_کیلویی_شکربارگیر: #بغلدار_چادریردیف بار اعلامی: 70501اعلام کننده: محسن ساسانیشماره تماس: 09129383930مشاهده جزییات:https://bijack.ir/loadboard/customer-cargo/70501/ اعلام بار سراسری بیجک"
+  },
+  {
+    "id": 107,
+    "message": "bale:bijack_lb_pickup:8698270828146252625",
+    "at": 1797939204918,
+    "action": "edit",
+    "detail": "🛻 همدان ← صوفيانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70482/۱۰۸:۵۰\n🛻 همدان ← صوفيانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70482/"
+  },
+  {
+    "id": 108,
+    "message": "bale:bijack_lb_pickup:219083433746348135",
+    "at": 1797939204918,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← تهرانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70488/۱۰۸:۵۸\n🛻 اصفهان ← تهرانبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70488/"
+  },
+  {
+    "id": 109,
+    "message": "bale:bijack_lb_pickup:6753628928685117491",
+    "at": 1797939204918,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← بابلبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70489/۱۰۸:۵۸\n🛻 اصفهان ← بابلبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70489/"
+  },
+  {
+    "id": 110,
+    "message": "bale:bijack_lb_pickup:1442638591163315464",
+    "at": 1797939204918,
+    "action": "edit",
+    "detail": "🛻 پيشوا ← سنندجکالا: انواع تره بار و سبزىبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70491/۹۹:۰۸\n🛻 پيشوا ← سنندجکالا: انواع تره بار و سبزىبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70491/"
+  },
+  {
+    "id": 111,
+    "message": "bale:bijack_lb_pickup:3912077577220041232",
+    "at": 1797939204918,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← ساوهکالا: انواع خشكباربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70492/۹۹:۰۸\n🛻 اصفهان ← ساوهکالا: انواع خشكباربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70492/"
+  },
+  {
+    "id": 112,
+    "message": "bale:bijack_lb_pickup:2969961548702422773",
+    "at": 1797939204918,
+    "action": "edit",
+    "detail": "🛻 كرج ← اردبيلبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70494/۹۹:۰۸\n🛻 كرج ← اردبيلبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70494/"
+  },
+  {
+    "id": 113,
+    "message": "bale:bijack_lb_pickup:697286419635577576",
+    "at": 1797939204918,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← كرجبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70496/۸۹:۱۸\n🛻 اصفهان ← كرجبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70496/"
+  },
+  {
+    "id": 114,
+    "message": "bale:bijack_lb_pickup:3859630823587804527",
+    "at": 1797939204918,
+    "action": "edit",
+    "detail": "🛻 اصفهان ← جيرفتبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70499/۸۹:۲۶\n🛻 اصفهان ← جيرفتبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70499/"
+  },
+  {
+    "id": 115,
+    "message": "bale:bijack_lb_pickup:902310205735886372",
+    "at": 1797939204918,
+    "action": "edit",
+    "detail": "🛻 تهران ← اردبيلکالا: انواع خشكباربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70527/۱۱۱:۰۰\n🛻 تهران ← اردبيلکالا: انواع خشكباربارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70527/"
+  },
+  {
+    "id": 116,
+    "message": "bale:bijack_lb_pickup:2964771097866871218",
+    "at": 1797939204918,
+    "action": "edit",
+    "detail": "🛻 مشهد خراسان ← قمبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70536/۱۱۱:۱۰\n🛻 مشهد خراسان ← قمبارگیر: وانتنوع وانت: نیسانمشاهده جزئیات بار:https://bijack.ir/loadboard/customer-cargo/70536/"
+  },
+  {
+    "id": 117,
+    "message": "tg:tarabaranmagazine:6615",
+    "at": 1797939212768,
+    "action": "edit",
+    "detail": "✅ ضرورت ورود شرکت‌های دانش‌بنیان به حوزه حمل بار هوایی\n\n🔹ابوذر شیرودی، مدیرعامل سازمان هواپیمایی، در گفت‌وگوی اختصاصی با ترابران در حاشیه هفتمین نمایشگاه حمل‌ونقل:\n\n🔸اکنون از ظرفیت ناوگان ما برای حمل‌ بار هوایی استفاده کامل نمی‌شود، بنابراین باید شرکت‌های جدید و دانش‌بنیان برای تحول در این صنعت و تغییر فرایند سنتی ورود کنند تا بتوانند هم کاملا از ظرفیت موجود استفاده کنند و هم ظرفیت حمل‌ بار هوایی را افزایش دهند.\n🔸درحال‌حاضر، برخی مواد اولیه دارو و اقلام دارویی و برخی اقلام فناوری پیشرفته در صنایع مختلف از طریق هوایی و از کشورهای مختلف وارد می‌شود اما در پی افزایش ظرفیت‌های موجود هستیم. امیدواریم با افزایش مسیرها و  هواپیماهایی با قابلیت حمل حجم بار بیشتر  بتوانیم ظرفیت‌هایی جدید ایجاد کنیم.\n🔸غیر از چین، افغانستان و پاکستان، از کشورهای دیگری نظیر مالزی ویتنام نیز حمل بار هوایی داریم. اخیراً واردات بار هوایی از ترکیه به دلیل محاصره هوایی دستخوش تغییراتی شده که با هماهنگی وزارت امور خارجه در حال پیگیری و فعال‌سازی این ظرفیت هستیم.\n🔸امیدواریم در آینده نزدیک تغییرات عمده‌ای در حوزه حمل‌ بار هوایی شاهد باشیم."
+  }
+]

@@ -53,6 +53,20 @@ export type ExtractedSummary = {
   internationalReason: string;
   issuerName: string;
 };
+export type EngineAnalysis = {
+  source: string;
+  version: string;
+  label: TgClass;
+  confidence: number;
+  kind: string;
+  reasons: string[];
+  riskFlags: { code: string; message: string }[];
+  consistency: number;
+  completeness: number;
+  value: number;
+  pValid: number;
+  engineScore: number;
+};
 export type Analysis = {
   origin: string;
   destination: string;
@@ -70,6 +84,7 @@ export type Analysis = {
   klass?: TgClass;
   classConfidence?: number;
   extracted?: ExtractedSummary;
+  engine?: EngineAnalysis;
   aiLabels?: TgClass[];
   aiIntent?: "demand" | "supply" | "inquiry" | "closed" | "unknown";
   aiIntentConfidence?: number;
@@ -91,6 +106,7 @@ export type Source = {
   count: number;
   section?: string;
   category?: string;
+  groupName?: string;
   language?: string;
   declaredType?: string;
   note?: string;

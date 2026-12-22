@@ -1002,6 +1002,81 @@ textarea {
   max-width: 250px;
   font-size: 12px;
 }
+.check-col {
+  width: 34px;
+}
+.sources th.check-col,
+.sources td.check-col {
+  padding-inline: 8px;
+  padding-right: 20px;
+}
+.sources .check-col input {
+  width: 16px;
+  height: 16px;
+  padding: 0;
+  accent-color: var(--green);
+  cursor: pointer;
+}
+.bulk-bar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 22px 14px;
+  font-size: 12px;
+  color: #52647a;
+}
+.bulk-bar strong {
+  font-size: 13px;
+  color: var(--ink);
+}
+.bulk-bar input {
+  height: 36px;
+  min-width: 190px;
+}
+.bulk-bar .outline,
+.bulk-bar .primary {
+  height: 36px;
+  padding-inline: 12px;
+  font-size: 12px;
+}
+.bulk-bar .outline svg {
+  width: 15px;
+  height: 15px;
+}
+.bulk-bar.confirm {
+  justify-content: flex-start;
+  padding: 12px 22px;
+  margin-bottom: 14px;
+  border: 1px solid #f1dcb8;
+  border-radius: 12px;
+  background: #fffaf0;
+  margin-inline: 22px;
+  padding-inline: 16px;
+}
+.bulk-bar.confirm .check {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+}
+.bulk-bar.confirm .check input {
+  width: 16px;
+  height: 16px;
+  min-width: 0;
+  padding: 0;
+  accent-color: var(--green);
+}
+.group-select {
+  height: 28px;
+  padding: 2px 8px;
+  font-size: 11px;
+  margin-top: 4px;
+  max-width: 190px;
+  border-radius: 7px;
+  color: #52647a;
+  background: #f8fafc;
+}
 .sources .source-meta {
   font-size: 11px;
   color: #7a8a9c;

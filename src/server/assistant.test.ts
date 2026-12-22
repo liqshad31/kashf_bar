@@ -1,11 +1,16 @@
 import { describe, expect, it } from "vitest";
-import { parseAiClassification, sanitizeForModel } from "./assistant";
+import {
+  jarvisErrorMessage,
+  jarvisInfo,
+  parseAiClassification,
+  sanitizeForModel,
+} from "./assistant";
 
 const text = sanitizeForModel(
   "بار آهن از اصفهان به تهران، تریلی کفی 25 تن. تماس ۰۹۱۲۳۴۵۶۷۸۹",
 );
 
-describe("JarvisAI classification output validation", () => {
+describe("موتور هوش مصنوعی classification output validation", () => {
   it("accepts a valid class with a grounded quote", () => {
     const result = parseAiClassification(
       JSON.stringify({
@@ -48,6 +53,21 @@ describe("JarvisAI classification output validation", () => {
         text,
       ),
     ).toThrow();
+  });
+
+  it("uses gpt-6-astra as the default model", () => {
+    expect(jarvisInfo().models).toEqual(["gpt-6-astra"]);
+  });
+
+  it("explains common موتور هوش مصنوعی failures in Persian", () => {
+    expect(jarvisErrorMessage(new Error("MissingJarvisKey"))).toContain(
+      "ثبت نشده",
+    );
+    expect(jarvisErrorMessage(new Error("JarvisHttp:401"))).toContain("401");
+    expect(jarvisErrorMessage(new Error("JarvisHttp:429"))).toContain("429");
+    const timeout = new Error("aborted");
+    timeout.name = "TimeoutError";
+    expect(jarvisErrorMessage(timeout)).toContain("زمان");
   });
 
   it("rejects ungrounded evidence and invalid JSON", () => {

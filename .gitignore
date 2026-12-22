@@ -12,3 +12,10 @@ dist
 .env.*
 *.log
 .DS_Store
+
+# Local API key check file
+keys.local.json
+
+# Python cache
+__pycache__/
+*.pyc

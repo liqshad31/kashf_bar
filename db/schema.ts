@@ -25,6 +25,8 @@ export const sources = pgTable("sources", {
   // Channel catalogue metadata from kashfe_bar/data/channels.xlsx
   section: text().notNull().default(""),
   category: text().notNull().default(""),
+  // User-assigned monitoring group, used for category filters and bulk actions
+  groupName: text("group_name").notNull().default(""),
   language: text().notNull().default(""),
   declaredType: text("declared_type").notNull().default(""),
   note: text().notNull().default(""),
@@ -91,6 +93,34 @@ export const telegramPosts = pgTable(
   },
   (table) => [
     index("telegram_posts_source_idx").on(table.source, table.published),
+  ],
+);
+
+export const channelPosts = pgTable(
+  "channel_posts",
+  {
+    id: text().primaryKey(),
+    source: text().notNull(),
+    platform: text().notNull(),
+    postId: text("post_id").notNull(),
+    published: millis("published").notNull(),
+    date: text().notNull(),
+    text: text().notNull(),
+    url: text().notNull(),
+    mediaType: text("media_type").notNull().default("text"),
+    media: jsonb().$type<string[]>().notNull(),
+    links: jsonb().$type<string[]>().notNull(),
+    hashtags: jsonb().$type<string[]>().notNull(),
+    views: integer(),
+    author: text(),
+    edited: boolean().notNull().default(false),
+    klass: text().$type<TgClass>(),
+    confidence: real(),
+    ingested: boolean().notNull().default(false),
+    fetched: millis("fetched").notNull(),
+  },
+  (table) => [
+    index("channel_posts_source_idx").on(table.source, table.published),
   ],
 );
 
