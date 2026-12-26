@@ -76,6 +76,7 @@ export type SnapshotTables = Partial<
 >;
 
 let queue: Promise<unknown> = Promise.resolve();
+let tempCounter = 0;
 
 function enqueue<T>(task: () => Promise<T>): Promise<T> {
   const run = queue.then(task, task);
@@ -133,19 +134,21 @@ async function writeFiles(tables: SnapshotTables) {
     }
     if (previous === files[table]) continue;
     changed = true;
-    const temp = `${file}.tmp`;
+    // A unique temp name keeps parallel writers from mixing their content.
+    const temp = `${file}.${process.pid}.${++tempCounter}.tmp`;
     await writeFile(temp, files[table], "utf8");
     await rename(temp, file);
   }
   if (changed) {
     const meta = { version: 1, savedAt: new Date().toISOString(), counts };
     const metaFile = path.join(directory, "meta.json");
+    const tempMeta = `${metaFile}.${process.pid}.${++tempCounter}.tmp`;
     await writeFile(
-      `${metaFile}.tmp`,
+      tempMeta,
       JSON.stringify(meta, null, 2) + "\n",
       "utf8",
     );
-    await rename(`${metaFile}.tmp`, metaFile);
+    await rename(tempMeta, metaFile);
   }
   return changed;
 }

@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { catalog } from "./channels";
 import { messengerCatalog } from "./messenger-channels";
 import { channelId, runStartupSync } from "./monitor";
+import { resetRubikaState } from "./rubika";
 
 const NOW = Date.parse("2026-12-20T10:00:00Z");
 const POST_AT = "2026-12-20T09:00:00+00:00";
@@ -188,6 +189,11 @@ describe("startup automatic monitoring", () => {
   beforeEach(() => {
     vi.useFakeTimers();
     vi.setSystemTime(NOW);
+    delete process.env.RUBIKA_BOT_TOKEN;
+    delete process.env.RUBIKA_ACCOUNT_AUTH;
+    delete process.env.RUBIKA_ACCOUNT_PRIVATE_KEY;
+    delete process.env.RUBIKA_ACCOUNT_SESSION;
+    resetRubikaState();
     mock.sources = [];
     mock.updates = [];
     mock.inserts = [];
@@ -197,6 +203,8 @@ describe("startup automatic monitoring", () => {
 
   afterEach(() => {
     globalThis.fetch = realFetch;
+    delete process.env.RUBIKA_BOT_TOKEN;
+    resetRubikaState();
     vi.useRealTimers();
   });
 
@@ -307,5 +315,76 @@ describe("startup automatic monitoring", () => {
           update.values.error.includes("محدودیت نرخ"),
       ),
     ).toBe(false);
+  });
+
+  it("reads Rubika posts at startup when a bot token is configured", async () => {
+    process.env.RUBIKA_BOT_TOKEN = "test-bot-token";
+    mock.sources = [
+      sourceRow({
+        id: "rubika:testnews",
+        name: "روبیکا",
+        section: "روبیکا",
+      }),
+    ];
+    const profileHtml = `<html><body>
+      <div class="user-title">خبرهای فوری مهم</div>
+      <span class="user-last-message">64,667 مشترک</span>
+    </body></html>`;
+    const urls: string[] = [];
+    globalThis.fetch = vi.fn(async (input: RequestInfo | URL) => {
+      const url = urlOf(input);
+      urls.push(url);
+      if (url === "https://rubika.ir/testnews")
+        return new Response(profileHtml, { status: 200 });
+      if (url.endsWith("/getUpdates")) {
+        return new Response(
+          JSON.stringify({
+            status: "OK",
+            next_offset_id: "offset-2",
+            updates: [
+              {
+                type: "NewMessage",
+                chat_id: "c0chat",
+                new_message: {
+                  message_id: "55",
+                  text: "بار ۲۵ تن میلگرد از اصفهان به بندرعباس",
+                  time: String((NOW - 3600000) / 1000),
+                  is_edited: false,
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      }
+      if (url.endsWith("/getChat"))
+        return new Response(
+          JSON.stringify({
+            status: "OK",
+            chat: {
+              chat_id: "c0chat",
+              chat_type: "Channel",
+              title: "خبرهای فوری مهم",
+              username: "testnews",
+            },
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      throw new Error(`Unexpected fetch: ${url}`);
+    }) as unknown as typeof fetch;
+
+    const result = await runStartupSync();
+
+    expect(result).toEqual({ channels: 1, checked: 1, errors: 0, count: 1 });
+    expect(urls).toContain("https://rubika.ir/testnews");
+    expect(
+      mock.updates.some(
+        (update) =>
+          update.table === "sources" &&
+          update.values.error === "" &&
+          update.values.count === 1 &&
+          update.values.hiMark === NOW - 3600000,
+      ),
+    ).toBe(true);
   });
 });

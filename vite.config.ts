@@ -38,7 +38,22 @@ function localDatabase() {
     const logger = server.config.logger;
     const db = new NetlifyDB({ logger: () => {} });
     try {
-      const url = await db.start();
+      let url = await db.start();
+      // The server may bind to ::1 while Node connects to localhost over IPv4.
+      // Use the address the server actually bound.
+      const bound = (
+        db as unknown as {
+          server?: { address?: () => unknown };
+        }
+      ).server?.address?.();
+      if (bound && typeof bound === "object" && "address" in bound) {
+        const host = String((bound as { address: unknown }).address);
+        if (host !== "localhost")
+          url = url.replace(
+            "@localhost:",
+            `@${host.includes(":") ? `[${host}]` : host}:`,
+          );
+      }
       await db.applyMigrations(
         path.join(server.config.root, "netlify", "database", "migrations"),
       );

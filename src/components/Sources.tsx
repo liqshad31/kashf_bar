@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   ExternalLink,
   FileUp,
@@ -10,6 +10,51 @@ import {
   Send,
 } from "lucide-react";
 import { ago, fa, normalize, type Source } from "../lib/freight";
+import {
+  ColumnPicker,
+  loadColumns,
+  saveColumns,
+  type ColumnOption,
+} from "./ColumnPicker";
+
+const sourceColumnOptions = [
+  { key: "name", label: "نام منبع و دسته", group: "متغیرها" },
+  { key: "type", label: "نوع", group: "متغیرها" },
+  { key: "postsDemand", label: "پست استخراج‌شده / تقاضا", group: "متغیرها" },
+  { key: "lastPost", label: "آخرین پست", group: "متغیرها" },
+  { key: "checked", label: "آخرین بررسی", group: "متغیرها" },
+  { key: "status", label: "وضعیت", group: "شاخص‌ها" },
+  { key: "count", label: "تعداد پیام‌ها", group: "شاخص‌ها" },
+  { key: "demand", label: "تعداد تقاضا", group: "شاخص‌ها" },
+  { key: "posts", label: "تعداد پست‌ها", group: "شاخص‌ها" },
+  { key: "subscribers", label: "تعداد اعضا", group: "شاخص‌ها" },
+  { key: "reliability", label: "امتیاز اعتماد", group: "شاخص‌ها" },
+  { key: "spam", label: "تعداد هرزنامه", group: "شاخص‌ها" },
+  { key: "archive", label: "وضعیت آرشیو", group: "شاخص‌ها" },
+  { key: "platform", label: "پلتفرم", group: "زیردسته‌ها" },
+  { key: "section", label: "بخش", group: "زیردسته‌ها" },
+  { key: "category", label: "دسته", group: "زیردسته‌ها" },
+  { key: "groupName", label: "نام دسته", group: "زیردسته‌ها" },
+  { key: "groupSelect", label: "انتخاب دسته", group: "زیردسته‌ها" },
+  { key: "language", label: "زبان", group: "زیردسته‌ها" },
+  { key: "declaredType", label: "نوع اعلام‌شده", group: "زیردسته‌ها" },
+  { key: "id", label: "شناسه", group: "زیردسته‌ها" },
+  { key: "discovered", label: "کشف‌شده", group: "زیردسته‌ها" },
+] as const satisfies readonly ColumnOption[];
+
+type SourceColumnKey = (typeof sourceColumnOptions)[number]["key"];
+const sourceColumnDefaults: SourceColumnKey[] = [
+  "name",
+  "type",
+  "postsDemand",
+  "lastPost",
+  "checked",
+  "status",
+];
+const SOURCE_COLUMNS_KEY = "kashf.sources.columns.v1";
+const sourceColumnLabels = Object.fromEntries(
+  sourceColumnOptions.map((option) => [option.key, option.label]),
+) as Record<SourceColumnKey, string>;
 
 type Props = {
   list: Source[];
@@ -54,6 +99,32 @@ export function Sources({
     "tg",
   );
   const [invalid, setInvalid] = useState(false);
+  const [columns, setColumns] = useState<SourceColumnKey[]>(
+    sourceColumnDefaults,
+  );
+  useEffect(() => {
+    setColumns(
+      loadColumns(
+        SOURCE_COLUMNS_KEY,
+        sourceColumnDefaults,
+        sourceColumnOptions,
+      ),
+    );
+  }, []);
+  const customizedColumns = columns.some(
+    (key, index) => key !== sourceColumnDefaults[index],
+  );
+  function chooseColumn(index: number, value: string) {
+    const next = columns.map((key, position) =>
+      position === index ? (value as SourceColumnKey) : key,
+    );
+    setColumns(next);
+    saveColumns(SOURCE_COLUMNS_KEY, next);
+  }
+  function resetColumns() {
+    setColumns([...sourceColumnDefaults]);
+    saveColumns(SOURCE_COLUMNS_KEY, sourceColumnDefaults);
+  }
   const sections = [
     ...new Set(list.map((source) => source.section).filter(Boolean)),
   ] as string[];
@@ -153,20 +224,198 @@ export function Sources({
   const telegramCount = list.filter((source) =>
     source.id.startsWith("tg:"),
   ).length;
+  const renderCell = (source: Source, field: SourceColumnKey) => {
+    const platformId = platformOf(source);
+    const telegram = platformId === "tg";
+    const messenger = Boolean(platformId);
+    const linkBase: Record<string, string> = {
+      tg: "https://t.me/",
+      bale: "https://ble.ir/",
+      eitaa: "https://eitaa.com/",
+      rubika: "https://rubika.ir/",
+    };
+    const handle = source.id.includes(":")
+      ? source.id.slice(source.id.indexOf(":") + 1)
+      : "";
+    const archive =
+      messenger &&
+      platformId !== "rubika" &&
+      (source.posts || 0) > 0
+        ? source.backfillDone
+          ? "آرشیو کامل"
+          : "آرشیو ادامه دارد"
+        : "";
+    switch (field) {
+      case "name":
+        return (
+          <div className="source-label">
+            {telegram ? (
+              <span className="telegram">
+                <Send />
+              </span>
+            ) : (
+              <Globe />
+            )}
+            <div>
+              <bdi>{source.name}</bdi>
+              {messenger && (
+                <a
+                  dir="ltr"
+                  href={`${linkBase[platformId]}${handle}`}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  @{handle}
+                </a>
+              )}
+              {(source.category || source.section) && (
+                <div className="source-meta">
+                  {[
+                    source.category,
+                    source.section,
+                    source.subscribers ? `${fa(source.subscribers)} عضو` : "",
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                  {archive ? ` · ${archive}` : ""}
+                  {source.reliability != null && (
+                    <span className="reliability">
+                      اعتماد: {fa(source.reliability)}
+                    </span>
+                  )}
+                  {source.discovered && (
+                    <span className="discovered">کشف‌شده</span>
+                  )}
+                </div>
+              )}
+              <select
+                className="group-select"
+                aria-label={`دستهٔ ${source.name}`}
+                value={source.groupName || ""}
+                disabled={busy}
+                onChange={(event) =>
+                  categorize([source.id], event.target.value)
+                }
+              >
+                <option value="">بدون دسته</option>
+                {groups.map((item) => (
+                  <option key={item} value={item}>
+                    {item}
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
+        );
+      case "type":
+        return source.id.startsWith("web:")
+          ? "جستجوی وب"
+          : messenger
+            ? platformNames[platformId]
+            : "خوراک خبری";
+      case "postsDemand":
+        return messenger
+          ? source.posts
+            ? `${fa(source.posts)} / ${fa(source.demand || 0)}`
+            : source.checked
+              ? fa(source.count)
+              : "—"
+          : source.checked
+            ? fa(source.count)
+            : "—";
+      case "lastPost":
+        return (
+          <span className="muted">
+            {messenger && source.lastPost ? ago(now, source.lastPost) : "—"}
+          </span>
+        );
+      case "checked":
+        return source.checked ? ago(now, source.checked) : "—";
+      case "status":
+        return !source.enabled ? (
+          <span className="state">غیرفعال</span>
+        ) : source.error ? (
+          <span className="state closed">{source.error}</span>
+        ) : (
+          <span className={`state ${source.checked ? "active" : "review"}`}>
+            {source.checked ? "بررسی شد" : "در انتظار بررسی"}
+          </span>
+        );
+      case "count":
+        return fa(source.count);
+      case "demand":
+        return fa(source.demand || 0);
+      case "posts":
+        return source.posts != null ? fa(source.posts) : "—";
+      case "subscribers":
+        return source.subscribers != null ? fa(source.subscribers) : "—";
+      case "reliability":
+        return source.reliability != null ? fa(source.reliability) : "—";
+      case "spam":
+        return fa(source.spamCount || 0);
+      case "archive":
+        return archive || "—";
+      case "platform":
+        return messenger
+          ? platformNames[platformId]
+          : source.id.startsWith("web:")
+            ? "وب"
+            : "خوراک";
+      case "section":
+        return source.section || "—";
+      case "category":
+        return source.category || "—";
+      case "groupName":
+        return source.groupName || "—";
+      case "groupSelect":
+        return (
+          <select
+            className="group-select"
+            aria-label={`دستهٔ ${source.name}`}
+            value={source.groupName || ""}
+            disabled={busy}
+            onChange={(event) => categorize([source.id], event.target.value)}
+          >
+            <option value="">بدون دسته</option>
+            {groups.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        );
+      case "language":
+        return source.language || "—";
+      case "declaredType":
+        return source.declaredType || "—";
+      case "id":
+        return <span dir="ltr">{source.id}</span>;
+      case "discovered":
+        return (
+          <span className={`state ${source.discovered ? "review" : ""}`}>
+            {source.discovered ? "کشف‌شده" : "فهرست ثابت"}
+          </span>
+        );
+      default:
+        return "—";
+    }
+  };
   return (
     <>
-      <section className="panel setup">
-        <div>
-          <h2>
+      <section className="panel setup source-setup">
+        <div className="source-setup-copy">
+          <span className="insights-icon-soft teal">
             <Radio />
-            پایش کانال‌های عمومی تلگرام، بله، ایتا و روبیکا
-          </h2>
-          <p>
+          </span>
+          <div>
+            <h2>پایش کانال‌های عمومی تلگرام، بله، ایتا و روبیکا</h2>
+            <p>
             فقط کانال‌های مجاز را فعال کنید. خواندن از صفحهٔ عمومی وب و بدون API
             یا توکن انجام می‌شود. برای بله آخرین ۱۰ پیام، برای ایتا صفحات قبلی
-            به‌تدریج تا ۳۱ روز خوانده می‌شوند. در روبیکا فقط مشخصات کانال از
+            به‌تدریج تا ۳۱ روز خوانده می‌شوند.             در روبیکا فقط مشخصات کانال از
             صفحهٔ عمومی در دسترس است و پست‌ها بدون ورود خوانده نمی‌شوند.
-          </p>
+            </p>
+          </div>
         </div>
         <form
           onSubmit={(event) => {
@@ -247,7 +496,12 @@ export function Sources({
       {discovered && discovered.length > 0 && (
         <section className="panel discovered-channels">
           <div className="panel-heading">
-            <h2>کانال‌های کشف‌شده</h2>
+            <div className="panel-title-group">
+              <span className="insights-icon-soft blue">
+                <Search />
+              </span>
+              <h2>کانال‌های کشف‌شده</h2>
+            </div>
           </div>
           <div className="scroll">
             <table>
@@ -297,17 +551,29 @@ export function Sources({
       )}
       <section className="panel sources">
         <div className="panel-heading">
-          <h2>
-            منابع پایش{" "}
-            <small>
-              {fa(list.filter((source) => source.enabled).length)} فعال از{" "}
-              {fa(list.length)} · {fa(telegramCount)} کانال فهرست کشف‌بار در{" "}
-              {fa(sections.length)} بخش · {fa(groups.length)} دسته
-            </small>
-          </h2>
-          <button className="text-button" onClick={signals}>
-            نشانه‌های بازار <ExternalLink />
-          </button>
+          <div className="panel-title-group">
+            <span className="insights-icon-soft teal">
+              <Radio />
+            </span>
+            <h2>
+              منابع پایش{" "}
+              <small>
+                {fa(list.filter((source) => source.enabled).length)} فعال از{" "}
+                {fa(list.length)} · {fa(telegramCount)} کانال فهرست کشف‌بار در{" "}
+                {fa(sections.length)} بخش · {fa(groups.length)} دسته
+              </small>
+            </h2>
+          </div>
+          <div className="board-heading-actions">
+            {customizedColumns && (
+              <button className="text-button" onClick={resetColumns}>
+                بازنشانی ستون‌ها
+              </button>
+            )}
+            <button className="text-button" onClick={signals}>
+              نشانه‌های بازار <ExternalLink />
+            </button>
+          </div>
         </div>
         <div className="filters">
           <label className="search">
@@ -483,7 +749,12 @@ export function Sources({
           </form>
         )}
         <div className="scroll">
-          <table>
+          <table
+            className={`customizable-table ${customizedColumns ? "is-customized" : ""}`}
+          >
+            <caption className="table-caption">
+              برای تغییر دادهٔ هر ستون، عنوان همان ستون را انتخاب کنید.
+            </caption>
             <thead>
               <tr>
                 <th className="check-col">
@@ -494,172 +765,71 @@ export function Sources({
                     onChange={toggleAll}
                   />
                 </th>
-                <th>نام منبع و دسته</th>
-                <th>نوع</th>
-                <th>پست استخراج‌شده / تقاضا</th>
-                <th>آخرین پست</th>
-                <th>آخرین بررسی</th>
-                <th>وضعیت</th>
+                {columns.map((key, index) => (
+                  <th key={index}>
+                    <ColumnPicker
+                      value={key}
+                      options={sourceColumnOptions}
+                      onChange={(value) => chooseColumn(index, value)}
+                      ariaLabel={`عنوان و دادهٔ ستون ${fa(index + 2)}`}
+                    />
+                  </th>
+                ))}
                 <th>پایش</th>
               </tr>
             </thead>
             <tbody>
-              {filtered.map((source) => {
-                const platformId = platformOf(source);
-                const telegram = platformId === "tg";
-                const messenger = Boolean(platformId);
-                const linkBase: Record<string, string> = {
-                  tg: "https://t.me/",
-                  bale: "https://ble.ir/",
-                  eitaa: "https://eitaa.com/",
-                  rubika: "https://rubika.ir/",
-                };
-                const handle = source.id.includes(":")
-                  ? source.id.slice(source.id.indexOf(":") + 1)
-                  : "";
-                const archive =
-                  messenger &&
-                  platformId !== "rubika" &&
-                  (source.posts || 0) > 0
-                    ? source.backfillDone
-                      ? " · آرشیو کامل"
-                      : " · آرشیو ادامه دارد"
-                    : "";
-                return (
-                  <tr key={source.id}>
-                    <td className="check-col">
-                      <input
-                        type="checkbox"
-                        aria-label={`انتخاب ${source.name}`}
-                        checked={chosen.has(source.id)}
-                        onChange={() => toggleChosen(source.id)}
-                      />
-                    </td>
-                    <td>
-                      <div className="source-label">
-                        {telegram ? (
-                          <span className="telegram">
-                            <Send />
-                          </span>
-                        ) : (
-                          <Globe />
-                        )}
-                        <div>
-                          <bdi>{source.name}</bdi>
-                          {messenger && (
-                            <a
-                              dir="ltr"
-                              href={`${linkBase[platformId]}${handle}`}
-                              target="_blank"
-                              rel="noreferrer"
-                            >
-                              @{handle}
-                            </a>
-                          )}
-                          {(source.category || source.section) && (
-                            <div className="source-meta">
-                              {[
-                                source.category,
-                                source.section,
-                                source.subscribers
-                                  ? `${fa(source.subscribers)} عضو`
-                                  : "",
-                              ]
-                                .filter(Boolean)
-                                .join(" · ")}
-                              {archive}
-                              {source.reliability != null && (
-                                <span className="reliability">
-                                  اعتماد: {fa(source.reliability)}
-                                </span>
-                              )}
-                              {source.discovered && (
-                                <span className="discovered">کشف‌شده</span>
-                              )}
-                            </div>
-                          )}
-                          <select
-                            className="group-select"
-                            aria-label={`دستهٔ ${source.name}`}
-                            value={source.groupName || ""}
-                            disabled={busy}
-                            onChange={(event) =>
-                              categorize([source.id], event.target.value)
-                            }
-                          >
-                            <option value="">بدون دسته</option>
-                            {groups.map((item) => (
-                              <option key={item} value={item}>
-                                {item}
-                              </option>
-                            ))}
-                          </select>
-                        </div>
-                      </div>
-                    </td>
-                    <td>
-                      {source.id.startsWith("web:")
-                        ? "جستجوی وب"
-                        : messenger
-                          ? platformNames[platformId]
-                          : "خوراک خبری"}
-                    </td>
-                    <td>
-                      {messenger
-                        ? source.posts
-                          ? `${fa(source.posts)} / ${fa(source.demand || 0)}`
-                          : source.checked
-                            ? fa(source.count)
-                            : "—"
-                        : source.checked
-                          ? fa(source.count)
-                          : "—"}
-                    </td>
-                    <td className="muted">
-                      {messenger
-                        ? source.lastPost
-                          ? ago(now, source.lastPost)
-                          : "—"
-                        : "—"}
-                    </td>
-                    <td>{source.checked ? ago(now, source.checked) : "—"}</td>
+              {filtered.map((source) => (
+                <tr key={source.id}>
+                  <td className="check-col">
+                    <input
+                      type="checkbox"
+                      aria-label={`انتخاب ${source.name}`}
+                      checked={chosen.has(source.id)}
+                      onChange={() => toggleChosen(source.id)}
+                    />
+                  </td>
+                  {columns.map((key, index) => (
                     <td
+                      key={index}
+                      data-label={sourceColumnLabels[key]}
                       className={
-                        source.enabled && source.error ? "problem" : ""
+                        key === "lastPost"
+                          ? "muted"
+                          : key === "status" && source.enabled && source.error
+                            ? "problem"
+                            : undefined
                       }
                     >
-                      {!source.enabled
-                        ? "غیرفعال"
-                        : source.error ||
-                          (source.checked ? "بررسی شد" : "در انتظار بررسی")}
+                      {renderCell(source, key)}
                     </td>
-                    <td>
-                      <div className="actions">
+                  ))}
+                  <td>
+                    <div className="actions">
+                      <button
+                        className="toggle"
+                        role="switch"
+                        aria-label={`پایش ${source.name}`}
+                        aria-checked={source.enabled}
+                        disabled={busy}
+                        onClick={() => enable(source)}
+                      >
+                        <i />
+                      </button>
+                      {source.enabled && (
                         <button
-                          className="toggle"
-                          role="switch"
-                          aria-label={`پایش ${source.name}`}
-                          aria-checked={source.enabled}
+                          className="bare"
                           disabled={busy}
-                          onClick={() => enable(source)}
+                          aria-label="بررسی منبع"
+                          onClick={() => sync(source.id)}
                         >
-                          <i />
+                          <RefreshCw />
                         </button>
-                        {source.enabled && (
-                          <button
-                            className="bare"
-                            disabled={busy}
-                            aria-label="بررسی منبع"
-                            onClick={() => sync(source.id)}
-                          >
-                            <RefreshCw />
-                          </button>
-                        )}
-                      </div>
-                    </td>
-                  </tr>
-                );
-              })}
+                      )}
+                    </div>
+                  </td>
+                </tr>
+              ))}
             </tbody>
           </table>
         </div>

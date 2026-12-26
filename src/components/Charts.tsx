@@ -175,10 +175,12 @@ export function Trend({ rows, now }: { rows: Freight[]; now: number }) {
   return (
     <section className="panel trend">
       <div className="panel-heading">
-        <h2>
-          <Activity />
-          روند کشف تقاضا
-        </h2>
+        <div className="panel-title-group">
+          <span className="insights-icon-soft teal">
+            <Activity />
+          </span>
+          <h2>روند کشف تقاضا</h2>
+        </div>
         <label className="period">
           <select
             aria-label="بازهٔ زمانی"

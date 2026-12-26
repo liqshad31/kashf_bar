@@ -440,6 +440,75 @@ export function Dashboard({ initialTime }: { initialTime: number }) {
   }
   const toList = (filter: Filter) => navigate("list", filter);
   const add = () => show("input");
+  const activeSources = sources.filter((source) => source.enabled).length;
+  const activeRows = rows.filter((row) => row.status === "active").length;
+  const signalRows = snapshot.items.filter((item) => item.status === "signal");
+  const PageIcon = {
+    home: LayoutDashboard,
+    list: Truck,
+    saved: Bookmark,
+    sources: Radio,
+    market: Radio,
+    insights: Sparkles,
+  }[page];
+  const heroKicker = {
+    home: "مرکز پایش بار",
+    list: "فهرست تقاضاها",
+    saved: "موارد نشان‌شده",
+    sources: "منابع پایش",
+    market: "نشانه‌های بازار",
+    insights: "بینش هوش مصنوعی",
+  }[page];
+  const heroPills =
+    page === "home"
+      ? [`${fa(activeRows)} تقاضای فعال`, `${fa(activeSources)} منبع فعال`]
+      : page === "sources"
+        ? [`${fa(activeSources)} منبع فعال`, `${fa(sources.length)} منبع`]
+        : page === "market"
+          ? [`${fa(signalRows.length)} نشانهٔ بازار`]
+          : [`${fa(visible.length)} مورد`];
+  const pageActions = (
+    <div className="toolbar page-hero-actions">
+      {page === "sources" || page === "market" ? (
+        <button
+          className="outline"
+          onClick={page === "market" ? () => navigate("sources") : add}
+        >
+          {page === "market" ? (
+            <>
+              <ArrowBack />
+              منابع پایش
+            </>
+          ) : (
+            <>
+              <FileInput />
+              ورود پیام
+            </>
+          )}
+        </button>
+      ) : (
+        <button
+          className="outline"
+          disabled={!visible.length}
+          onClick={() => download(visible, sample)}
+        >
+          <Download />
+          خروجی CSV
+        </button>
+      )}
+      {page === "list" || page === "saved" ? (
+        <button className="primary" onClick={add}>
+          <Plus />
+          ورود پیام
+        </button>
+      ) : (
+        <button className="primary" onClick={() => sync()} disabled={busy}>
+          <RefreshCw className={busy ? "spin" : ""} />
+          {busy ? "در حال بررسی…" : "به‌روزرسانی"}
+        </button>
+      )}
+    </div>
+  );
   return (
     <>
       <header className="top">
@@ -499,11 +568,11 @@ export function Dashboard({ initialTime }: { initialTime: number }) {
         </div>
       </header>
       <main className="wrap">
-        <div className="intro">
-          <div>
-            <div className="heading">
-              <h1>{heading}</h1>
-              {page !== "sources" && page !== "market" && (
+        {page === "insights" ? (
+          <div className="intro">
+            <div>
+              <div className="heading">
+                <h1>{heading}</h1>
                 <button
                   onClick={() => show("mode")}
                   className={`mode ${sample ? "sample" : ""}`}
@@ -511,68 +580,76 @@ export function Dashboard({ initialTime }: { initialTime: number }) {
                   {sample ? "نمای نمونه" : "داده واقعی"}
                   <ChevronDown />
                 </button>
-              )}
+              </div>
+              <div className="subheading">
+                <span className={`dot ${failure ? "red" : ""}`} />
+                {sample ? "داده‌های آزمایشی" : "وضعیت بر اساس محتوای پیام‌ها"}
+                <i />
+                {sample
+                  ? `زمان نمایش: ${time(clock)}`
+                  : newest
+                    ? `آخرین پایش: ${ago(now, newest)}`
+                    : "در انتظار نخستین پایش"}
+              </div>
             </div>
-            <div className="subheading">
-              <span className={`dot ${failure ? "red" : ""}`} />
-              {page === "sources" || page === "market"
-                ? "پایش زمان‌بندی‌شدهٔ منابع فعال"
-                : sample
-                  ? "داده‌های آزمایشی"
-                  : "وضعیت بر اساس محتوای پیام‌ها"}
-              <i />
-              {sample
-                ? `زمان نمایش: ${time(clock)}`
-                : newest
-                  ? `آخرین پایش: ${ago(now, newest)}`
-                  : "در انتظار نخستین پایش"}
-            </div>
+            {pageActions}
           </div>
-          <div className="toolbar">
-            {page === "sources" || page === "market" ? (
-              <button
-                className="outline"
-                onClick={page === "market" ? () => navigate("sources") : add}
-              >
-                {page === "market" ? (
-                  <>
-                    <ArrowBack />
-                    منابع پایش
-                  </>
-                ) : (
-                  <>
-                    <FileInput />
-                    ورود پیام
-                  </>
+        ) : (
+          <section className="page-hero">
+            <div className="page-hero-copy">
+              <span className="page-hero-kicker">
+                <PageIcon />
+                {heroKicker}
+              </span>
+              <div className="page-hero-title-row">
+                <h1>{heading}</h1>
+                {page !== "sources" && page !== "market" && (
+                  <button
+                    onClick={() => show("mode")}
+                    className={`mode ${sample ? "sample" : ""}`}
+                  >
+                    {sample ? "نمای نمونه" : "داده واقعی"}
+                    <ChevronDown />
+                  </button>
                 )}
-              </button>
-            ) : (
-              <button
-                className="outline"
-                disabled={!visible.length}
-                onClick={() => download(visible, sample)}
-              >
-                <Download />
-                خروجی CSV
-              </button>
-            )}
-            {page === "list" || page === "saved" ? (
-              <button className="primary" onClick={add}>
-                <Plus />
-                ورود پیام
-              </button>
-            ) : (
-              <button
-                className="primary"
-                onClick={() => sync()}
-                disabled={busy}
-              >
-                <RefreshCw className={busy ? "spin" : ""} />
-                {busy ? "در حال بررسی…" : "به‌روزرسانی"}
-              </button>
-            )}
-          </div>
-        </div>
+              </div>
+              <div className="page-hero-status">
+                <span className={`dot ${failure ? "red" : ""}`} />
+                <span>
+                  {page === "sources" || page === "market"
+                    ? "پایش زمان‌بندی‌شدهٔ منابع فعال"
+                    : sample
+                      ? "داده‌های آزمایشی"
+                      : "وضعیت بر اساس محتوای پیام‌ها"}
+                </span>
+                <i />
+                <span>
+                  {sample
+                    ? `زمان نمایش: ${time(clock)}`
+                    : newest
+                      ? `آخرین پایش: ${ago(now, newest)}`
+                      : "در انتظار نخستین پایش"}
+                </span>
+              </div>
+            </div>
+            <div className="page-hero-side">
+              <div className="page-hero-pills">
+                {heroPills.map((pill, index) => (
+                  <span
+                    key={pill}
+                    className={`insights-pill ${
+                      index === 0 ? "on" : "neutral"
+                    }`}
+                  >
+                    <i />
+                    {pill}
+                  </span>
+                ))}
+              </div>
+              {pageActions}
+            </div>
+          </section>
+        )}
         {failure && (
           <div className="warning" role="alert">
             {failure}{" "}

@@ -11,14 +11,26 @@
 // {
 //   "gonka":       { "keys": ["KEY"] },
 //   "jarvis":      { "keys": ["KEY1", "KEY2", "KEY3"] },
+//   "mixroute":    { "keys": ["KEY1", "KEY2", "KEY3"] },
+//   "asari":       { "keys": ["KEY"] },
+//   "novita":      { "keys": ["KEY"] },
+//   "nvidia":      { "keys": ["KEY1", "KEY2"] },
+//   "morph":       { "keys": ["KEY"] },
+//   "inception":   { "keys": ["KEY"] },
+//   "freeai":      { "keys": ["KEY"] },
+//   "bluesminds":  { "keys": ["KEY"] },
 //   "tokenrouter": { "keys": ["KEY"] },
+//   "baseten":     { "keys": ["KEY"] },
 //   "serper":      { "keys": ["KEY"] }
 // }
 //
 // Optional per service: "baseUrl" and "model" override the defaults.
 // Optional per key: a string or { "key": "...", "label": "..." }.
 // Env fallback: GONKA_API_KEY, JARVIS_KEY_1..3, JARVIS_API_KEY,
-// TOKENROUTER_API_KEY, SERPER_API_KEY.
+// MIXROUTE_API_KEY, ASARI_API_KEY, NOVITA_API_KEY, NVIDIA_API_KEY,
+// MORPH_API_KEY, INCEPTION_API_KEY, FREEAI_API_KEY, BLUESMINDS_API_KEY,
+// TOKENROUTER_API_KEY, BASETEN_API_KEY, SERPER_API_KEY.
+// A single env var can hold several keys separated by a comma.
 
 import { readFile } from "node:fs/promises";
 
@@ -33,10 +45,55 @@ const SERVICES = {
     baseUrl: "https://jarvisai.to/v1",
     model: "gpt-6-astra",
   },
+  mixroute: {
+    kind: "openai",
+    baseUrl: "https://api.mixroute.ai/v1",
+    model: "gpt-4.1-mini",
+  },
+  asari: {
+    kind: "openai",
+    baseUrl: "https://api.asari.ai/v1",
+    model: "deepseek-v4.1-flash-1214",
+  },
+  novita: {
+    kind: "openai",
+    baseUrl: "https://api.novita.ai/v3/openai",
+    model: "deepseek/deepseek-v4.1-flash-1214",
+  },
+  nvidia: {
+    kind: "openai",
+    baseUrl: "https://integrate.api.nvidia.com/v1",
+    model: "nvidia/nemotron-3.5-lightning-30b-a3b",
+  },
+  morph: {
+    kind: "openai",
+    baseUrl: "https://api.morphllm.com/v1",
+    model: "morph-v3-fast",
+  },
+  inception: {
+    kind: "openai",
+    baseUrl: "https://api.inceptionlabs.ai/v1",
+    model: "mercury-3",
+  },
+  freeai: {
+    kind: "openai",
+    baseUrl: "https://api.freeaiapikey.com/v1",
+    model: "openai/gpt-6-sol",
+  },
+  bluesminds: {
+    kind: "openai",
+    baseUrl: "https://api.bluesminds.com/v1",
+    model: "nvidia/nemotron-3.5-lightning-30b-a3b",
+  },
   tokenrouter: {
     kind: "openai",
     baseUrl: "https://api.tokenrouter.com/v1",
     model: "deepseek/deepseek-v4.1-flash-1214-free",
+  },
+  baseten: {
+    kind: "openai",
+    baseUrl: "https://inference.baseten.co/v1",
+    model: "openai/gpt-oss-120b",
   },
   serper: {
     kind: "serper",
@@ -58,17 +115,33 @@ function parseArgs(argv) {
 
 function fromEnv() {
   const out = {};
-  const add = (service, key) => {
-    if (!key) return;
-    out[service] ??= { keys: [] };
-    out[service].keys.push(key);
+  const add = (service, raw) => {
+    if (!raw) return;
+    for (const key of String(raw).split(/[\s,]+/)) {
+      if (!key.trim()) continue;
+      out[service] ??= { keys: [] };
+      out[service].keys.push(key.trim());
+    }
   };
   add("gonka", process.env.GONKA_API_KEY);
   add("jarvis", process.env.JARVIS_API_KEY);
   for (const name of ["JARVIS_KEY_1", "JARVIS_KEY_2", "JARVIS_KEY_3"]) {
     add("jarvis", process.env[name]);
   }
+  for (const name of [
+    "MIXROUTE_API_KEY",
+    "ASARI_API_KEY",
+    "NOVITA_API_KEY",
+    "NVIDIA_API_KEY",
+    "MORPH_API_KEY",
+    "INCEPTION_API_KEY",
+    "FREEAI_API_KEY",
+    "BLUESMINDS_API_KEY",
+  ]) {
+    add(name.replace(/_API_KEY$/, "").toLowerCase(), process.env[name]);
+  }
   add("tokenrouter", process.env.TOKENROUTER_API_KEY);
+  add("baseten", process.env.BASETEN_API_KEY);
   add("serper", process.env.SERPER_API_KEY);
   return out;
 }

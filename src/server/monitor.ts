@@ -27,6 +27,11 @@ import {
   type MessengerPlatform,
 } from "./messengers";
 import {
+  fetchRubikaAccountPosts,
+  fetchRubikaBotPosts,
+  rubikaConfig,
+} from "./rubika";
+import {
   noPreviewReason,
   parsePreview,
   type ParsedPreview,
@@ -1030,53 +1035,117 @@ async function collectRubika(
 ): Promise<{ count: number; seen: number }> {
   const username = channelUsername(source.id);
   const now = Date.now();
-  let data;
+  const config = rubikaConfig();
+  if (config.mode === "error") throw new InputError(config.message);
+  if (config.mode === "none") {
+    let data;
+    try {
+      data = await fetchRubika(username);
+    } catch (error) {
+      throw toInputError(error);
+    }
+    const profile = data.profile!;
+    const [stats] = await db
+      .select({
+        posts: sql<number>`count(*)::int`,
+        demand: sql<number>`(count(*) filter (where ${channelPosts.klass} like 'DEMAND%'))::int`,
+        lastPost: sql<string>`coalesce(max(${channelPosts.published}), 0)::text`,
+      })
+      .from(channelPosts)
+      .where(eq(channelPosts.source, source.id));
+    const posts = Number(stats?.posts || 0);
+    const demand = Number(stats?.demand || 0);
+    const lastPost = Number(stats?.lastPost || 0) || null;
+    // Without a bot token or account session Rubika only gives the public
+    // profile. Keep the source healthy and refresh its metadata instead of
+    // recording the same access error forever.
+    await db
+      .update(sources)
+      .set({
+        name: profile.title,
+        subscribers: profile.subscribers ?? source.subscribers ?? null,
+        section: source.section || "روبیکا",
+        category: source.category || "کانال روبیکا",
+        declaredType: source.declaredType || "کانال",
+        note: (profile.description || source.note || "").slice(0, 200),
+        checked: now,
+        error: "",
+        count: 0,
+        backfillDone: true,
+        posts,
+        demand,
+        lastPost,
+        reliability: computeReliability(
+          { ...source, error: "" },
+          posts,
+          demand,
+          0,
+        ),
+        due: now + 15 * 60000,
+      })
+      .where(eq(sources.id, source.id));
+    return { count: 0, seen: 0 };
+  }
+  let profile = null;
   try {
-    data = await fetchRubika(username);
+    const data = await fetchRubika(username);
+    profile = data.profile;
+  } catch (error) {
+    if (!(error instanceof MessengerError)) throw error;
+  }
+  let posts: ChannelPost[] = [];
+  try {
+    posts =
+      config.mode === "bot"
+        ? await fetchRubikaBotPosts(username)
+        : await fetchRubikaAccountPosts(username);
   } catch (error) {
     throw toInputError(error);
   }
-  const profile = data.profile!;
-  const [stats] = await db
-    .select({
-      posts: sql<number>`count(*)::int`,
-      demand: sql<number>`(count(*) filter (where ${channelPosts.klass} like 'DEMAND%'))::int`,
-      lastPost: sql<string>`coalesce(max(${channelPosts.published}), 0)::text`,
-    })
-    .from(channelPosts)
-    .where(eq(channelPosts.source, source.id));
-  const posts = Number(stats?.posts || 0);
-  const demand = Number(stats?.demand || 0);
-  const lastPost = Number(stats?.lastPost || 0) || null;
-  // Rubika needs a signed-in account or bot token to list channel posts.
-  // The public page still gives the profile, so keep the source healthy and
-  // refresh its metadata instead of recording the same access error forever.
+  if (!profile && !posts.length) {
+    try {
+      await fetchRubika(username);
+    } catch (error) {
+      throw toInputError(error);
+    }
+    throw new InputError(
+      "کانال روبیکا با این نشانی پیدا نشد یا صفحهٔ عمومی ندارد.",
+    );
+  }
+  const stored = await storeChannelPosts(source, "rubika", posts, now);
   await db
     .update(sources)
     .set({
-      name: profile.title,
-      subscribers: profile.subscribers ?? source.subscribers ?? null,
+      name: profile?.title || source.name,
+      subscribers: profile?.subscribers ?? source.subscribers ?? null,
       section: source.section || "روبیکا",
       category: source.category || "کانال روبیکا",
       declaredType: source.declaredType || "کانال",
-      note: (profile.description || source.note || "").slice(0, 200),
+      note: (profile?.description || source.note || "").slice(0, 200),
       checked: now,
       error: "",
-      count: 0,
+      count: posts.length,
+      hiMark: posts.length
+        ? Math.max(...posts.map((post) => post.published))
+        : (source.hiMark ?? null),
+      loMark: posts.length
+        ? Math.min(...posts.map((post) => post.published))
+        : (source.loMark ?? null),
       backfillDone: true,
-      posts,
-      demand,
-      lastPost,
+      posts: stored.stats.posts,
+      demand: stored.stats.demand,
+      lastPost: stored.stats.lastPost,
+      spamCount: 0,
       reliability: computeReliability(
         { ...source, error: "" },
-        posts,
-        demand,
+        stored.stats.posts,
+        stored.stats.demand,
         0,
       ),
       due: now + 15 * 60000,
     })
     .where(eq(sources.id, source.id));
-  return { count: 0, seen: 0 };
+  return { count: stored.count, seen: posts.length };
 }
 
 async function collectWeb(source: Source, provider: WebProvider) {
@@ -1201,7 +1270,7 @@ type StartupSyncResult = {
 
 async function startupCollect(
   source: Source,
-  platform: "tg" | "bale" | "eitaa",
+  platform: "tg" | "bale" | "eitaa" | "rubika",
 ): Promise<{ count: number; error: string }> {
   const now = Date.now();
   const attempt = async () => {
@@ -1246,6 +1315,7 @@ async function startupCollect(
 // dashboard opens immediately with the saved posts, then picks up new ones.
 export async function runStartupSync(): Promise<StartupSyncResult> {
   const rows = await db.select().from(sources).where(eq(sources.enabled, true));
+  const rubika = rubikaConfig().mode !== "none";
   const candidates = rows.filter((source) => {
     if (telegramChannel.test(source.id)) {
       const language =
@@ -1254,16 +1324,24 @@ export async function runStartupSync(): Promise<StartupSyncResult> {
         "";
       return language.includes("فارسی");
     }
+    if (source.id.startsWith("rubika:")) return rubika;
     return source.id.startsWith("bale:") || source.id.startsWith("eitaa:");
   });
-  const groups: Record<"tg" | "bale" | "eitaa", typeof candidates> = {
-    tg: [],
-    bale: [],
-    eitaa: [],
-  };
+  const groups: Record<"tg" | "bale" | "eitaa" | "rubika", typeof candidates> =
+    {
+      tg: [],
+      bale: [],
+      eitaa: [],
+      rubika: [],
+    };
   for (const source of candidates) {
     const platform = channelPlatform(source.id);
-    if (platform === "tg" || platform === "bale" || platform === "eitaa")
+    if (
+      platform === "tg" ||
+      platform === "bale" ||
+      platform === "eitaa" ||
+      platform === "rubika"
+    )
       groups[platform].push(source);
   }
   const totals: StartupSyncResult = {
@@ -1284,7 +1362,7 @@ export async function runStartupSync(): Promise<StartupSyncResult> {
         if (!source) break;
         const result = await startupCollect(
           source,
-          channelPlatform(source.id) as "tg" | "bale" | "eitaa",
+          channelPlatform(source.id) as "tg" | "bale" | "eitaa" | "rubika",
         );
         totals.checked += 1;
         if (result.error) totals.errors += 1;
@@ -1300,6 +1378,7 @@ export async function runStartupSync(): Promise<StartupSyncResult> {
     runGroup(groups.tg, 3, 400),
     runGroup(groups.bale, 4, 350),
     runGroup(groups.eitaa, 1, 3200),
+    runGroup(groups.rubika, 1, 1000),
   ]);
   return totals;
 }

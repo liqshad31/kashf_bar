@@ -1,11 +1,11 @@
 {
   "version": 1,
-  "savedAt": "2026-12-22T11:37:03.126Z",
+  "savedAt": "2026-12-26T12:55:21.928Z",
   "counts": {
     "sources": 266,
-    "messages": 1115,
+    "messages": 1556,
     "telegram_posts": 1197,
-    "channel_posts": 869,
-    "freight_events": 117
+    "channel_posts": 892,
+    "freight_events": 123
   }
 }

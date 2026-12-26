@@ -268,10 +268,12 @@ export function RouteMap({
   return (
     <section className="panel map">
       <div className="panel-heading">
-        <h2>
-          <MapPinned />
-          نقشه مسیرهای فعال
-        </h2>
+        <div className="panel-title-group">
+          <span className="insights-icon-soft blue">
+            <MapPinned />
+          </span>
+          <h2>نقشه مسیرهای فعال</h2>
+        </div>
         <button
           className="square"
           aria-label="نمای بزرگ نقشه"

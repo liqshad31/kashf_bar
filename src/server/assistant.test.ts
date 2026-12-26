@@ -1,16 +1,58 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  classifyTelegram,
   jarvisErrorMessage,
   jarvisInfo,
   parseAiClassification,
+  resetAssistantState,
   sanitizeForModel,
 } from "./assistant";
+
+const realFetch = globalThis.fetch;
+
+const providerEnvNames = [
+  "JARVIS_API_KEY",
+  "JARVIS_KEY_1",
+  "JARVIS_KEY_2",
+  "JARVIS_KEY_3",
+  "MIXROUTE_API_KEY",
+  "ASARI_API_KEY",
+  "NOVITA_API_KEY",
+  "NVIDIA_API_KEY",
+  "MORPH_API_KEY",
+  "INCEPTION_API_KEY",
+  "FREEAI_API_KEY",
+  "BLUESMINDS_API_KEY",
+  "BASETEN_API_KEY",
+  "BASETEN_MODEL_ID",
+  "BASETEN_API_URL",
+];
+
+function clearEnv() {
+  for (const envName of providerEnvNames) {
+    delete process.env[envName];
+    delete process.env[`${envName}_1`];
+    delete process.env[`${envName}_2`];
+    delete process.env[`${envName}_3`];
+  }
+}
 
 const text = sanitizeForModel(
   "بار آهن از اصفهان به تهران، تریلی کفی 25 تن. تماس ۰۹۱۲۳۴۵۶۷۸۹",
 );
 
 describe("موتور هوش مصنوعی classification output validation", () => {
+  beforeEach(() => {
+    clearEnv();
+    resetAssistantState();
+  });
+
+  afterEach(() => {
+    globalThis.fetch = realFetch;
+    clearEnv();
+    resetAssistantState();
+  });
+
   it("accepts a valid class with a grounded quote", () => {
     const result = parseAiClassification(
       JSON.stringify({
@@ -82,5 +124,160 @@ describe("موتور هوش مصنوعی classification output validation", () =
       ),
     ).toThrow();
     expect(() => parseAiClassification("not json", text)).toThrow();
+  });
+
+  it("explains a paused AI service as maintenance", async () => {
+    process.env.JARVIS_API_KEY = "test-key";
+    globalThis.fetch = vi.fn(
+      async () =>
+        new Response(
+          JSON.stringify({
+            error: { type: "service_paused", code: "service_paused" },
+          }),
+          { status: 503, headers: { "Content-Type": "application/json" } },
+        ),
+    ) as unknown as typeof fetch;
+
+    await expect(classifyTelegram(text)).rejects.toThrow("JarvisPaused");
+    expect(jarvisErrorMessage(new Error("JarvisPaused"))).toContain("تعمیر");
+  });
+
+  it("uses the fallback service when the main service is paused", async () => {
+    process.env.JARVIS_API_KEY = "test-key";
+    process.env.BASETEN_API_KEY = "test-fallback-key";
+    process.env.BASETEN_MODEL_ID = "test/model";
+    process.env.BASETEN_API_URL = "https://fallback.test/v1";
+    const urls: string[] = [];
+    globalThis.fetch = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        urls.push(url);
+        if (url.includes("jarvisai.to"))
+          return new Response(
+            JSON.stringify({ error: { type: "service_paused" } }),
+            { status: 503 },
+          );
+        if (url === "https://fallback.test/v1/chat/completions") {
+          const body = JSON.parse(String(init?.body)) as {
+            model: string;
+            messages: { role: string; content: string }[];
+          };
+          expect(body.model).toBe("test/model");
+          expect(body.messages[0].role).toBe("system");
+          return new Response(
+            JSON.stringify({
+              choices: [
+                {
+                  message: {
+                    content: JSON.stringify({
+                      klass: "DEMAND_SHIPPER",
+                      confidence: 0.9,
+                      evidence: "بار آهن از اصفهان به تهران",
+                    }),
+                  },
+                },
+              ],
+            }),
+            { status: 200, headers: { "Content-Type": "application/json" } },
+          );
+        }
+        throw new Error(`Unexpected fetch: ${url}`);
+      },
+    ) as unknown as typeof fetch;
+
+    const first = await classifyTelegram(
+      "بار آهن از اصفهان به تهران، تریلی کفی ۲۵ تن",
+    );
+    expect(first.klass).toBe("DEMAND_SHIPPER");
+    expect(urls[0]).toContain("jarvisai.to/v1/responses");
+    expect(urls[1]).toBe("https://fallback.test/v1/chat/completions");
+
+    const second = await classifyTelegram(
+      "بار آهن از اصفهان به تهران، تریلی کفی ۲۵ تن",
+    );
+    expect(second.klass).toBe("DEMAND_SHIPPER");
+    expect(urls.slice(2)).toEqual([
+      "https://fallback.test/v1/chat/completions",
+    ]);
+  });
+
+  it("uses an OpenAI-compatible provider when it is configured", async () => {
+    process.env.MIXROUTE_API_KEY = "test-mixroute-key";
+    expect(jarvisInfo().configured).toBe(true);
+    const calls: { url: string; model: string; auth: string }[] = [];
+    globalThis.fetch = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const body = JSON.parse(String(init?.body)) as { model: string };
+        const headers = new Headers(init?.headers);
+        calls.push({
+          url,
+          model: body.model,
+          auth: headers.get("Authorization") || "",
+        });
+        return new Response(
+          JSON.stringify({
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    klass: "DEMAND_SHIPPER",
+                    confidence: 0.88,
+                    evidence: "بار آهن از اصفهان به تهران",
+                  }),
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      },
+    ) as unknown as typeof fetch;
+
+    const result = await classifyTelegram(
+      "بار آهن از اصفهان به تهران، تریلی کفی ۲۵ تن",
+    );
+    expect(result.klass).toBe("DEMAND_SHIPPER");
+    expect(calls).toHaveLength(1);
+    expect(calls[0].url).toBe(
+      "https://api.mixroute.ai/v1/chat/completions",
+    );
+    expect(calls[0].model).toBe("gpt-4.1-mini");
+    expect(calls[0].auth).toBe("Bearer test-mixroute-key");
+  });
+
+  it("tries the next key when the first key is rejected", async () => {
+    process.env.NOVITA_API_KEY = "first-key, second-key";
+    const auths: string[] = [];
+    globalThis.fetch = vi.fn(
+      async (_input: RequestInfo | URL, init?: RequestInit) => {
+        const headers = new Headers(init?.headers);
+        auths.push(headers.get("Authorization") || "");
+        if (auths.length === 1)
+          return new Response("unauthorized", { status: 401 });
+        return new Response(
+          JSON.stringify({
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    klass: "DEMAND_BROKER",
+                    confidence: 0.7,
+                    evidence: "بار آهن از اصفهان به تهران",
+                  }),
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      },
+    ) as unknown as typeof fetch;
+
+    const result = await classifyTelegram(
+      "بار آهن از اصفهان به تهران، تریلی کفی ۲۵ تن",
+    );
+    expect(result.klass).toBe("DEMAND_BROKER");
+    expect(auths).toEqual(["Bearer first-key", "Bearer second-key"]);
   });
 });
