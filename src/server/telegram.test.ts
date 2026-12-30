@@ -211,9 +211,27 @@ describe("Rule classifier and extractor (kashfe_bar classify/extract/normalize)"
   });
 });
 
+describe("Fingerprint stability", () => {
+  it("treats spacing, digits and emoji changes as the same load", () => {
+    const now = Date.parse("2026-12-16T10:00:00Z");
+    const first = analyze(
+      "بار داریم ۵۰۰ تن گندم از بندرعباس به مرسین، تریلی کفی، تماس ۰۹۱۲۳۴۵۶۷۸۹",
+      now,
+    );
+    const second = analyze(
+      "بار داریم 500 تن گندم از بندرعباس به مرسین، تریلی کفی، تماس 09123456789",
+      now,
+    );
+    expect(first.fingerprint).toBe(second.fingerprint);
+    const plain = analyze("بار داریم گندم از بندرعباس به مرسین", now);
+    const styled = analyze("🚛 بار داریم گندم از بندرعباس به مرسین ✅", now);
+    expect(plain.fingerprint).toBe(styled.fingerprint);
+  });
+});
+
 describe("Channel catalogue from the repository", () => {
   it("has the full list with categories and sections", () => {
-    expect(catalog.length).toBe(182);
+    expect(catalog.length).toBe(187);
     expect(sections.length).toBe(3);
     expect(
       catalog.find((channel) => channel.username === "asanbar")?.category,

@@ -1,5 +1,5 @@
 // Channel catalog from the kashfe_bar repository (data/channels.xlsx, sheet «کانال‌ها»).
-// 182 public channels in 3 sections. Bots and invite links are not web-collectable and stay out of the monitor.
+// 187 public channels in 3 sections. Bots and invite links are not web-collectable and stay out of the monitor.
 export type ChannelInfo = {
   username: string;
   name: string;
@@ -1830,6 +1830,56 @@ export const catalog: ChannelInfo[] = [
     category: "بار و فورواردری",
     language: "عربی/انگلیسی - بین‌المللی",
     note: "از فایل بارگذاری‌شده؛ عضویت/فعالیت تأیید زنده نشد",
+  },
+  {
+    username: "nasiimbar",
+    name: "نسیم بار",
+    row: 188,
+    section: "۱ - داخلی ایران",
+    declaredType: "کانال",
+    category: "اعلام بار جاده‌ای",
+    language: "فارسی - ایران",
+    note: "تأیید زندهٔ پیش‌نمایش عمومی؛ آگهی بار فعال",
+  },
+  {
+    username: "refrigerator_transportation",
+    name: "کانال شهر یخچالداران",
+    row: 189,
+    section: "۱ - داخلی ایران",
+    declaredType: "کانال",
+    category: "اعلام بار (یخچالدار)",
+    language: "فارسی - ایران",
+    note: "تأیید زندهٔ پیش‌نمایش عمومی؛ آگهی بار فعال",
+  },
+  {
+    username: "yakhchaldarantehran",
+    name: "حمل و نقل یخچالداران تهران",
+    row: 190,
+    section: "۱ - داخلی ایران",
+    declaredType: "کانال",
+    category: "اعلام بار (یخچالدار)",
+    language: "فارسی - تهران",
+    note: "تأیید زندهٔ پیش‌نمایش عمومی؛ آگهی بار فعال",
+  },
+  {
+    username: "sarhadbarchabahar",
+    name: "سرحد بار چابهار",
+    row: 191,
+    section: "۱ - داخلی ایران",
+    declaredType: "کانال",
+    category: "اعلام بار بندری (گندم و برنج)",
+    language: "فارسی - چابهار",
+    note: "تأیید زندهٔ پیش‌نمایش عمومی؛ آگهی بار فعال",
+  },
+  {
+    username: "globallogisticscargo",
+    name: "GLOBAL TRANS | Загрузки для водителей",
+    row: 192,
+    section: "۳ - جهانی و پلتفرمی (فورواردری/دریایی/هوایی)",
+    declaredType: "کانال",
+    category: "بار بین‌المللی برای رانندگان",
+    language: "روسی/انگلیسی - ترکیه و بین‌المللی",
+    note: "تأیید زندهٔ پیش‌نمایش عمومی؛ آگهی بار فعال",
   },
 ];
 export const directory: Record<string, string> = Object.fromEntries(

@@ -375,8 +375,13 @@ export function analyze(
   }
   const fingerprint = hash(
     phone && destination && (vehicle || product)
-      ? [origin, destination, product, weight, vehicle, phone].join("|")
-      : text.replace(/https?:\/\/\S+|@\w+/g, "").trim(),
+      ? [origin, destination, product, weight, vehicle, phone]
+          .map((value) => normalize(value).replace(/[^\p{L}\p{N}]+/gu, ""))
+          .join("|")
+      : normalize(text.replace(/https?:\/\/\S+|@\w+/g, ""))
+          .replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu, " ")
+          .replace(/[^\p{L}\p{N}]+/gu, " ")
+          .trim(),
   );
   if (powered) {
     const summary = `موتور کشف بار: ${tgClassLabels[powered.label]} (اطمینان ${Math.round(
