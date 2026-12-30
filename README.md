@@ -52,6 +52,7 @@
 - موتور هوش مصنوعی فقط Responses API با `stream: true` را می‌پذیرد. پاسخ به‌صورت SSE خوانده می‌شود.
 - اگر مدل اول ناموفق باشد، مدل بعدی در فهرست امتحان می‌شود. کل زمان تلاش‌ها با یک مهلت مشترک محدود است.
 - اگر سرویس اصلی در حال تعمیر و نگهداری باشد (پاسخ `service_paused` با کد 503) یا پاسخ ندهد، درخواست به سرویس‌های جایگزین سازگار با OpenAI فرستاده می‌شود. ترتیب امتحان پس از Jarvis: Mixroute (`MIXROUTE_API_KEY`، مدل `gpt-4.1-mini`)، Asari (`ASARI_API_KEY`، مدل `deepseek-v4.1-flash-1214`)، Novita (`NOVITA_API_KEY`، مدل `deepseek/deepseek-v4.1-flash-1214`)، NVIDIA (`NVIDIA_API_KEY`، مدل `nvidia/nemotron-3.5-lightning-30b-a3b` با حالت thinking خاموش و تا ۳ تلاش)، Morph (`MORPH_API_KEY`، مدل `morph-v3-fast`)، Inception (`INCEPTION_API_KEY`، مدل `mercury-3`)، FreeAIAPikey (`FREEAI_API_KEY`، مدل `openai/gpt-6-sol`)، BluesMinds (`BLUESMINDS_API_KEY`، مدل `nvidia/nemotron-3.5-lightning-30b-a3b`) و در پایان Baseten (`BASETEN_API_KEY`، مدل پیش‌فرض `openai/gpt-oss-120b` با `BASETEN_MODEL_ID` و `BASETEN_API_URL` اختیاری). همهٔ کلیدها فقط از Secrets یا متغیرهای محیطی خوانده می‌شوند و در کد، پایگاه داده یا پاسخ API ذخیره و چاپ نمی‌شوند.
+- اگر Databricks ثبت شده باشد (`DATABRICKS_API_KEY` و `DATABRICKS_HOST`)، پس از Jarvis و پیش از سرویس‌های جایگزین، سرویس‌های Serving Endpoints با API سازگار با OpenAI امتحان می‌شوند. فهرست مدل‌ها با `DATABRICKS_MODELS` (با کاما جدا شود) تعیین می‌شود. اگر تنظیم نشود، به‌ترتیب `databricks-claude-sonnet-4-5`، `databricks-gpt-oss-120b` و `databricks-meta-llama-3-3-70b-instruct` امتحان می‌شوند و اولین مدل آماده و معتبر پاسخ می‌دهد. `DATABRICKS_HOST` نشانی فضای کاری است، مانند `https://dbc-xxxx.cloud.databricks.com`.
 - هر متغیر کلید می‌تواند چند کلید را با کاما جدا کند؛ مثلاً `MIXROUTE_API_KEY="key1,key2,key3"` یا `NVIDIA_API_KEY="key1,key2"`. اگر یک کلید رد شود یا به سقف درخواست بخورد، کلید بعدی همان سرویس امتحان می‌شود. برای هر کلید هم می‌توان از پسوندهای `_1`، `_2` و `_3` استفاده کرد (`MIXROUTE_API_KEY_2`).
 - پس از خطای تعمیر و نگهداری، سرویس اصلی پنج دقیقه امتحان نمی‌شود و درخواست‌ها مستقیم به سرویس‌های جایگزین می‌روند. مهلت هر تلاش جایگزین ۲۵ ثانیه است (`CHAT_PROVIDER_TIMEOUT_MS`) و کل زنجیره با `JARVIS_TIMEOUT_MS` محدود می‌شود. اگر هیچ سرویس جایگزینی تنظیم نشده باشد، UI پیام روشن تعمیر و نگهداری را نشان می‌دهد و نتیجهٔ قواعد همچنان در دسترس است.
 - تست سلامت کلیدها با `node scripts/check-keys.mjs` (یا `--chat` برای تست واقعی چت) همین سرویس‌ها را پوشش می‌دهد.
@@ -99,6 +100,9 @@
 | `BASETEN_API_KEY`      | اختیاری؛ کلید سرویس جایگزین هوش مصنوعی (OpenAI-compatible).              |
 | `BASETEN_MODEL_ID`     | اختیاری؛ شناسهٔ مدل سرویس جایگزین. پیش‌فرض `openai/gpt-oss-120b`.          |
 | `BASETEN_API_URL`      | اختیاری؛ نشانی پایهٔ سرویس جایگزین. پیش‌فرض `https://inference.baseten.co/v1`. |
+| `DATABRICKS_API_KEY`   | اختیاری؛ کلید Databricks (از Secrets). برای فعال‌شدن، `DATABRICKS_HOST` هم لازم است. |
+| `DATABRICKS_HOST`      | اختیاری؛ نشانی فضای کاری، مانند `https://dbc-xxxx.cloud.databricks.com`. |
+| `DATABRICKS_MODELS`    | اختیاری؛ نام Serving Endpointها با کاما. پیش‌فرض به‌ترتیب `databricks-claude-sonnet-4-5`، `databricks-gpt-oss-120b` و `databricks-meta-llama-3-3-70b-instruct`. |
 | `TAVILY_API_KEY`       | کلید Tavily برای جستجو و استخراج وب.                                      |
 | `FIRECRAWL_API_KEY`    | کلید Firecrawl برای جستجو، استخراج و خزش وب.                              |
 | `KEENABLE_API_KEY`     | اختیاری؛ کلید سرویس جستجوی وب عمیق برای دستیار هوشمند (از Secrets).      |
@@ -157,6 +161,8 @@
 - `classify`: دسته‌بندی هوش مصنوعی برای پیام مبهم تلگرام (`tg:` یا `file` با وضعیت `review`) با `permission: true` و خروجی اعتبارسنجی‌شده.
 - `jarvis-info`: وضعیت کلید، نشانی و مدل‌های موتور هوش مصنوعی بدون فراخوانی مدل.
 - `jarvis-check`: تست اتصال با یک درخواست کوتاه به مدل اول (`gpt-6-astra`).
+- `databricks-info`: وضعیت کلید و نشانی Databricks و مدل‌های تنظیم‌شده بدون فراخوانی شبکه.
+- `databricks-check`: بررسی کلید Databricks و فهرست Serving Endpoints و مدل‌های آمادهٔ فضای کاری.
 - `webintel-info`: وضعیت کلید و نشانی Tavily و Firecrawl و فهرست جستجوهای آماده.
 - `webintel-check`: تست اتصال زنده به Tavily، Firecrawl یا هر دو.
 - `web-search`: جستجوی وب با `query` و `provider` (`tavily`، `firecrawl` یا `both`)؛ با `ingest: true` و `permission: true` نتیجه‌های مرتبط افزوده می‌شوند.

@@ -131,6 +131,117 @@ export function basetenProvider(): ChatProvider | null {
   };
 }
 
+function databricksHost() {
+  const raw = (
+    process.env.DATABRICKS_HOST ||
+    process.env.DATABRICKS_WORKSPACE_URL ||
+    ""
+  )
+    .trim()
+    .replace(/\/+$/, "");
+  if (!raw) return "";
+  return /^https?:\/\//i.test(raw) ? raw : `https://${raw}`;
+}
+
+function databricksModels() {
+  const configured = splitKeys(
+    process.env.DATABRICKS_MODELS || process.env.DATABRICKS_MODEL,
+  );
+  return configured.length
+    ? configured
+    : [
+        "databricks-claude-sonnet-4-5",
+        "databricks-gpt-oss-120b",
+        "databricks-meta-llama-3-3-70b-instruct",
+      ];
+}
+
+/** Databricks serving endpoints exposed through the OpenAI-compatible API. */
+export function databricksProviders(): ChatProvider[] {
+  const host = databricksHost();
+  if (!host) return [];
+  const baseUrl = chatEndpoint(`${host}/serving-endpoints`);
+  return envKeys("DATABRICKS_API_KEY").flatMap((apiKey) =>
+    databricksModels().map((model) => ({
+      baseUrl,
+      apiKey,
+      model,
+      // Anthropic models on Databricks require max_tokens.
+      extraBody: { max_tokens: 1024 },
+    })),
+  );
+}
+
+export function databricksInfo() {
+  const host = databricksHost();
+  const keys = envKeys("DATABRICKS_API_KEY");
+  return {
+    configured: Boolean(host && keys.length),
+    hostConfigured: Boolean(host),
+    keys: keys.length,
+    models: databricksModels(),
+  };
+}
+
+/** Check the Databricks key and list the serving endpoints the workspace exposes. */
+export async function checkDatabricks() {
+  const host = databricksHost();
+  const keys = envKeys("DATABRICKS_API_KEY");
+  const started = Date.now();
+  const fail = (message: string, configured = true) => ({
+    configured,
+    ok: false,
+    models: [] as string[],
+    readyModels: [] as string[],
+    message,
+    latencyMs: Date.now() - started,
+  });
+  if (!keys.length)
+    return fail("کلید Databricks در تنظیمات ثبت نشده است.", false);
+  if (!host) return fail("نشانی فضای کاری Databricks (DATABRICKS_HOST) ثبت نشده است.");
+  try {
+    const response = await fetch(`${host}/api/2.0/serving-endpoints`, {
+      headers: { Authorization: `Bearer ${keys[0]}` },
+      signal: AbortSignal.timeout(chatAttemptTimeoutMs),
+    });
+    if (!response.ok) {
+      await response.text().catch(() => "");
+      return fail(jarvisErrorMessage(new Error(`JarvisHttp:${response.status}`)));
+    }
+    const payload = (await response.json()) as {
+      endpoints?: { name?: string; state?: { ready?: string } }[];
+    };
+    const endpoints = payload.endpoints || [];
+    const models = endpoints
+      .map((endpoint) => String(endpoint.name || ""))
+      .filter(Boolean);
+    const readyModels = endpoints
+      .filter(
+        (endpoint) =>
+          String(endpoint.state?.ready || "").toUpperCase() === "READY",
+      )
+      .map((endpoint) => String(endpoint.name || ""))
+      .filter(Boolean);
+    return {
+      configured: true,
+      ok: true,
+      models,
+      readyModels,
+      message: `${readyModels.length} مدل آماده از ${models.length} سرویس‌دهی.`,
+      latencyMs: Date.now() - started,
+    };
+  } catch (error) {
+    const timeout =
+      error instanceof Error &&
+      (error.name === "TimeoutError" || error.name === "AbortError");
+    return fail(
+      timeout
+        ? "مهلت ارتباط با Databricks تمام شد."
+        : "ارتباط با Databricks برقرار نشد.",
+    );
+  }
+}
+
 function cleanModelText(text: string) {
   return text
     .trim()
@@ -286,6 +397,12 @@ function providerAttempts(input: string, instructions: string): Attempt[] {
       });
     }
   }
+  for (const provider of databricksProviders()) {
+    attempts.push({
+      timeoutMs: chatAttemptTimeoutMs,
+      run: (signal) => askChatCompletion(provider, input, signal, instructions),
+    });
+  }
   for (const config of chatProviderConfigs) {
     for (const key of envKeys(config.envName)) {
       for (const model of config.models) {
@@ -331,6 +448,7 @@ function parseJson(raw: string) {
 function hasProvider() {
   return Boolean(
     jarvisKeys().length ||
+      databricksProviders().length ||
       chatProviderConfigs.some(
         (config) => envKeys(config.envName).length > 0,
       ) ||

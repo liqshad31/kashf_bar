@@ -17,6 +17,7 @@ import {
 import {
   ago,
   fa,
+  isHiddenFleet,
   time,
   type Freight,
   type Snapshot,
@@ -158,7 +159,10 @@ export function Dashboard({ initialTime }: { initialTime: number }) {
   const real = useMemo(
     () =>
       snapshot.items
-        .filter((item) => item.status !== "signal")
+        .filter(
+          (item) =>
+            item.status !== "signal" && !isHiddenFleet(item.vehicle),
+        )
         .sort((first, second) => second.published - first.published),
     [snapshot],
   );

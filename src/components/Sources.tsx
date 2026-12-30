@@ -2,14 +2,13 @@ import { useEffect, useState } from "react";
 import {
   ExternalLink,
   FileUp,
-  Globe,
   Plus,
   Radio,
   RefreshCw,
   Search,
-  Send,
 } from "lucide-react";
 import { ago, fa, normalize, type Source } from "../lib/freight";
+import { SourceIcon } from "./SourceIcon";
 import {
   ColumnPicker,
   loadColumns,
@@ -226,7 +225,6 @@ export function Sources({
   ).length;
   const renderCell = (source: Source, field: SourceColumnKey) => {
     const platformId = platformOf(source);
-    const telegram = platformId === "tg";
     const messenger = Boolean(platformId);
     const linkBase: Record<string, string> = {
       tg: "https://t.me/",
@@ -249,13 +247,7 @@ export function Sources({
       case "name":
         return (
           <div className="source-label">
-            {telegram ? (
-              <span className="telegram">
-                <Send />
-              </span>
-            ) : (
-              <Globe />
-            )}
+            <SourceIcon id={source.id} />
             <div>
               <bdi>{source.name}</bdi>
               {messenger && (

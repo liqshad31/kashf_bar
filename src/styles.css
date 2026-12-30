@@ -823,6 +823,63 @@ tbody tr:hover {
   transform: translate(-0.5px, 0.5px);
   stroke-width: 1.3;
 }
+.source-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #64748b;
+  color: #fff;
+}
+.source-icon svg {
+  width: 11px;
+  height: 11px;
+  stroke-width: 2;
+}
+.source-icon-telegram {
+  background: #2aa8df;
+}
+.source-icon-bale {
+  background: #16a34a;
+}
+.source-icon-eitaa {
+  background: #f59e0b;
+}
+.source-icon-rubika {
+  background: #7c3aed;
+}
+.source-icon-tavily {
+  background: #0ea5a4;
+}
+.source-icon-firecrawl {
+  background: #ea580c;
+}
+.source-icon-web {
+  background: #2563eb;
+}
+.source-icon-tender {
+  background: #b45309;
+}
+.source-icon-news {
+  background: #475569;
+}
+.source-icon-manual {
+  background: #6b7280;
+}
+.demand-badge {
+  display: inline-block;
+  margin-inline-start: 5px;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #e6f7f2;
+  color: #077a6c;
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+  vertical-align: middle;
+}
 .muted,
 footer,
 .actions > svg {

@@ -99,6 +99,10 @@ const SERVICES = {
     kind: "serper",
     url: "https://google.serper.dev/search",
   },
+  databricks: {
+    kind: "databricks",
+    baseUrl: "",
+  },
 };
 
 const TIMEOUT_MS = 25000;
@@ -143,6 +147,10 @@ function fromEnv() {
   add("tokenrouter", process.env.TOKENROUTER_API_KEY);
   add("baseten", process.env.BASETEN_API_KEY);
   add("serper", process.env.SERPER_API_KEY);
+  add("databricks", process.env.DATABRICKS_API_KEY);
+  if (out.databricks && process.env.DATABRICKS_HOST) {
+    out.databricks.baseUrl = process.env.DATABRICKS_HOST;
+  }
   return out;
 }
 
@@ -221,6 +229,38 @@ async function checkOpenAi(service, baseUrl, key, model, chat) {
   return mapStatus(res.status);
 }
 
+async function checkDatabricks(host, key) {
+  const base = String(host || "")
+    .trim()
+    .replace(/\/+$/, "");
+  if (!base) return result("unknown", "نشانی DATABRICKS_HOST تعیین نشده است");
+  const root = /^https?:\/\//i.test(base) ? base : `https://${base}`;
+  const res = await fetch(`${root}/api/2.0/serving-endpoints`, {
+    headers: { Authorization: `Bearer ${key}` },
+    signal: AbortSignal.timeout(TIMEOUT_MS),
+  });
+  if (!res.ok) {
+    await res.arrayBuffer().catch(() => {});
+    return mapStatus(res.status);
+  }
+  const payload = await res.json().catch(() => ({}));
+  const endpoints = Array.isArray(payload?.endpoints) ? payload.endpoints : [];
+  const ready = endpoints
+    .filter(
+      (endpoint) =>
+        String(endpoint?.state?.ready || "").toUpperCase() === "READY",
+    )
+    .map((endpoint) => String(endpoint?.name || ""))
+    .filter(Boolean);
+  const names = endpoints
+    .map((endpoint) => String(endpoint?.name || ""))
+    .filter(Boolean);
+  return result(
+    "active",
+    `کلید پذیرفته شد؛ ${ready.length} مدل آماده: ${ready.join("، ") || names.join("، ") || "بدون مدل"}`,
+  );
+}
+
 async function checkSerper(url, key) {
   const res = await fetch(url, {
     method: "POST",
@@ -283,13 +323,15 @@ async function main() {
       const outcome =
         entry.defaults.kind === "serper"
           ? await checkSerper(entry.baseUrl, entry.key)
-          : await checkOpenAi(
-              entry.service,
-              entry.baseUrl,
-              entry.key,
-              entry.model,
-              chat,
-            );
+          : entry.defaults.kind === "databricks"
+            ? await checkDatabricks(entry.baseUrl, entry.key)
+            : await checkOpenAi(
+                entry.service,
+                entry.baseUrl,
+                entry.key,
+                entry.model,
+                chat,
+              );
       console.log(`${name}: ${LABELS[outcome.state]} — ${outcome.note}`);
     } catch (error) {
       const reason =

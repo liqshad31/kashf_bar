@@ -3,6 +3,8 @@ import { isValidJalaaliDate, toGregorian } from "jalaali-js";
 import {
   day,
   hour,
+  isFreightTender,
+  isHiddenFleet,
   normalize,
   tgClassLabels,
   type Analysis,
@@ -100,6 +102,111 @@ const findGoods = lexicon([
 ]);
 const findTrucks = lexicon(trucks.map((name) => ["", name]));
 const offset = 3.5 * hour;
+
+const ROUTE_STOP =
+  /(?:نوع\s*(?:بار|ماشین|خودرو)|بار\s*گیری|بارگیری|تخلیه|وزن|تناژ|زمان|کرایه|آدرس|تماس|تلفن|موبایل|شماره|الان|فوری|امروز|فردا|ارسال\s+شد|نیازمند|تعداد|دستگاه|ظرفیت|به\s+مقصد|به\s+سمت|از\s+مبدا|مبدا|مقصد)/u;
+const BAD_PLACE =
+  /^(?:دعوت|همکاری|مناقصه|مزایده|استخدام|تعدادی|نیازمند|نیازمندیم|فروش|خرید|ارسال|تحویل|حمل|بار|بارگیری|تخلیه|کرایه|نرخ|قیمت|تماس|پیام|کانال|گروه|کشور|استان)$/u;
+const VEHICLE_PREFIX =
+  /^\s*(?:تک|جفت|تریلی|کامیون|خاور|نیسان|وانت|مسقف|روباز|یخچالدار|یخچالی|کفی|چادری|بارگیری|بارگیر|الان|فوری|از|مبدا|مبداء)\s+/u;
+
+/** Normalize text for route extraction while keeping line breaks. */
+export function cleanRouteText(raw: string) {
+  return (raw || "")
+    .replace(/[۰-۹٠-٩]/g, (digit) => String(digit.charCodeAt(0) & 15))
+    .replace(/[يى]/g, "ی")
+    .replace(/ك/g, "ک")
+    .replace(/[أإآ]/g, "ا")
+    .replace(/[\u064b-\u065fـ]/g, "")
+    .replace(/[\u200c\u200d_#]/g, " ")
+    .replace(/\r/g, "");
+}
+
+/** Clean a free-text place value: stop words, emoji, lists, digits and length. */
+function placeValue(raw: string) {
+  if (/^\s*\d{1,2}\s*[-–—.):]/u.test(raw)) return "";
+  let text = (raw.split(/\n|\||\/|،|؛|,|;|\(|\)|\[|\]|←|→/)[0] || "")
+    .replace(/[\p{Extended_Pictographic}\u200d\ufe0f]/gu, " ")
+    .replace(/#.*$/u, "");
+  for (let step = 0; step < 4; step++) {
+    const next = text.replace(
+      /^\s*(?:از|به|تا|در|سمت|مقصد|مبدا|مبداء|بارگیری|بارگیر|تخلیه|بار)\s+/u,
+      "",
+    );
+    if (next === text) break;
+    text = next;
+  }
+  const stop = ROUTE_STOP.exec(text);
+  if (stop && stop.index > 0) text = text.slice(0, stop.index);
+  text = text
+    .replace(/\s+\d.*$/u, "")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s\-–—:.,]+|[\s\-–—:.,]+$/g, "")
+    .trim();
+  if (BAD_PLACE.test(text)) return "";
+  if (!/[\p{L}]{2,}/u.test(text)) return "";
+  const words = text.split(" ");
+  if (words.length > 5) text = words.slice(0, 5).join(" ");
+  if (text.length > 40) text = text.slice(0, 40).trim();
+  return text;
+}
+
+/**
+ * Fill a missing or weak route from the post itself. Explicit «مبدا:»/«مقصد:»
+ * labels win, then «از X به Y» / «X به Y» phrases, so towns missing from the
+ * gazetteer (for example نهبندان or درمیان) still get an origin and destination.
+ */
+export function refineRoute(
+  raw: string,
+  origin: string,
+  destination: string,
+): { origin: string; destination: string } {
+  const text = cleanRouteText(raw);
+  let nextOrigin = (origin || "").trim();
+  let nextDestination = (destination || "").trim();
+  const originLabel =
+    /(?:^|[\n\r|/•·\-–—]|\s)(?:بارگیری\s+از|بارگیر\s+از|تحویل\s+از|مبدا(?:ء|ها)?)\s*[:：][ \t]*(?:\n[ \t]*)?([^\n]+)/u.exec(
+      text,
+    );
+  const destinationLabel =
+    /(?:^|[\n\r|/•·\-–—]|\s)(?:به\s+مقصد|مقصد(?:ها)?|مقاصد|تخلیه\s+در|تخلیه\s+به|تخلیه|تحویل\s+در)\s*[:：][ \t]*(?:\n[ \t]*)?([^\n]+)/u.exec(
+      text,
+    );
+  const labelledOrigin = originLabel ? placeValue(originLabel[1]) : "";
+  const labelledDestination = destinationLabel
+    ? placeValue(destinationLabel[1])
+    : "";
+  if (labelledOrigin) nextOrigin = labelledOrigin;
+  if (labelledDestination) nextDestination = labelledDestination;
+  if (!nextOrigin || !nextDestination) {
+    for (const rawLine of text.split(/[\n/|]+/)) {
+      const line = rawLine.trim();
+      if (line.length < 6 || line.length > 160) continue;
+      const match = /^(.{2,60}?)\s+(?:به|تا)\s+(.{2,60})$/u.exec(line);
+      if (!match) continue;
+      let left = match[1];
+      for (let step = 0; step < 8; step++) {
+        const next = left.replace(VEHICLE_PREFIX, "");
+        if (next === left) break;
+        left = next;
+      }
+      const leftPlace = placeValue(left);
+      let rightPlace = placeValue(match[2]);
+      if (rightPlace) {
+        const goodsHit = findGoods(rightPlace)[0];
+        if (goodsHit && goodsHit.index >= 2)
+          rightPlace = placeValue(rightPlace.slice(0, goodsHit.index));
+      }
+      if (!leftPlace || !rightPlace || leftPlace === rightPlace) continue;
+      if (!nextOrigin) nextOrigin = leftPlace;
+      if (!nextDestination) nextDestination = rightPlace;
+      if (nextOrigin && nextDestination) break;
+    }
+  }
+  if (nextOrigin && nextDestination && nextOrigin === nextDestination)
+    nextDestination = "";
+  return { origin: nextOrigin, destination: nextDestination };
+}
 const midnight = (date: number) =>
   Math.floor((date + offset) / day) * day - offset;
 
@@ -160,6 +267,7 @@ export function analyze(
   const rules = news ? null : classifyRules(raw);
   const powered = engine;
   const engineDriven = news ? null : powered;
+  const tenderFreight = !news && isFreightTender(raw);
   const engineFields = powered?.extracted ?? null;
   const text = normalize(raw);
   const matches = findPlaces(text);
@@ -192,18 +300,21 @@ export function analyze(
         /(?:مقصد|به|تخلیه|to)\s*[:：-]?\s*$/.test(text.slice(0, place.index)),
     ) || detailed.find((place) => place !== from);
   const fields = rules?.fields || null;
-  const origin =
+  const refined = refineRoute(
+    raw,
     engineFields?.originText ||
-    engineFields?.origin ||
-    from?.name ||
-    fields?.originText ||
-    "";
-  const destination =
+      engineFields?.origin ||
+      from?.name ||
+      fields?.originText ||
+      "",
     engineFields?.destinationText ||
-    engineFields?.destination ||
-    to?.name ||
-    fields?.destinationText ||
-    "";
+      engineFields?.destination ||
+      to?.name ||
+      fields?.destinationText ||
+      "",
+  );
+  const origin = refined.origin;
+  const destination = refined.destination;
   const iran =
     stops.some((place) => place.country === "IR") ||
     fields?.originCountry === "IR" ||
@@ -290,7 +401,7 @@ export function analyze(
     engineDriven?.label === "DEMAND_SHIPPER" ||
     engineDriven?.label === "DEMAND_BROKER";
   const engineSupply = engineDriven?.label === "SUPPLY_OR_OTHER";
-  const demand = direct || rulesDemand || engineDemand;
+  const demand = direct || rulesDemand || engineDemand || tenderFreight;
   const supply = supplySignal && !engineDemand;
   const unclear = detailed.length > 2 && !transit;
   const { expires, hardDeadline, ambiguous } = deadline(
@@ -324,14 +435,15 @@ export function analyze(
     status = "closed";
     reasons.push("عبارت لغو یا اتمام بار یافت شد.");
   } else if (
-    engineDemand
+    !tenderFreight &&
+    (engineDemand
       ? false
       : supply ||
         rulesSupply ||
         engineSupply ||
         commercial ||
         (!iran && stops.length >= 2 && !transit) ||
-        (!evidence && !vehicle && !weight)
+        (!evidence && !vehicle && !weight))
   ) {
     status = "other";
     reasons.push(
@@ -355,6 +467,8 @@ export function analyze(
       reasons.push("عبارت درخواست حمل یا اعلام بار در متن وجود دارد.");
     if (rulesDemand && !direct)
       reasons.push("قواعد کشف بار: تقاضای صاحب بار یا واسطه تشخیص داده شد.");
+    if (tenderFreight)
+      reasons.push("مناقصه یا مزایدهٔ حمل بار تشخیص داده شد.");
     if (vehicle) reasons.push(`ناوگان درخواستی: ${vehicle}`);
     if (weight) reasons.push(`وزن اعلامی: ${weight}`);
     if (
@@ -396,9 +510,13 @@ export function analyze(
         `پرسش‌های دانشنامه کالا: ${powered.cargo.questions.slice(0, 2).join("؛ ")}`,
       );
   }
-  const extracted: ExtractedSummary | undefined =
-    engineFields ??
-    (fields
+  const extracted: ExtractedSummary | undefined = engineFields
+    ? {
+        ...engineFields,
+        originText: origin || engineFields.originText,
+        destinationText: destination || engineFields.destinationText,
+      }
+    : fields
       ? {
           origin: fields.origin,
           originText: fields.originText,
@@ -418,7 +536,7 @@ export function analyze(
           internationalReason: fields.internationalReason,
           issuerName: fields.issuerName,
         }
-      : undefined);
+      : undefined;
   return {
     origin,
     destination,
@@ -433,8 +551,12 @@ export function analyze(
     hardDeadline,
     fingerprint,
     score: ["other", "signal", "closed"].includes(status) ? 0 : score,
-    klass: engineDriven?.label ?? rules?.klass ?? undefined,
-    classConfidence: engineDriven?.confidence ?? rules?.confidence ?? undefined,
+    klass: tenderFreight
+      ? "DEMAND_SHIPPER"
+      : (engineDriven?.label ?? rules?.klass ?? undefined),
+    classConfidence: tenderFreight
+      ? 1
+      : (engineDriven?.confidence ?? rules?.confidence ?? undefined),
     extracted,
     engine: powered ? engineInfo(powered) : undefined,
   };
@@ -451,7 +573,36 @@ export function consolidate(
   for (const row of [...rows].sort(
     (first, second) => first.published - second.published,
   )) {
-    const info = row.analysis;
+    const base = row.analysis;
+    const refined = base
+      ? refineRoute(row.text || "", base.origin || "", base.destination || "")
+      : null;
+    let info: Analysis | null = base;
+    if (
+      base &&
+      refined &&
+      (refined.origin !== (base.origin || "") ||
+        refined.destination !== (base.destination || ""))
+    )
+      info = {
+        ...base,
+        origin: refined.origin,
+        destination: refined.destination,
+      };
+    if (!info) continue;
+    if (info.status === "other" && isFreightTender(row.text || "")) {
+      info = {
+        ...info,
+        status: "review",
+        klass: "DEMAND_SHIPPER",
+        classConfidence: info.classConfidence ?? 1,
+        score: Math.max(info.score, 30),
+        reasons: [
+          "مناقصه یا مزایدهٔ حمل بار تشخیص داده شد.",
+          ...info.reasons.filter((reason) => reason !== "آگهی تجاری یا مناقصه"),
+        ],
+      };
+    }
     const key = `${info.status === "signal"}:${info.fingerprint}`;
     const previous = groups.get(key);
     const duplicate =
@@ -496,5 +647,5 @@ export function consolidate(
     groups.set(key, item);
     result.push(item);
   }
-  return result.reverse();
+  return result.reverse().filter((item) => !isHiddenFleet(item.vehicle));
 }

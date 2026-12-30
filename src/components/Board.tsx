@@ -15,7 +15,6 @@ import {
   FileText,
   ListFilter,
   Search,
-  Send,
   Truck,
 } from "lucide-react";
 import {
@@ -24,12 +23,14 @@ import {
   digits,
   fa,
   hour,
+  isCompanyDemand,
   normalize,
   stateLabels,
   tgClassLabels,
   type Freight,
 } from "../lib/freight";
 import type { Filter } from "./Charts";
+import { SourceIcon } from "./SourceIcon";
 import {
   ColumnPicker,
   loadColumns,
@@ -526,14 +527,16 @@ function FreightCell({
     case "source":
       return (
         <span className="source-label">
-          {item.source === "manual" ? (
-            <FileText />
-          ) : (
-            <span className="telegram">
-              <Send />
+          <SourceIcon id={item.source} />
+          <bdi>{item.sourceName}</bdi>
+          {isCompanyDemand(item) && (
+            <span
+              className="demand-badge"
+              title="اعلام تقاضای حمل بار از طرف شرکت"
+            >
+              تقاضا
             </span>
           )}
-          <bdi>{item.sourceName}</bdi>
         </span>
       );
     case "published":

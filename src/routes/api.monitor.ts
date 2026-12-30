@@ -47,8 +47,10 @@ import {
 import { detectSpam } from "../server/spam";
 import { hash } from "../server/detection";
 import {
+  checkDatabricks,
   checkJarvis,
   classifyTelegram,
+  databricksInfo,
   jarvisErrorMessage,
   jarvisInfo,
   secondOpinion,
@@ -143,6 +145,8 @@ const command = z.discriminatedUnion("action", [
   }),
   z.object({ action: z.literal("jarvis-info") }),
   z.object({ action: z.literal("jarvis-check") }),
+  z.object({ action: z.literal("databricks-info") }),
+  z.object({ action: z.literal("databricks-check") }),
   z.object({ action: z.literal("ai-digest"), source: z.string().optional() }),
   z.object({ action: z.literal("ai-trends") }),
   z.object({ action: z.literal("ai-prices") }),
@@ -821,6 +825,10 @@ async function perform(body: z.infer<typeof command>) {
       return jarvisInfo();
     case "jarvis-check":
       return checkJarvis();
+    case "databricks-info":
+      return databricksInfo();
+    case "databricks-check":
+      return checkDatabricks();
     case "agent-info":
       return agentInfo();
     case "agent-chat":

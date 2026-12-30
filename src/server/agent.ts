@@ -1,5 +1,6 @@
 import { db } from "../../db/index";
 import { sources as sourcesTable } from "../../db/schema";
+import { isHiddenFleet } from "../lib/freight";
 import { askAny, jarvisInfo } from "./assistant";
 import {
   keenableErrorMessage,
@@ -182,6 +183,8 @@ export function parseAgentOutput(
     if (options.allowedIds && !itemId) continue;
     if (options.allowedUrls && !url) continue;
     const commodity = textOf(row.commodity ?? row.cargo, 160);
+    const vehicle = textOf(row.vehicle, 80);
+    if (isHiddenFleet(vehicle)) continue;
     const title = textOf(row.title, 200) || commodity || "بار";
     loads.push({
       itemId,
@@ -191,7 +194,7 @@ export function parseAgentOutput(
       destination: textOf(row.destination, 120),
       commodity,
       weight: textOf(row.weight, 60),
-      vehicle: textOf(row.vehicle, 80),
+      vehicle,
       timing: textOf(row.timing ?? row.expires, 120),
       summary: textOf(row.summary, 500),
       contact: textOf(row.contact ?? row.phone, 120),

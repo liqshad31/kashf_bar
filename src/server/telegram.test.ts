@@ -7,6 +7,7 @@ import {
   withoutPromoLines,
 } from "./classifier";
 import { analyze } from "./detection";
+import { isCompanyDemand, isHiddenFleet } from "../lib/freight";
 import { noPreviewReason, parseCount, parsePreview } from "./telegram";
 
 const html = `<html><body><div class="tgme_channel_info"><div class="tgme_channel_info_header_title"><span>اعلام بار</span></div>
@@ -226,6 +227,281 @@ describe("Fingerprint stability", () => {
     const plain = analyze("بار داریم گندم از بندرعباس به مرسین", now);
     const styled = analyze("🚛 بار داریم گندم از بندرعباس به مرسین ✅", now);
     expect(plain.fingerprint).toBe(styled.fingerprint);
+  });
+});
+
+describe("Route refinement for towns outside the gazetteer", () => {
+  const now = Date.parse("2026-12-16T10:00:00Z");
+  it("reads explicit origin and destination labels", () => {
+    const item = analyze(
+      "اعلام بار مجتمع بزرگ صادق بار مشهد\n🚛 نوع ماشین : نیسان\n🔲 مبداء : مشهد\n✅ مقصد : نهبندان\n📦 نوع بار : کیک\n🗂 وزن بار : ۱ تن",
+      now,
+    );
+    expect(item.origin).toBe("مشهد");
+    expect(item.destination).toBe("نهبندان");
+  });
+
+  it("reads a town pair from an از X به Y phrase", () => {
+    const item = analyze(
+      "تک یخچالدار\nالان بارگیری\nمیانداب به پیرانشهر ۴۰م\nتماس ۰۹۱۴۹۱۹۲۸۴۶",
+      now,
+    );
+    expect(item.origin).toBe("میانداب");
+    expect(item.destination).toBe("پیرانشهر");
+  });
+
+  it("drops the vehicle word and cargo around the destination", () => {
+    const item = analyze(
+      "خاور مسقف مشهد به سعادت شهر فارس خشکبار\n۰۹۱۵۴۰۱۸۶۴۶ کاشانی پژن بار",
+      now,
+    );
+    expect(item.origin).toBe("مشهد");
+    expect(item.destination).toContain("سعادت شهر");
+  });
+
+  it("prefers the labeled origin over the city in the post title", () => {
+    const item = analyze(
+      "اعلام بار کیهان بار مشهد\n🚛 نوع ماشین : نیسان\n🔲 مبدا : چناران\n✅ مقصد : بندر خمیر\n🗂 نوع بار : ژنراتور",
+      now,
+    );
+    expect(item.origin).toBe("چناران");
+    expect(item.destination).toBe("بندر خمیر");
+  });
+});
+
+describe("Freight tender detection", () => {
+  const now = Date.parse("2026-12-16T10:00:00Z");
+  it("classifies a freight tender with an unknown route as demand for review", () => {
+    const tender = analyze(
+      "سیمان دورود — آگهی مناقصه عملیات بارگیری، حمل و جابجایی مواد اوليه",
+      now,
+    );
+    expect(tender.klass).toBe("DEMAND_SHIPPER");
+    expect(tender.status).toBe("review");
+    expect(tender.score).toBeGreaterThan(0);
+  });
+
+  it("keeps non-freight tenders and purchase tenders out of demand", () => {
+    const food = analyze(
+      "سیمان نهاوند — مناقصه(نوبت اول) تأمین مواد اولیه و توزیع غذای کارکنان",
+      now,
+    );
+    expect(food.status).toBe("other");
+    expect(food.score).toBe(0);
+    const purchase = analyze(
+      "پتروشیمی نوری — خرید، حمل و تحویل سیلندرهای گاز هیدروژن و نیتروژن",
+      now,
+    );
+    expect(purchase.status).toBe("other");
+    expect(purchase.score).toBe(0);
+  });
+});
+
+describe("Hidden light fleet filter", () => {
+  it("hides van, Nissan and Khawar fleets", () => {
+    expect(isHiddenFleet("وانت")).toBe(true);
+    expect(isHiddenFleet("نیسان")).toBe(true);
+    expect(isHiddenFleet("خاور مسقف")).toBe(true);
+    expect(isHiddenFleet("نیسان و خاور")).toBe(true);
+    expect(isHiddenFleet("تریلی کفی")).toBe(false);
+    expect(isHiddenFleet("کامیون")).toBe(false);
+    expect(isHiddenFleet("کامیونت")).toBe(false);
+    expect(isHiddenFleet("—")).toBe(false);
+    expect(isHiddenFleet(undefined)).toBe(false);
+  });
+});
+
+describe("Company demand marker", () => {
+  const issuer = (issuerName: string) =>
+    ({ issuerName }) as unknown as NonNullable<
+      Parameters<typeof isCompanyDemand>[0]["extracted"]
+    >;
+  it("marks a tender or a named company load request", () => {
+    expect(
+      isCompanyDemand({
+        klass: "DEMAND_SHIPPER",
+        extracted: undefined,
+        text: "سیمان نهاوند — اسناد مناقصه حمل داخلی",
+        source: "tender:cement-nahavand",
+        origin: "",
+        destination: "",
+      }),
+    ).toBe(true);
+    expect(
+      isCompanyDemand({
+        klass: "DEMAND_BROKER",
+        extracted: issuer("شرکت حمل‌ونقل زمان"),
+        text: "🚛 تک یخچالدار / کرج به تبریز / امروزبارگیری / شرکت حمل‌ونقل زمان بار",
+        source: "tg:yakhchaldarantehran",
+        origin: "کرج",
+        destination: "تبریز",
+      }),
+    ).toBe(true);
+    expect(
+      isCompanyDemand({
+        klass: "DEMAND_SHIPPER",
+        extracted: issuer("مجتمع بزرگ صادق"),
+        text: "اعلام بار مجتمع بزرگ صادق بار مشهد / مبداء : مشهد / مقصد : گناباد",
+        source: "tg:hojjatbar",
+        origin: "مشهد",
+        destination: "گناباد",
+      }),
+    ).toBe(true);
+  });
+
+  it("rejects commodity names, generic words and news", () => {
+    expect(
+      isCompanyDemand({
+        klass: "DEMAND_SHIPPER",
+        extracted: issuer("صنایع چوب"),
+        text: "نوع بار فقط صنایع چوب / مبداء : قم / مقصد : زنجان",
+        source: "eitaa:elambarkolkeshvar",
+        origin: "قم",
+        destination: "زنجان",
+      }),
+    ).toBe(false);
+    expect(
+      isCompanyDemand({
+        klass: "DEMAND_BROKER",
+        extracted: issuer("سیمان کیسه‌ای"),
+        text: "اعلام بار سیمان کیسه‌ای",
+        source: "tg:hojjatbar",
+        origin: "",
+        destination: "",
+      }),
+    ).toBe(false);
+    expect(
+      isCompanyDemand({
+        klass: "DEMAND_BROKER",
+        extracted: undefined,
+        text: "نیسان از اصفهان به همدان / باربری ایرانمهر درچه / سعیدی",
+        source: "eitaa:anjmadi",
+        origin: "اصفهان",
+        destination: "همدان",
+      }),
+    ).toBe(false);
+    expect(
+      isCompanyDemand({
+        klass: "DEMAND_BROKER",
+        extracted: issuer("شرکت فرودگاه‌ها و ناوبری هوایی ایران"),
+        text: "واگذاری بهره‌برداری فرودگاه‌های رامسر و نوشهر به بخش خصوصی آغاز می‌شود",
+        source: "tg:airportnews",
+        origin: "نوشهر",
+        destination: "",
+      }),
+    ).toBe(false);
+    expect(
+      isCompanyDemand({
+        klass: "DEMAND_BROKER",
+        extracted: issuer("شرکت حمل‌ونقل"),
+        text: "فریت فورواردینگ چیست و چه تفاوتی با شرکت حمل‌ونقل دارد؟",
+        source: "tg:iranazareco",
+        origin: "چین",
+        destination: "ایران",
+      }),
+    ).toBe(false);
+  });
+
+  it("marks freight tenders with an unknown route even when the class is other", () => {
+    expect(
+      isCompanyDemand({
+        klass: "SUPPLY_OR_OTHER",
+        extracted: issuer("سیمان دورود — آگهی مناقصه عملیات بارگیری"),
+        text: "سیمان دورود — آگهی مناقصه عملیات بارگیری، حمل وجابجایی مواد اوليه (داخل شرکت) شرکت سیمان دورود",
+        source: "tender:cement-dorood",
+        origin: "",
+        destination: "",
+      }),
+    ).toBe(true);
+    expect(
+      isCompanyDemand({
+        klass: "SUPPLY_OR_OTHER",
+        extracted: issuer("سیمان تجارت مهریز — آگهی مناقصه-انجام عملیات ح"),
+        text: "سیمان تجارت مهریز — آگهی مناقصه-انجام عملیات حمل نفت کوره",
+        source: "tender:cement-mehriz",
+        origin: "",
+        destination: "",
+      }),
+    ).toBe(true);
+    expect(
+      isCompanyDemand({
+        klass: "SUPPLY_OR_OTHER",
+        extracted: issuer("سیمان نهاوند — آگهی مناقصه دو مرحله‌ای عملیات"),
+        text: "سیمان نهاوند — آگهی مناقصه دو مرحله‌ای عملیات بارگیری، حمل و دپوسازی کلینکر و شارژ سایر مواد افزودنی در محل کارخانه سیمان نهاوند",
+        source: "tender:cement-nahavand",
+        origin: "نهاوند",
+        destination: "",
+      }),
+    ).toBe(true);
+  });
+
+  it("marks a company freight tender from a non-tender source", () => {
+    expect(
+      isCompanyDemand({
+        klass: "SUPPLY_OR_OTHER",
+        extracted: issuer("شرکت سیمان تهران"),
+        text: "آگهی مناقصه حمل ۵۰۰۰ تن کلینکر از تهران به قم",
+        source: "tg:cement_news",
+        origin: "",
+        destination: "",
+      }),
+    ).toBe(true);
+  });
+
+  it("rejects non-freight and purchase-only tenders", () => {
+    expect(
+      isCompanyDemand({
+        klass: "SUPPLY_OR_OTHER",
+        extracted: issuer("سیمان نهاوند — مناقصه"),
+        text: "سیمان نهاوند — مناقصه(نوبت اول) تأمین مواد اولیه و پخت و توزیع غذای کارکنان جهت رستوران کارخانه",
+        source: "tender:cement-nahavand",
+        origin: "",
+        destination: "",
+      }),
+    ).toBe(false);
+    expect(
+      isCompanyDemand({
+        klass: "SUPPLY_OR_OTHER",
+        extracted: issuer("توزیع داروپخش"),
+        text: "توزیع داروپخش — استعلام قیمت پنل",
+        source: "tender:pharma-dppharma",
+        origin: "",
+        destination: "",
+      }),
+    ).toBe(false);
+    expect(
+      isCompanyDemand({
+        klass: "SUPPLY_OR_OTHER",
+        extracted: issuer("پتروشیمی نوری — خرید"),
+        text: "پتروشیمی نوری — خرید، حمل و تحویل سیلندرهای گاز هیدروژن، نیتروژن، آرگون و اکسیژن",
+        source: "tender:petro-nopc",
+        origin: "عسلویه",
+        destination: "",
+      }),
+    ).toBe(false);
+    expect(
+      isCompanyDemand({
+        klass: "DEMAND_BROKER",
+        extracted: issuer("کارخانه فرآوری طبس افزود"),
+        text: "افزایش ظرفیت حمل بار معادن سنگان؛ این پروژه به مناقصه رفته است",
+        source: "web:firecrawl",
+        origin: "بافق",
+        destination: "مشهد",
+      }),
+    ).toBe(false);
+  });
+
+  it("does not mark fleet supply ads", () => {
+    expect(
+      isCompanyDemand({
+        klass: "SUPPLY_OR_OTHER",
+        extracted: issuer("شرکت حمل‌ونقل زمان"),
+        text: "شرکت حمل‌ونقل زمان آماده بارگیری است",
+        source: "tg:yakhchaldarantehran",
+        origin: "کرج",
+        destination: "تبریز",
+      }),
+    ).toBe(false);
   });
 });
 

@@ -1,6 +1,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
+  checkDatabricks,
   classifyTelegram,
+  databricksInfo,
   jarvisErrorMessage,
   jarvisInfo,
   parseAiClassification,
@@ -26,6 +28,11 @@ const providerEnvNames = [
   "BASETEN_API_KEY",
   "BASETEN_MODEL_ID",
   "BASETEN_API_URL",
+  "DATABRICKS_API_KEY",
+  "DATABRICKS_HOST",
+  "DATABRICKS_WORKSPACE_URL",
+  "DATABRICKS_MODELS",
+  "DATABRICKS_MODEL",
 ];
 
 function clearEnv() {
@@ -244,6 +251,90 @@ describe("موتور هوش مصنوعی classification output validation", () =
     );
     expect(calls[0].model).toBe("gpt-4.1-mini");
     expect(calls[0].auth).toBe("Bearer test-mixroute-key");
+  });
+
+  it("checks the Databricks key and lists the ready serving endpoints", async () => {
+    process.env.DATABRICKS_API_KEY = "test-databricks-key";
+    process.env.DATABRICKS_HOST = "https://dbc-test.cloud.databricks.com";
+    process.env.DATABRICKS_MODELS = "databricks-gpt-test";
+    expect(databricksInfo().configured).toBe(true);
+    let seenUrl = "";
+    let seenAuth = "";
+    globalThis.fetch = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        seenUrl = String(input);
+        seenAuth = new Headers(init?.headers).get("Authorization") || "";
+        return new Response(
+          JSON.stringify({
+            endpoints: [
+              { name: "databricks-gpt-test", state: { ready: "READY" } },
+              { name: "databricks-other", state: { ready: "NOT_READY" } },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      },
+    ) as unknown as typeof fetch;
+
+    const result = await checkDatabricks();
+    expect(result.ok).toBe(true);
+    expect(result.readyModels).toEqual(["databricks-gpt-test"]);
+    expect(result.models).toEqual(["databricks-gpt-test", "databricks-other"]);
+    expect(seenUrl).toBe(
+      "https://dbc-test.cloud.databricks.com/api/2.0/serving-endpoints",
+    );
+    expect(seenAuth).toBe("Bearer test-databricks-key");
+    expect(JSON.stringify(result)).not.toContain("test-databricks-key");
+  });
+
+  it("requires both the Databricks key and workspace host", () => {
+    process.env.DATABRICKS_API_KEY = "test-databricks-key";
+    expect(jarvisInfo().configured).toBe(false);
+    expect(databricksInfo().hostConfigured).toBe(false);
+    expect(databricksInfo().models).toEqual([
+      "databricks-claude-sonnet-4-5",
+      "databricks-gpt-oss-120b",
+      "databricks-meta-llama-3-3-70b-instruct",
+    ]);
+  });
+
+  it("sends AI requests to the Databricks chat endpoint when configured", async () => {
+    process.env.DATABRICKS_API_KEY = "test-databricks-key";
+    process.env.DATABRICKS_HOST = "dbc-test.cloud.databricks.com";
+    process.env.DATABRICKS_MODELS = "databricks-gpt-test";
+    const calls: { url: string; model: string }[] = [];
+    globalThis.fetch = vi.fn(
+      async (input: RequestInfo | URL, init?: RequestInit) => {
+        const url = String(input);
+        const body = JSON.parse(String(init?.body)) as { model: string };
+        calls.push({ url, model: body.model });
+        return new Response(
+          JSON.stringify({
+            choices: [
+              {
+                message: {
+                  content: JSON.stringify({
+                    klass: "DEMAND_SHIPPER",
+                    confidence: 0.9,
+                    evidence: "بار آهن از اصفهان به تهران",
+                  }),
+                },
+              },
+            ],
+          }),
+          { status: 200, headers: { "Content-Type": "application/json" } },
+        );
+      },
+    ) as unknown as typeof fetch;
+
+    const result = await classifyTelegram(
+      "بار آهن از اصفهان به تهران، تریلی کفی ۲۵ تن",
+    );
+    expect(result.klass).toBe("DEMAND_SHIPPER");
+    expect(calls[0].url).toBe(
+      "https://dbc-test.cloud.databricks.com/serving-endpoints/chat/completions",
+    );
+    expect(calls[0].model).toBe("databricks-gpt-test");
   });
 
   it("tries the next key when the first key is rejected", async () => {

@@ -135,6 +135,85 @@ export type RecordItem = {
 };
 export type Freight = RecordItem &
   Analysis & { copies: number; sourceName: string; confirmed: boolean };
+const ORG_HEAD =
+  /^(?:شرکت|مجتمع|کارخانه|هلدینگ|گروه صنعتی|سازمان|موسسه|مؤسسه|اداره کل|کارگزاری|پتروشیمی)(?:[\s\u200c]+|$)/u;
+const GENERIC_ORG_REST =
+  /^(?:(?:حمل(?:\s+و)?\s*نقل|باربری|لجستیک|ترابری|حمل|های?|یا|نیز|و|که|معتبر|دیگر|فرد|مختلف|وابسته|داخلی|خارجی|خصوصی|دولتی|تولیدی|صنعتی|بازرگانی|دریایی|هوایی|کشتیرانی|صنایع|یخ|نان)(?:\s+و|\s+یا)?\s*)+$/u;
+const SENTENCE_TAIL =
+  /(?:بود|شد|کرد|افزود|گفت|داد|داده|داشت|داشتند|هستند|است|را|که|نیز|یا|فرد|مختلف|وابسته|داخلی|معتبر|های|ها|شده|شوند|می‌کند)[\s!.،؛;:]*$/u;
+const DEMAND_CUE =
+  /اعلام بار|بار داریم|نیازمند حمل|نیازمند بار|درخواست حمل|استعلام|مناقصه|مزایده/u;
+const LOAD_CUE = /بارگیری|تخلیه/u;
+const TENDER_CUE =
+  /(?<![\p{L}])(?:مناقصه|مزایده)(?![\p{L}])|اسناد\s+مناقصه/u;
+const FREIGHT_WORK =
+  /(?<![\p{L}])(?:بارگیری|بارگیر|تخلیه|جابجایی|جابه‌جایی|کرایه|ناوگان|بار|حمل|ماشین\s*آلات|ماشین آلات)(?![\p{L}])/u;
+const STRONG_FREIGHT =
+  /بارگیری|بارگیر|تخلیه|جابجایی|جابه‌جایی|کرایه|ناوگان|ماشین\s*آلات|ماشین آلات|(?<![\p{L}])بار(?![\p{L}])|حمل\s+(?:و\s+نقل|داخلی|بین|ریلی|جاده‌ای|دریایی|هوایی|مواد|بار|کلینکر|نفت|سنگ|سیمان|محصول|کالا|محموله|و\s+دپوسازی)/u;
+const PURCHASE_CUE = /(?<![\p{L}])(?:خرید|تامین|تأمین)(?![\p{L}])/u;
+const VEHICLE =
+  /(?:خاور|نیسان|تریلی|کامیون|وانت|کفی|چادری|یخچالدار|یخچالی|کمپرسی|تانکر|ایسوزو|کشنده)/u;
+const HIDDEN_FLEET =
+  /(?<![\p{L}])(?:وانت|نیسان|خاور)(?![\p{L}])/u;
+const stripMarks = (value: string) =>
+  value.replace(/[\p{Extended_Pictographic}\u200d\ufe0f*_]/gu, " ");
+
+/** A real organization name, not a commodity or a sentence fragment. */
+function validIssuer(raw: string) {
+  const issuer = stripMarks(raw)
+    .replace(/[\u200c\u200d]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  if (issuer.length < 4 || issuer.length > 80) return false;
+  if (!ORG_HEAD.test(issuer)) return false;
+  const rest = issuer.replace(ORG_HEAD, "").trim();
+  if (rest.length < 3) return false;
+  if (GENERIC_ORG_REST.test(rest)) return false;
+  if (SENTENCE_TAIL.test(rest)) return false;
+  return /[\p{L}]{3,}/u.test(rest);
+}
+
+/** A tender whose subject is freight work, not a purchase or a service. */
+export function isFreightTender(raw: string, tenderSource = false) {
+  const text = normalize(raw);
+  if (!tenderSource && !TENDER_CUE.test(text)) return false;
+  if (!FREIGHT_WORK.test(text)) return false;
+  if (PURCHASE_CUE.test(text) && !STRONG_FREIGHT.test(text)) return false;
+  return true;
+}
+
+/** True for a light fleet (van, Nissan, Khawar) hidden from found loads. */
+export function isHiddenFleet(vehicle: string | undefined) {
+  return HIDDEN_FLEET.test(normalize(vehicle || ""));
+}
+
+/**
+ * True only for a real company demand or tender: a freight tender (even with
+ * no named route) or a named company load request, not news or a service ad.
+ */
+export function isCompanyDemand(
+  item: Pick<
+    Freight,
+    "klass" | "extracted" | "text" | "source" | "origin" | "destination"
+  >,
+) {
+  const raw = item.text || "";
+  const text = normalize(raw);
+  const issuerOk = validIssuer(item.extracted?.issuerName || "");
+  const tenderSource = (item.source || "").startsWith("tender:");
+  const tenderWord = TENDER_CUE.test(text);
+  if (isFreightTender(raw, tenderSource) && (tenderSource || issuerOk))
+    return true;
+  if (item.klass !== "DEMAND_SHIPPER" && item.klass !== "DEMAND_BROKER")
+    return false;
+  if (tenderSource) return true;
+  if (tenderWord) return false;
+  if (!issuerOk) return false;
+  if (DEMAND_CUE.test(text) || LOAD_CUE.test(text)) return true;
+  return Boolean(
+    item.origin && item.destination && raw.length <= 1000 && VEHICLE.test(text),
+  );
+}
 export type Snapshot = {
   sources: Source[];
   items: Freight[];
